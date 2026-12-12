@@ -3,96 +3,541 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IQTurkiye.com | 31 Soruluk Görsel Zeka & Hediye Kodlu Test</title>
+  <title>IQTurkiye.com | 31 Soruluk Görsel Zeka Testi</title>
   <style>
     :root {
       --bg: #070b16;
       --card: #0e162b;
-      --card-2: #14203d;
+      --card-2: #152242;
       --text: #f8fafc;
       --muted: #94a3b8;
       --emerald: #10b981;
       --green: #22c55e;
       --blue: #3b82f6;
       --amber: #f59e0b;
-      --border: rgba(255, 255, 255, 0.11);
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100dvh; overflow: hidden; background: radial-gradient(circle at 50% 0%, #15284e 0%, var(--bg) 68%); color: var(--text); }
-    body { display: flex; justify-content: center; align-items: center; padding: 10px; }
-    .app { width: 100%; max-width: 450px; height: 100%; max-height: 780px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); padding: 0 4px; flex-shrink: 0; }
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .jump-btn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.38); border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .progress-wrap { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--blue)); transition: width 0.25s ease; }
-    .card { flex: 1; min-height: 0; background: rgba(14, 22, 43, 0.97); border: 1px solid var(--border); border-radius: 22px; padding: 16px 15px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow-y: auto; }
-    .brand-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
-    .brand-left { display: flex; align-items: center; gap: 9px; }
-    .brand-logo { width: 36px; height: 36px; border-radius: 11px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); display: grid; place-items: center; color: #34d399; font-weight: 800; font-size: 18px; flex-shrink: 0; }
-    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 10.5px; color: var(--muted); }
-    .tr-pill { font-size: 10.5px; font-weight: 700; color: #34d399; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.32); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-    h1 { font-size: 23px; line-height: 1.18; letter-spacing: -0.3px; }
-    h1 .green-hl { color: var(--green); }
-    p { font-size: 12.5px; line-height: 1.42; color: var(--muted); }
-    p strong { color: var(--text); }
-    .profile-box { background: rgba(8, 13, 27, 0.8); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-    .profile-top { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; }
-    .profile-top .lbl { color: #60a5fa; text-transform: uppercase; letter-spacing: 0.4px; }
-    .profile-top .sub { color: var(--muted); font-weight: 500; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .field-lbl { display: block; font-size: 11px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px; }
-    select, input[type="text"] { width: 100%; background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; color: var(--text); font-size: 13px; outline: none; }
-    select:focus, input[type="text"]:focus { border-color: var(--emerald); }
-    .chip-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .chip-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .chip-btn { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: center; }
-    .chip-btn.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .start-btn { width: 100%; border: none; border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800; color: #04130c; background: linear-gradient(90deg, var(--emerald), var(--green)); cursor: pointer; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28); flex-shrink: 0; }
-    .start-btn:active { transform: scale(0.98); }
-    .trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 10.5px; color: var(--muted); flex-shrink: 0; }
-    /* Quiz */
-    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
-    .q-pill { font-size: 11.5px; font-weight: 700; color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.32); padding: 4px 10px; border-radius: 999px; }
-    .hook-pill { font-size: 11px; font-weight: 700; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 4px 10px; border-radius: 999px; }
-    .matrix-stage { flex: 1; min-height: 0; background: #090e1c; border: 1px solid var(--border); border-radius: 16px; padding: 10px; display: flex; justify-content: center; align-items: center; }
-    .matrix-stage svg { width: 100%; height: 100%; max-width: 270px; max-height: 270px; display: block; }
-    .answers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex-shrink: 0; }
-    .ans-card { aspect-ratio: 1 / 1; background: var(--card-2); border: 2px solid var(--border); border-radius: 14px; display: flex; justify-content: center; align-items: center; padding: 8px; cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease; }
-    .ans-card:active { transform: scale(0.95); }
-    .ans-card.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.22); }
-    .ans-card svg { width: 100%; height: 100%; max-width: 50px; max-height: 50px; display: block; }
-    /* Paywall & Result */
-    .badge { display: inline-flex; align-items: center; width: fit-content; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge.green { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-    .paywall-box, .gift-box { background: rgba(8, 13, 27, 0.84); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
-    .pkg-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pkg-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; text-align: left; color: var(--text); cursor: pointer; }
-    .pkg-card.active { border-color: var(--green); background: rgba(34, 197, 94, 0.16); }
-    .pkg-card strong { display: block; font-size: 16px; color: #6ee7b7; }
-    .pkg-card span { font-size: 11.5px; color: var(--muted); }
-    .input-row { display: flex; gap: 8px; }
-    .secondary-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--text); border-radius: 11px; padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .share-btn { width: 100%; border: none; border-radius: 13px; padding: 13px 15px; font-size: 14px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #d97706, var(--amber)); cursor: pointer; }
-    .status-note { font-size: 11.5px; color: #fbbf24; min-height: 15px; }
-    .gift-code-banner { background: #060a14; border: 1px dashed #fbbf24; border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .gift-code-val { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #fbbf24; }
-    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .stat-box { background: #090e1c; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-    .stat-box span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .stat-box strong { font-size: 16.5px; }
-    .hidden { display: none !important; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #152952 0%, var(--bg) 70%);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      max-height: 790px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--blue));
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      flex: 1;
+      min-height: 0;
+      background: rgba(14, 22, 43, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 15px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .brand-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+      color: #34d399;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .tr-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    h1 .green-hl {
+      color: var(--green);
+    }
+
+    p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    p strong {
+      color: var(--text);
+    }
+
+    .profile-box {
+      background: rgba(8, 13, 27, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .profile-top .lbl {
+      color: #60a5fa;
+      text-transform: uppercase;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chip-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .chip-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .start-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #04130c;
+      background: linear-gradient(90deg, var(--emerald), var(--green));
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    .start-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Görsel Soru */
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .q-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .gate-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .matrix-stage {
+      flex: 1;
+      min-height: 0;
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .matrix-stage svg {
+      width: 100%;
+      height: 100%;
+      max-width: 268px;
+      max-height: 268px;
+      display: block;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ans-card {
+      aspect-ratio: 1 / 1;
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .ans-card:active {
+      transform: scale(0.95);
+    }
+
+    .ans-card.selected {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.22);
+    }
+
+    .ans-card.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .ans-card svg {
+      width: 100%;
+      height: 100%;
+      max-width: 48px;
+      max-height: 48px;
+      display: block;
+    }
+
+    /* Ara ve Analiz Kartları */
+    .center-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 6px;
+    }
+
+    .pulse-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid rgba(16, 185, 129, 0.25);
+      border-top-color: var(--green);
+      display: grid;
+      place-items: center;
+      animation: spin 1.1s linear infinite;
+    }
+
+    .pulse-inner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #6ee7b7;
+      animation: counterSpin 1.1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      to { transform: rotate(-360deg); }
+    }
+
+    .paywall-box, .gift-box {
+      background: rgba(8, 13, 27, 0.85);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pkg-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pkg-card.active {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .pkg-card strong {
+      display: block;
+      font-size: 16px;
+      color: #6ee7b7;
+    }
+
+    .pkg-card span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .shopier-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #04130c;
+      background: linear-gradient(90deg, var(--emerald), var(--green));
+      cursor: pointer;
+    }
+
+    .share-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #d97706, var(--amber));
+      cursor: pointer;
+    }
+
+    .gift-code-banner {
+      background: #060a14;
+      border: 1px dashed #fbbf24;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gift-code-val {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fbbf24;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-box strong {
+      font-size: 16px;
+    }
+
+    .status-note {
+      font-size: 11.5px;
+      color: #fbbf24;
+      min-height: 15px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
       <span>IQTurkiye.com • 31 Görsel Matris</span>
-      <div class="top-right">
-        <button type="button" class="jump-btn" id="jumpBtn">⚡ 31'e Atla</button>
-        <span id="topProgress">Hazır</span>
-      </div>
+      <span id="topProgress">Hazır</span>
     </div>
     <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
@@ -110,14 +555,14 @@
       </div>
 
       <div>
-        <h1 style="margin-bottom:6px;">Türkiye'nin Zeka Ortalamasına Göre <span class="green-hl">Sen Neredesin?</span></h1>
-        <p>Okuma yorgunluğu yok! <strong>31 saf görsel matris sorusu</strong> ve kilit barajlarıyla şehrindeki ve yaş grubundaki gerçek sıralamanı gör.</p>
+        <h1 style="margin-bottom:5px;">Türkiye'nin Zeka Ortalamasına Göre <span class="green-hl">Sen Neredesin?</span></h1>
+        <p>Okuma yorgunluğu yok! <strong>31 saf görsel matris sorusu</strong> ve baraj sorularıyla şehrindeki ve yaş grubundaki gerçek sıralamanı gör.</p>
       </div>
 
       <div class="profile-box">
         <div class="profile-top">
           <span class="lbl">KIYASLAMA PROFİLİ</span>
-          <span class="sub">15 Saniyede Seç</span>
+          <span>15 Saniyede Seç</span>
         </div>
         <div class="grid-2">
           <div>
@@ -174,56 +619,81 @@
       </div>
     </section>
 
-    <!-- 2. 31 Saf Görsel Şematik Soru Ekranı -->
+    <!-- 2. Görsel Soru Ekranı -->
     <section class="card hidden" id="quizScreen">
-      <div class="q-header">
+      <div class="q-top">
         <span class="q-pill" id="qPill">1 / 31</span>
-        <span class="hook-pill hidden" id="hookPill"></span>
+        <span style="font-size:11px;color:var(--muted);" id="qTag">Görsel Matris</span>
       </div>
+      <div class="gate-banner hidden" id="gateBanner"></div>
       <div class="matrix-stage" id="matrixStage"></div>
       <div class="answers-grid" id="answersGrid"></div>
+      <button type="button" class="secondary-btn hidden" id="retryAltBtn">
+        Tekrar denemek istersen başka soru gönderebilirim
+      </button>
     </section>
 
-    <!-- 3. 31. Soru Ego Kancalı Ödeme Duvarı & 4 Haneli Hediye Kodu -->
-    <section class="card hidden" id="paywallScreen">
-      <div class="badge">31 / 31 Tamamlandı • Ego Kilit Barajı</div>
-      <h1>Gerçek IQ Sıralaman Hazır</h1>
-      <p id="profileSummaryText"></p>
+    <!-- 3. Baraj Geçiş / Bilgilendirme Kartı -->
+    <section class="card hidden" id="gateNoticeScreen">
+      <div class="center-box">
+        <div class="pulse-inner" id="noticeIcon">✓</div>
+        <h1 id="noticeTitle"></h1>
+        <p id="noticeDesc"></p>
+      </div>
+      <button type="button" class="start-btn" id="continueFromNoticeBtn">Devam Et →</button>
+    </section>
+
+    <!-- 4. 31. Soru Sonrası Analiz & Ödeme Yönlendirme Kartı -->
+    <section class="card hidden" id="analysisPaywallScreen">
+      <div class="center-box" style="flex:0;padding:4px 0;">
+        <div class="pulse-ring"><div class="pulse-inner">IQ</div></div>
+        <h1 style="margin-top:6px;">Tebrikler! 31 Soruyu Tamamladın</h1>
+        <p><strong>Verdiğin tüm soruların cevaplarını sistem analiz ediyor...</strong></p>
+      </div>
 
       <div class="paywall-box">
+        <p style="color:#e2e8f0;font-weight:700;font-size:13px;">
+          Sonucu görmek için ufak bir ödeme yapmak ister misin?
+        </p>
+
         <div class="pkg-row" id="pkgSelector">
           <button type="button" class="pkg-card active" data-pkg="solo" data-price="49,90 TL">
             <strong>49,90 TL</strong>
-            <span>Tek Kişi Raporu</span>
+            <span>Tek Kişi Detay Raporu</span>
           </button>
-          <button type="button" class="pkg-card" data-pkg="plus1" data-price="79,90 TL">
+          <button type="button" class="pkg-card" data-pkg="duo" data-price="79,90 TL">
             <strong>79,90 TL</strong>
             <span>+1 Kişi / Hediye Paket</span>
           </button>
         </div>
 
-        <button type="button" class="start-btn" id="unlockPayBtn">49,90 TL ile Raporu Aç & 4 Haneli Kod Üret</button>
+        <button type="button" class="shopier-btn" id="goShopierBtn">
+          Shopier ile Ödemeye Geç (49,90 TL) →
+        </button>
 
-        <div style="border-top:1px solid var(--border);padding-top:9px;">
-          <label class="field-lbl" for="giftCodeInput">Hediye Kodun mu Var? (3 Kullanımlık 4 Haneli Kod)</label>
+        <div style="border-top:1px solid var(--border);padding-top:8px;">
+          <label class="field-lbl" for="giftCodeInput">Hediye Kodun mu Var? (4 Haneli Kod)</label>
           <div class="input-row">
             <input type="text" id="giftCodeInput" maxlength="4" placeholder="4 haneli kod (ör. 4829)" />
-            <button type="button" class="secondary-btn" id="applyGiftBtn">Kodu Kullan</button>
+            <button type="button" class="secondary-btn" style="width:auto;" id="applyGiftBtn">Kodu Kullan</button>
           </div>
         </div>
         <div class="status-note" id="payStatus"></div>
       </div>
     </section>
 
-    <!-- 4. Sonuç & Hediye Kodu Paylaşım Kartı -->
+    <!-- 5. Sonuç & Hediye Kodu Kartı -->
     <section class="card hidden" id="resultScreen">
-      <div class="badge green">Rapor Açıldı • 4 Haneli Hediye Kodu Aktif</div>
+      <div class="brand-head">
+        <span class="tr-pill">● Rapor Açıldı</span>
+        <span style="font-size:11px;color:var(--muted);" id="resultPkgBadge">49,90 TL</span>
+      </div>
       <h1>IQTurkiye.com Sonuç Kartı</h1>
       <div class="report-grid">
         <div class="stat-box"><span>Tahmini IQ</span><strong id="iqScore">-</strong></div>
         <div class="stat-box"><span>Doğru Sayısı</span><strong id="correctStat">-</strong></div>
-        <div class="stat-box"><span>Bölge & Dilim</span><strong id="cohortStat">-</strong></div>
-        <div class="stat-box"><span>Seçilen Paket</span><strong id="pkgStat">-</strong></div>
+        <div class="stat-box"><span>Bölge & Yaş</span><strong id="cohortStat">-</strong></div>
+        <div class="stat-box"><span>Profil</span><strong id="profileStat">-</strong></div>
       </div>
       <p id="resultSummary"></p>
 
@@ -234,19 +704,23 @@
             <div class="gift-code-val" id="giftCodeDisplay">----</div>
             <div style="font-size:11.5px;color:var(--muted);" id="giftUsageText">Kalan hak: 3 / 3</div>
           </div>
-          <button type="button" class="secondary-btn" id="copyGiftBtn">Kopyala</button>
+          <button type="button" class="secondary-btn" style="width:auto;" id="copyGiftBtn">Kopyala</button>
         </div>
         <button type="button" class="share-btn" id="shareGiftBtn">Hediye Kodunu Sevdiklerinle Paylaşabilirsin</button>
         <div class="status-note" id="shareStatus"></div>
       </div>
 
-      <button type="button" class="secondary-btn" style="width:100%;padding:12px;" id="restartBtn">Baştan Çöz</button>
+      <button type="button" class="secondary-btn" id="restartBtn">Baştan Başla</button>
     </section>
   </div>
 
   <script>
     (function () {
-      const GIFT_KEY = "iqturkiye_live_gifts_v1";
+      // Kendi Shopier ürün linklerini aşağıya yapıştırabilirsin:
+      const SHOPIER_SOLO_URL = "";
+      const SHOPIER_DUO_URL = "";
+      const GIFT_KEY = "iqturkiye_baraj_gifts_v1";
+
       const profile = { city: "Bursa", edu: "Lisans", age: "25-34", gender: "Erkek" };
 
       function getGifts() {
@@ -265,9 +739,9 @@
       }
       function useGiftCode(raw) {
         const code = String(raw || "").replace(/\D/g, "").slice(0, 4);
-        if (code.length !== 4) return { ok: false, msg: "Lütfen 4 haneli sayısal hediye kodunu gir." };
+        if (code.length !== 4) return { ok: false, msg: "4 haneli sayısal hediye kodu gir." };
         const gifts = getGifts();
-        if (!gifts[code]) return { ok: false, msg: code + " kodu bulunamadı. Önce rapor açıp 4 haneli kod üret." };
+        if (!gifts[code]) return { ok: false, msg: code + " kodu bulunamadı. Önce rapor açıp kod üret." };
         if (gifts[code].remaining <= 0) return { ok: false, msg: code + " kodunun 3 kullanım hakkı tükendi (0 / 3)." };
         gifts[code].remaining -= 1;
         setGifts(gifts);
@@ -320,20 +794,18 @@
         return '<svg viewBox="-24 -24 48 48">' + renderGlyph(spec, 0, 0) + "</svg>";
       }
 
-      // 31 Birbirinden Farklı Saf Görsel Şematik Soru
       const shapes = ["circle", "square", "triangle", "diamond"];
       const palette = ["#60a5fa", "#34d399", "#fbbf24"];
-      const QUESTIONS = [];
 
-      for (let i = 0; i < 31; i++) {
-        const mode = i % 7;
+      function createPuzzleVariant(seed) {
+        const mode = seed % 7;
         const cells = [];
         let correct = null;
         let wrongs = [];
 
         if (mode === 0) {
-          const baseRot = (i * 45) % 360;
-          const col = palette[i % 3];
+          const baseRot = (seed * 45) % 360;
+          const col = palette[seed % 3];
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
@@ -348,7 +820,7 @@
             { shape: "arrow", rot: (ansRot + 270) % 360, color: "#fbbf24" }
           ];
         } else if (mode === 1) {
-          const shift = i % 4;
+          const shift = seed % 4;
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
@@ -363,25 +835,25 @@
             { shape: shapes[(shift + 2) % 4], filled: true, color: "#fbbf24" }
           ];
         } else if (mode === 2) {
-          const sh = shapes[i % 4];
+          const sh = shapes[seed % 4];
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: sh, dots: ((r + c + i) % 3) + 1, color: palette[c] });
+              else cells.push({ shape: sh, dots: ((r + c + seed) % 3) + 1, color: palette[c] });
             }
           }
-          const ansDots = ((4 + i) % 3) + 1;
+          const ansDots = ((4 + seed) % 3) + 1;
           correct = { shape: sh, dots: ansDots, color: "#fbbf24" };
           wrongs = [
             { shape: sh, dots: (ansDots % 3) + 1, color: "#fbbf24" },
             { shape: sh, dots: ((ansDots + 1) % 3) + 1, color: "#fbbf24" },
-            { shape: shapes[(i + 1) % 4], dots: ansDots, color: "#fbbf24" }
+            { shape: shapes[(seed + 1) % 4], dots: ansDots, color: "#fbbf24" }
           ];
         } else if (mode === 3) {
-          const shA = shapes[i % 4];
-          const shB = shapes[(i + 1) % 4];
-          const shC = shapes[(i + 2) % 4];
-          const grid = [
+          const shA = shapes[seed % 4];
+          const shB = shapes[(seed + 1) % 4];
+          const shC = shapes[(seed + 2) % 4];
+          cells.push(
             { shape: shA, ring: false, innerDot: false, color: "#60a5fa" },
             { shape: shA, ring: true, innerDot: false, color: "#60a5fa" },
             { shape: shA, ring: true, innerDot: true, color: "#60a5fa" },
@@ -391,8 +863,7 @@
             { shape: shC, ring: false, innerDot: false, color: "#fbbf24" },
             { shape: shC, ring: true, innerDot: false, color: "#fbbf24" },
             "?"
-          ];
-          cells.push.apply(cells, grid);
+          );
           correct = { shape: shC, ring: true, innerDot: true, color: "#fbbf24" };
           wrongs = [
             { shape: shC, ring: false, innerDot: true, color: "#fbbf24" },
@@ -400,7 +871,7 @@
             { shape: shA, ring: true, innerDot: true, color: "#fbbf24" }
           ];
         } else if (mode === 4) {
-          const rotStep = i % 2 === 0 ? 45 : 90;
+          const rotStep = seed % 2 === 0 ? 45 : 90;
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
@@ -415,7 +886,7 @@
             { shape: "circle", rot: 0, ring: true, color: "#fbbf24" }
           ];
         } else if (mode === 5) {
-          const base = (i * 30) % 180;
+          const base = (seed * 30) % 180;
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
@@ -430,15 +901,14 @@
             { shape: "bar", rot: (ansRot + 135) % 180, color: "#fbbf24" }
           ];
         } else {
-          const sh = i % 2 === 0 ? "triangle" : "diamond";
+          const sh = seed % 2 === 0 ? "triangle" : "diamond";
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               if (r === 2 && c === 2) cells.push("?");
               else cells.push({ shape: sh, rot: (c * 90 + r * 90) % 360, filled: (r + c) % 2 === 0, color: palette[(r + c) % 3] });
             }
           }
-          const ansRot = 360 % 360;
-          correct = { shape: sh, rot: ansRot, filled: true, color: "#fbbf24" };
+          correct = { shape: sh, rot: 0, filled: true, color: "#fbbf24" };
           wrongs = [
             { shape: sh, rot: 90, filled: false, color: "#fbbf24" },
             { shape: sh, rot: 180, filled: true, color: "#fbbf24" },
@@ -446,33 +916,44 @@
           ];
         }
 
-        const ansIndex = i % 4;
+        const ansIndex = seed % 4;
         const options = wrongs.slice();
         options.splice(ansIndex, 0, correct);
-
-        let hook = "";
-        if (i === 7) hook = "8. Soru Kilit Barajı";
-        else if (i === 14) hook = "15. Soru Tebrik • 16. Geçiş";
-        else if (i === 30) hook = "31. Son Soru";
-
-        QUESTIONS.push({ cells: cells, options: options, ans: ansIndex, hook: hook });
+        return { cells: cells, options: options, ans: ansIndex };
       }
 
-      let index = 0;
+      const QUESTIONS = [];
+      for (let i = 0; i < 31; i++) {
+        QUESTIONS.push(createPuzzleVariant(i));
+      }
+
+      // state:
+      // "q8_gate" -> 8. soru baraj sorusu
+      // "q16_ready" -> 16. soru öncesi "İkinci baraj sorusu için hazır mısın?"
+      // "q16_gate" -> 16. soru baraj sorusu
+      // "normal" -> normal soru akışı
+      let phase = "normal";
+      let qIndex = 0;
+      let altSeedCounter = 100;
+      let activePuzzle = null;
       let score = 0;
       let locked = false;
-      let currentPkg = { key: "solo", price: "49,90 TL", label: "49,90 TL (Tek Kişi)" };
+      let selectedPkg = { key: "solo", price: "49,90 TL", label: "49,90 TL (Tek Kişi)" };
       let activeCode = null;
+      let nextActionAfterNotice = null;
 
       const startScreen = document.getElementById("startScreen");
       const quizScreen = document.getElementById("quizScreen");
-      const paywallScreen = document.getElementById("paywallScreen");
+      const gateNoticeScreen = document.getElementById("gateNoticeScreen");
+      const analysisPaywallScreen = document.getElementById("analysisPaywallScreen");
       const resultScreen = document.getElementById("resultScreen");
       const topProgress = document.getElementById("topProgress");
       const progressBar = document.getElementById("progressBar");
 
       function show(el) {
-        [startScreen, quizScreen, paywallScreen, resultScreen].forEach(function (s) { s.classList.add("hidden"); });
+        [startScreen, quizScreen, gateNoticeScreen, analysisPaywallScreen, resultScreen].forEach(function (s) {
+          s.classList.add("hidden");
+        });
         el.classList.remove("hidden");
       }
 
@@ -491,77 +972,172 @@
       document.getElementById("citySelect").addEventListener("change", function (e) { profile.city = e.target.value; });
       document.getElementById("eduSelect").addEventListener("change", function (e) { profile.edu = e.target.value; });
 
-      function openPaywall() {
-        progressBar.style.width = "100%";
-        topProgress.textContent = "31 / 31";
-        document.getElementById("profileSummaryText").textContent =
-          profile.city + " (" + profile.age + ", " + profile.edu + ") profilin için 31 görsel matris analizi tamamlandı. Raporu açmak için paket seç veya 4 haneli hediye kodunu gir.";
-        document.getElementById("payStatus").textContent = "";
-        show(paywallScreen);
+      function openNotice(icon, title, desc, btnText, onNext) {
+        document.getElementById("noticeIcon").textContent = icon;
+        document.getElementById("noticeTitle").textContent = title;
+        document.getElementById("noticeDesc").textContent = desc;
+        document.getElementById("continueFromNoticeBtn").textContent = btnText;
+        nextActionAfterNotice = onNext;
+        show(gateNoticeScreen);
       }
 
-      function renderQuestion() {
+      function renderCurrentQuestion() {
         locked = false;
-        const item = QUESTIONS[index];
-        document.getElementById("qPill").textContent = (index + 1) + " / 31";
-        topProgress.textContent = (index + 1) + " / 31";
-        progressBar.style.width = (((index + 1) / 31) * 100) + "%";
+        const qNum = qIndex + 1;
+        topProgress.textContent = qNum + " / 31";
+        progressBar.style.width = ((qNum / 31) * 100) + "%";
+        document.getElementById("qPill").textContent = qNum + " / 31";
 
-        const hookPill = document.getElementById("hookPill");
-        if (item.hook) { hookPill.textContent = item.hook; hookPill.classList.remove("hidden"); }
-        else { hookPill.classList.add("hidden"); }
+        const gateBanner = document.getElementById("gateBanner");
+        const retryAltBtn = document.getElementById("retryAltBtn");
+        const qTag = document.getElementById("qTag");
 
-        document.getElementById("matrixStage").innerHTML = buildMatrixSvg(item.cells);
+        if (!activePuzzle) {
+          activePuzzle = QUESTIONS[qIndex];
+        }
+
+        if (phase === "q8_gate") {
+          qTag.textContent = "1. Baraj Sorusu";
+          gateBanner.textContent = "Sonraki soruları görebilmen için bu soruyu doğru cevaplamalısın.";
+          gateBanner.classList.remove("hidden");
+          retryAltBtn.classList.add("hidden");
+        } else if (phase === "q16_gate") {
+          qTag.textContent = "2. Baraj Sorusu";
+          gateBanner.textContent = "İkinci baraj sorusu — cevabını seçerek devam edebilirsin.";
+          gateBanner.classList.remove("hidden");
+          retryAltBtn.classList.add("hidden");
+        } else {
+          qTag.textContent = "Görsel Matris";
+          gateBanner.classList.add("hidden");
+          retryAltBtn.classList.add("hidden");
+        }
+
+        document.getElementById("matrixStage").innerHTML = buildMatrixSvg(activePuzzle.cells);
         const grid = document.getElementById("answersGrid");
         grid.innerHTML = "";
 
-        item.options.forEach(function (opt, optIdx) {
+        activePuzzle.options.forEach(function (opt, optIdx) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "ans-card";
           btn.innerHTML = buildChoiceSvg(opt);
           btn.addEventListener("click", function () {
             if (locked) return;
+
+            if (phase === "q8_gate") {
+              if (optIdx === activePuzzle.ans) {
+                locked = true;
+                btn.classList.add("selected");
+                score += 1;
+                setTimeout(function () {
+                  openNotice(
+                    "✓",
+                    "Tebrikler!",
+                    "Baraj sorusunu başarı ile açtın, şimdi diğer sorulara geçebilirsin.",
+                    "9. Soruya Geç →",
+                    function () {
+                      phase = "normal";
+                      qIndex = 8;
+                      activePuzzle = QUESTIONS[qIndex];
+                      show(quizScreen);
+                      renderCurrentQuestion();
+                    }
+                  );
+                }, 200);
+              } else {
+                btn.classList.add("wrong");
+                retryAltBtn.classList.remove("hidden");
+              }
+              return;
+            }
+
+            if (phase === "q16_gate") {
+              locked = true;
+              btn.classList.add(optIdx === activePuzzle.ans ? "selected" : "wrong");
+              if (optIdx === activePuzzle.ans) score += 1;
+              setTimeout(function () {
+                openNotice(
+                  "★",
+                  "Tebrikler!",
+                  "Kalan 15 soruda gerçek IQ seviyeni belirlemek için ilerleyebilirsin.",
+                  "17. Soruya Geç →",
+                  function () {
+                    phase = "normal";
+                    qIndex = 16;
+                    activePuzzle = QUESTIONS[qIndex];
+                    show(quizScreen);
+                    renderCurrentQuestion();
+                  }
+                );
+              }, 200);
+              return;
+            }
+
+            // Normal 1-7, 9-15, 17-31 soruları
             locked = true;
             btn.classList.add("selected");
-            if (optIdx === item.ans) score += 1;
+            if (optIdx === activePuzzle.ans) score += 1;
+
             setTimeout(function () {
-              if (index < 30) { index += 1; renderQuestion(); }
-              else { openPaywall(); }
+              if (qIndex === 6) {
+                // 7. soru bitti -> 8. soru barajı
+                phase = "q8_gate";
+                qIndex = 7;
+                activePuzzle = QUESTIONS[7];
+                show(quizScreen);
+                renderCurrentQuestion();
+              } else if (qIndex === 14) {
+                // 15. soru bitti -> 16. soru öncesi hazır mısın ekranı
+                phase = "q16_ready";
+                openNotice(
+                  "16",
+                  "İkinci baraj sorusu için hazır mısın?",
+                  "16. baraj sorusunu açmak için devam butonuna dokun.",
+                  "16. Baraj Sorusunu Aç →",
+                  function () {
+                    phase = "q16_gate";
+                    qIndex = 15;
+                    activePuzzle = QUESTIONS[15];
+                    show(quizScreen);
+                    renderCurrentQuestion();
+                  }
+                );
+              } else if (qIndex < 30) {
+                qIndex += 1;
+                activePuzzle = QUESTIONS[qIndex];
+                renderCurrentQuestion();
+              } else {
+                // 31. soru bitti -> Analiz ve ödeme ekranı
+                progressBar.style.width = "100%";
+                topProgress.textContent = "31 / 31";
+                document.getElementById("payStatus").textContent = "";
+                show(analysisPaywallScreen);
+              }
             }, 180);
           });
           grid.appendChild(btn);
         });
       }
 
-      function showResult(pkgLabel, code, remText) {
-        const ratio = score / 31;
-        const iq = Math.round(95 + ratio * 45);
-        const topPct = Math.max(2, Math.min(45, Math.round(35 - ratio * 30)));
-        document.getElementById("iqScore").textContent = iq + " IQ";
-        document.getElementById("correctStat").textContent = score + " / 31";
-        document.getElementById("cohortStat").textContent = profile.city + " • %" + topPct;
-        document.getElementById("pkgStat").textContent = pkgLabel;
-        document.getElementById("resultSummary").textContent =
-          profile.city + " (" + profile.age + ", " + profile.edu + ") sıralamasında tahmini skorun " + iq + " IQ (TR Ort: 98.4 IQ). 3 kullanımlık 4 haneli hediye kodunu sevdiklerinle paylaşabilirsin.";
-        document.getElementById("giftCodeDisplay").textContent = code || "----";
-        document.getElementById("giftUsageText").textContent = remText || "Kalan hak: 3 / 3";
-        document.getElementById("shareStatus").textContent = "";
-        show(resultScreen);
-      }
-
-      document.getElementById("startBtn").addEventListener("click", function () {
-        index = 0;
-        score = 0;
-        show(quizScreen);
-        renderQuestion();
+      document.getElementById("retryAltBtn").addEventListener("click", function () {
+        altSeedCounter += 1;
+        activePuzzle = createPuzzleVariant(altSeedCounter);
+        renderCurrentQuestion();
       });
 
-      document.getElementById("jumpBtn").addEventListener("click", function () {
-        index = 30;
-        score = 24;
+      document.getElementById("continueFromNoticeBtn").addEventListener("click", function () {
+        if (typeof nextActionAfterNotice === "function") {
+          nextActionAfterNotice();
+        }
+      });
+
+      document.getElementById("startBtn").addEventListener("click", function () {
+        phase = "normal";
+        qIndex = 0;
+        score = 0;
+        activePuzzle = QUESTIONS[0];
         show(quizScreen);
-        renderQuestion();
+        renderCurrentQuestion();
       });
 
       document.querySelectorAll(".pkg-card").forEach(function (card) {
@@ -570,15 +1146,41 @@
           card.classList.add("active");
           const price = card.getAttribute("data-price");
           const key = card.getAttribute("data-pkg");
-          currentPkg = { key: key, price: price, label: key === "solo" ? price + " (Tek Kişi)" : price + " (+1 Kişi)" };
-          document.getElementById("unlockPayBtn").textContent = price + " ile Raporu Aç & 4 Haneli Kod Üret";
+          selectedPkg = {
+            key: key,
+            price: price,
+            label: key === "solo" ? price + " (Tek Kişi)" : price + " (+1 Kişi)"
+          };
+          document.getElementById("goShopierBtn").textContent = "Shopier ile Ödemeye Geç (" + price + ") →";
         });
       });
 
-      document.getElementById("unlockPayBtn").addEventListener("click", function () {
+      function showResult(pkgLabel, code, remText) {
+        const ratio = score / 31;
+        const iq = Math.round(95 + ratio * 45);
+        const topPct = Math.max(2, Math.min(45, Math.round(35 - ratio * 30)));
+
+        document.getElementById("resultPkgBadge").textContent = pkgLabel;
+        document.getElementById("iqScore").textContent = iq + " IQ";
+        document.getElementById("correctStat").textContent = score + " / 31";
+        document.getElementById("cohortStat").textContent = profile.city + " • %" + topPct;
+        document.getElementById("profileStat").textContent = profile.age + " • " + profile.edu;
+        document.getElementById("resultSummary").textContent =
+          profile.city + " (" + profile.age + ", " + profile.edu + ") sıralamasında tahmini skorun " + iq + " IQ (TR Ort: 98.4 IQ). 3 kullanımlık 4 haneli hediye kodunu sevdiklerinle paylaşabilirsin.";
+        document.getElementById("giftCodeDisplay").textContent = code || "----";
+        document.getElementById("giftUsageText").textContent = remText || "Kalan hak: 3 / 3";
+        document.getElementById("shareStatus").textContent = "";
+        show(resultScreen);
+      }
+
+      document.getElementById("goShopierBtn").addEventListener("click", function () {
+        const targetUrl = selectedPkg.key === "solo" ? SHOPIER_SOLO_URL : SHOPIER_DUO_URL;
+        if (targetUrl) {
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
         const code = generateGiftCode();
         activeCode = code;
-        showResult(currentPkg.label, code, "Kalan hak: 3 / 3");
+        showResult(selectedPkg.label, code, "Kalan hak: 3 / 3");
       });
 
       document.getElementById("applyGiftBtn").addEventListener("click", function () {
@@ -592,21 +1194,28 @@
 
       document.getElementById("copyGiftBtn").addEventListener("click", function () {
         if (!activeCode) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(activeCode).catch(function () {});
-        document.getElementById("shareStatus").textContent = "4 haneli hediye kodu (" + activeCode + ") kopyalandı!";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(activeCode).catch(function () {});
+        }
+        document.getElementById("shareStatus").textContent = "4 haneli hediye kodu (" + activeCode + ") panoya kopyalandı!";
       });
 
       document.getElementById("shareGiftBtn").addEventListener("click", function () {
         if (!activeCode) return;
         const txt = "IQTurkiye.com 4 haneli hediye kodum: " + activeCode + " (3 kullanımlık). Sen de testini çöz: https://iqtestim.com.tr";
-        if (navigator.share) navigator.share({ title: "IQTurkiye.com Hediye Kodu", text: txt, url: "https://iqtestim.com.tr" }).catch(function () {});
-        else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+        if (navigator.share) {
+          navigator.share({ title: "IQTurkiye.com Hediye Kodu", text: txt, url: "https://iqtestim.com.tr" }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
         document.getElementById("shareStatus").textContent = "Paylaşım metni hazır: " + txt;
       });
 
       document.getElementById("restartBtn").addEventListener("click", function () {
-        index = 0;
+        phase = "normal";
+        qIndex = 0;
         score = 0;
+        activePuzzle = QUESTIONS[0];
         progressBar.style.width = "0%";
         topProgress.textContent = "Hazır";
         show(startScreen);
