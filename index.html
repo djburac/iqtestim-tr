@@ -507,7 +507,6 @@
       </div>
     </div>
 
-    <!-- GİRİŞ EKRANI -->
     <div id="introScreen" class="card screen active">
       <div class="iqturkiye-hero">
         <div class="iqturkiye-tag">IQTURKİYE.COM • KİLİTLİ AŞAMALI ANALİTİK TEST</div>
@@ -544,7 +543,6 @@
       <button type="button" id="startTestBtn" class="btn btn-primary">Teste Başla (31 Soru) →</button>
     </div>
 
-    <!-- SORU EKRANI -->
     <div id="quizScreen" class="card screen">
       <div class="progress-wrap">
         <div id="progressBar" class="progress-bar"></div>
@@ -561,7 +559,6 @@
       <div id="optionsGrid" class="options-grid"></div>
     </div>
 
-    <!-- KİLİTLİ SORU EKRANI (8. SORU VE 16. SORU) -->
     <div id="lockScreen" class="card screen">
       <div class="lock-banner">
         <div id="lockBadge" class="lock-badge">1. KİLİTLİ SORU • SORU 8 / 31</div>
@@ -607,7 +604,6 @@
       </div>
     </div>
 
-    <!-- SONUÇ KARTI EKRANI -->
     <div id="resultScreen" class="card screen">
       <div class="report-top">
         <span class="report-pill">✓ Rapor Açıldı</span>
@@ -664,10 +660,7 @@
       useGift: "/api/use-gift"
     };
 
-    // İsteğe bağlı doğrudan Shopier ödeme sayfa bağlantısı (webhook link dönmezse kullanılır)
     const SHOPIER_FALLBACK_URL = "";
-
-    // 1. Kilit: Soru 8 (index 7) | 2. Kilit: Soru 16 (index 15)
     const LOCKED_QUESTION_INDICES = [7, 15];
 
     function renderSequenceSvg(nodes) {
