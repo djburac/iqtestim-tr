@@ -50,7 +50,6 @@
       border-radius: 16px;
       padding: 12px 16px;
       margin-bottom: 16px;
-      backdrop-filter: blur(10px);
     }
 
     .brand {
@@ -95,7 +94,6 @@
       display: block;
     }
 
-    /* IQTurkiye Giriş Ekranı */
     .iqturkiye-hero {
       text-align: center;
       padding: 8px 4px 18px;
@@ -104,9 +102,7 @@
     }
 
     .iqturkiye-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
       background: rgba(59, 130, 246, 0.14);
       border: 1px solid rgba(59, 130, 246, 0.35);
       color: #93c5fd;
@@ -114,14 +110,12 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       margin-bottom: 12px;
     }
 
     .iqturkiye-logo-title {
       font-size: 30px;
       font-weight: 900;
-      letter-spacing: -0.5px;
       margin-bottom: 8px;
     }
 
@@ -141,39 +135,6 @@
       font-size: 14px;
       line-height: 1.55;
       margin-bottom: 18px;
-    }
-
-    .feature-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 540px) {
-      .feature-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .feature-chip {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
-      text-align: left;
-    }
-
-    .feature-chip strong {
-      display: block;
-      font-size: 13px;
-      color: #f8fafc;
-      margin-bottom: 2px;
-    }
-
-    .feature-chip span {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     .form-grid {
@@ -204,336 +165,4 @@
       color: var(--text);
       border-radius: 12px;
       padding: 11px 13px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .field input:focus, .field select:focus {
-      border-color: var(--blue);
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--emerald));
-      color: #04101f;
-      font-weight: 800;
-    }
-
-    .btn-pay {
-      background: linear-gradient(135deg, var(--emerald), var(--green));
-      color: #03150c;
-      font-weight: 800;
-    }
-
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .progress-wrap {
-      height: 8px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--emerald));
-      transition: width 0.25s ease;
-    }
-
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .q-tier {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(59, 130, 246, 0.16);
-      color: #93c5fd;
-    }
-
-    .q-prompt {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      line-height: 1.38;
-    }
-
-    .visual-stage {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 170px;
-    }
-
-    .visual-stage svg {
-      width: 100%;
-      max-width: 540px;
-      height: auto;
-      display: block;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .opt-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 15px 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .opt-btn:hover {
-      border-color: var(--blue);
-      background: #1c2d56;
-    }
-
-    .pay-banner {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .pay-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .iq-preview {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .plans-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .plans-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .plan-card {
-      background: var(--card-2);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      cursor: pointer;
-    }
-
-    .plan-card.selected {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .plan-price {
-      font-size: 22px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .plan-title {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 20px 0;
-    }
-
-    .gift-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .gift-row input {
-      flex: 1;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      outline: none;
-    }
-
-    .gift-row button {
-      width: auto;
-      padding: 12px 18px;
-      white-space: nowrap;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 13px;
-      min-height: 18px;
-      color: var(--muted);
-    }
-
-    .status-msg.error {
-      color: var(--danger);
-      font-weight: 600;
-    }
-
-    .status-msg.ok {
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-
-    .report-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .report-pill {
-      background: rgba(34, 197, 94, 0.15);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .metric-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .metric-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .metric-val {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .gift-share-box {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(16, 185, 129, 0.14));
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-
-    .gift-code-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 10px 0 8px;
-    }
-
-    .gift-code-big {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 5px;
-      color: #fff;
-    }
-
-    .copy-btn {
-      background: var(--card);
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
+      font-size:
