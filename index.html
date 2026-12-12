@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IQ Testim | 31 Soruluk Mobil IQ Testi</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131c36;
+      --card-2: #192447;
+      --text: #f3f6ff;
+      --muted: #9fb0d9;
+      --accent: #4f7cff;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .panel {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(79, 124, 255, 0.18);
+      color: #9ab5ff;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .question-title {
+      font-size: 18px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--accent-2);
+      color: #06210f;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .price-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 16px;
+      color: #7ee787;
+    }
+
+    .code-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .code-input {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .result-score {
+      font-size: 40px;
+      font-weight: 800;
+      color: #7ee787;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div>
+      <div class="topbar">
+        <span id="statusText">IQ Testim • Hazırlık</span>
+        <span id="counterText">0 / 31</span>
+      </div>
+      <div class="progress-wrap" style="margin-top: 8px;">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <script>
+    // Shopier ürün/ödeme bağlantılarınızı canlı bağlantılarla güncelleyin
+    const SHOPIER_LINKS = {
+      basic: "https://www.shopier.com/ShowProduct/api_pay4.php?id=BASIC_4990",
+      plus: "https://www.shopier.com/ShowProduct/api_pay4.php?id=PLUS_7990",
+      pro: "https://www.shopier.com/ShowProduct/api_pay4.php?id=PRO_9990"
+    };
+
+    const TOTAL_QUESTIONS = 31;
+    const questions = Array.from({ length: TOTAL_QUESTIONS }, (_, idx) => {
+      const qNum = idx + 1;
+      const base = (qNum * 3) % 17 + 4;
+      return {
+        num: qNum,
+        prompt: `Soru ${qNum}: Dizideki mantık örüntüsünü tamamlayın — [${base}, ${base + 3}, ${base + 6}, ?]`,
+        options: [
+          `${base + 8}`,
+          `${base + 9}`,
+          `${base + 11}`,
+          `${base + 12}`
+        ],
+        correctIndex: 1
+      };
+    });
+
+    let currentIndex = 0;
+    let score = 0;
+    let milestoneShown = { 8: false, 15: false };
+
+    const panel = document.getElementById("panel");
+    const statusText = document.getElementById("statusText");
+    const counterText = document.getElementById("counterText");
+    const progressBar = document.getElementById("progressBar");
+
+    function updateProgress() {
+      const shownCount = Math.min(currentIndex, TOTAL_QUESTIONS);
+      counterText.textContent = `${shownCount} / ${TOTAL_QUESTIONS}`;
+      progressBar.style.width = `${(shownCount / TOTAL_QUESTIONS) * 100}%`;
+    }
+
+    function renderIntro() {
+      statusText.textContent = "IQ Testim • Başlangıç";
+      updateProgress();
+      panel.innerHTML = `
+        <div>
+          <span class="badge">Mobil • 100dvh • 31 Soru</span>
+          <h1 style="font-size: 22px; margin-bottom: 10px;">Zeka ve Mantık Analizini Başlat</h1>
+          <p style="color: var(--muted); line-height: 1.5; font-size: 14px;">
+            31 soruluk akışı tamamla, 8. ve 15. sorulardaki ara analiz kilometre taşlarını geç ve sonucunu aç.
+          </p>
+        </div>
+        <button class="btn" onclick="startTest()">Teste Başla</button>
+      `;
+    }
+
+    function startTest() {
+      currentIndex = 0;
+      score = 0;
+      milestoneShown = { 8: false, 15: false };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const completedCount = currentIndex;
+      if ((completedCount === 8 && !milestoneShown[8]) || (completedCount === 15 && !milestoneShown[15])) {
+        milestoneShown[completedCount] = true;
+        renderMilestone(completedCount);
+        return;
+      }
+
+      if (currentIndex >= TOTAL_QUESTIONS) {
+        renderGate();
+        return;
+      }
+
+      const q = questions[currentIndex];
+      statusText.textContent = `IQ Testim • Soru ${q.num}`;
+      updateProgress();
+
+      panel.innerHTML = `
+        <div>
+          <span class="badge">Soru ${q.num} / ${TOTAL_QUESTIONS}</span>
+          <h2 class="question-title">${q.prompt}</h2>
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" onclick="answerQuestion(${i})">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="hint">Tek dokunuşla bir sonraki soruya geçilir.</div>
+      `;
+    }
+
+    function renderMilestone(step) {
+      statusText.textContent = `Ara Kilometre Taşı • Q${step}`;
+      panel.innerHTML = `
+        <div>
+          <span class="badge">Kilometre Taşı Q${step}</span>
+          <h2 class="question-title">Harika gidiyorsun — ilk ${step} soru tamamlandı!</h2>
+          <p style="color: var(--muted); line-height: 1.5; font-size: 14px;">
+            Hız ve doğruluk dengen kaydedildi. Kalan ${TOTAL_QUESTIONS - step} soruyu tamamlayarak nihai IQ skorunu hesaplayalım.
+          </p>
+        </div>
+        <button class="btn btn-green" onclick="renderQuestion()">Devam Et</button>
+      `;
+    }
+
+    function answerQuestion(selectedIdx) {
+      const q = questions[currentIndex];
+      if (selectedIdx === q.correctIndex) {
+        score += 1;
+      }
+      currentIndex += 1;
+      renderQuestion();
+    }
+
+    function generateGiftCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function getGiftStore() {
+      try {
+        return JSON.parse(localStorage.getItem("iqtestim_gift_codes") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveGiftStore(store) {
+      localStorage.setItem("iqtestim_gift_codes", JSON.stringify(store));
+    }
+
+    function issueGiftCodes(usages) {
+      const store = getGiftStore();
+      const created = [];
+      for (let i = 0; i < usages; i++) {
+        const code = generateGiftCode();
+        store[code] = { remaining: 1 };
+        created.push(code);
+      }
+      saveGiftStore(store);
+      return created;
+    }
+
+    function redeemGiftCode(rawCode) {
+      const code = (rawCode || "").trim().toUpperCase();
+      if (code.length !== 4) {
+        return { ok: false, message: "4 haneli geçerli bir hediye kodu girin." };
+      }
+      const store = getGiftStore();
+      if (!store[code] || store[code].remaining <= 0) {
+        return { ok: false, message: "Kod bulunamadı veya kullanım hakkı tükenmiş." };
+      }
+      store[code].remaining -= 1;
+      saveGiftStore(store);
+      return { ok: true, code };
+    }
+
+    function renderGate() {
+      statusText.textContent = "Sonuç Ekranı • Paket veya Hediye Kodu";
+      counterText.textContent = `${TOTAL_QUESTIONS} / ${TOTAL_QUESTIONS}`;
+      progressBar.style.width = "100%";
+
+      panel.innerHTML = `
+        <div>
+          <span class="badge">31 / 31 Tamamlandı</span>
+          <h2 class="question-title">IQ Raporun Hazır</h2>
+          <p style="color: var(--muted); font-size: 14px; line-height: 1.45;">
+            Detaylı IQ skorunu ve bilişsel profilini açmak için paket seç veya 4 haneli hediye kodunu gir.
+          </p>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div>
+                <strong>Temel Rapor</strong>
+                <div class="hint" style="margin-top:2px;">Skor + 1 hediye kodu</div>
+              </div>
+              <a href="${SHOPIER_LINKS.basic}" target="_blank" rel="noopener" class="price-tag" style="text-decoration:none;">49,90 TL</a>
+            </div>
+            <div class="price-card">
+              <div>
+                <strong>Detaylı Analiz</strong>
+                <div class="hint" style="margin-top:2px;">Tam rapor + 3 hediye kodu</div>
+              </div>
+              <a href="${SHOPIER_LINKS.plus}" target="_blank" rel="noopener" class="price-tag" style="text-decoration:none;">79,90 TL</a>
+            </div>
+            <div class="price-card">
+              <div>
+                <strong>Pro Paket</strong>
+                <div class="hint" style="margin-top:2px;">Tam rapor + 3 hediye kodu + sertifika</div>
+              </div>
+              <a href="${SHOPIER_LINKS.pro}" target="_blank" rel="noopener" class="price-tag" style="text-decoration:none;">99,90 TL</a>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <input id="giftInput" class="code-input" maxlength="4" placeholder="KOD4" />
+            <button class="btn btn-green" style="width:auto;" onclick="handleRedeem()">Kodu Kullan</button>
+          </div>
+          <div id="codeFeedback" class="hint"></div>
+        </div>
+
+        <button class="btn" style="background: var(--card-2); border: 1px solid var(--border);" onclick="startTest()">Testi Yeniden Başlat</button>
+      `;
+    }
+
+    function handleRedeem() {
+      const input = document.getElementById("giftInput");
+      const feedback = document.getElementById("codeFeedback");
+      const res = redeemGiftCode(input.value);
+      if (!res.ok) {
+        feedback.textContent = res.message;
+        feedback.style.color = "#f87171";
+        return;
+      }
+      renderResult(res.code);
+    }
+
+    function renderResult(usedCode) {
+      const estimatedIq = Math.min(145, Math.max(85, Math.round(85 + (score / TOTAL_QUESTIONS) * 55)));
+      const sharedCodes = issueGiftCodes(1);
+      statusText.textContent = "IQ Raporu Açıldı";
+
+      panel.innerHTML = `
+        <div>
+          <span class="badge">Doğrulanmış Erişim${usedCode ? ` • Kod: ${usedCode}` : ""}</span>
+          <h2 style="font-size: 16px; color: var(--muted);">Tahmini IQ Skorun</h2>
+          <div class="result-score">${estimatedIq}</div>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.5;">
+            31 sorudan <strong>${score}</strong> doğru yanıt verdin. Paylaşabileceğin tek kullanımlık 4 haneli hediye kodu:
+            <strong style="color: var(--text); letter-spacing: 2px;">${sharedCodes[0]}</strong>
+          </p>
+          <p class="hint">
+            Not: Tarayıcı tabanlı bu sürümde hediye kodları localStorage üzerinde tutulur; çoklu cihaz ve ödeme doğrulaması için ileride hafif bir sunucu/veritabanı katmanı ekleyebilirsiniz.
+          </p>
+        </div>
+        <button class="btn" onclick="startTest()">Yeni Test Başlat</button>
+      `;
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
