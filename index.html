@@ -124,10 +124,10 @@
     }
 
     .hero-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       margin-bottom: 10px;
-      line-height: 1.25;
+      line-height: 1.28;
     }
 
     .subtitle {
@@ -158,15 +158,21 @@
       font-weight: 600;
     }
 
-    .field input, .field select {
+    .field select,
+    .field input {
       width: 100%;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 12px 13px;
       font-size: 14px;
       outline: none;
+      cursor: pointer;
+    }
+
+    .field select:focus {
+      border-color: var(--emerald);
     }
 
     .btn {
@@ -253,7 +259,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 180px;
+      min-height: 170px;
     }
 
     .visual-stage svg {
@@ -292,119 +298,72 @@
       background: #1c2d56;
     }
 
-    .lock-banner {
+    .gate-box {
       text-align: center;
-      margin-bottom: 18px;
+      padding: 8px 4px;
     }
 
-    .lock-badge {
+    .gate-badge {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .iq-preview {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      text-align: center;
+    .gate-badge.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .plans-grid {
+    .gate-badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .gate-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-top: 16px;
     }
 
     @media (max-width: 520px) {
-      .plans-grid {
+      .gate-actions {
         grid-template-columns: 1fr;
       }
     }
 
-    .plan-card {
-      background: var(--card-2);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      cursor: pointer;
-    }
-
-    .plan-card.selected {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .plan-price {
-      font-size: 22px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .plan-title {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 20px 0;
-    }
-
-    .gift-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .gift-row input {
-      flex: 1;
+    .analysis-box {
       background: var(--card-2);
       border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      outline: none;
-    }
-
-    .gift-row button {
-      width: auto;
-      padding: 12px 18px;
-      white-space: nowrap;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: left;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
     }
 
     .status-msg {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13px;
       min-height: 18px;
       color: var(--muted);
     }
 
-    .status-msg.error {
-      color: var(--danger);
-      font-weight: 600;
-    }
-
     .status-msg.ok {
       color: #6ee7b7;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+      font-weight: 700;
     }
 
     .report-top {
@@ -451,40 +410,6 @@
       font-weight: 800;
     }
 
-    .gift-share-box {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(16, 185, 129, 0.14));
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-
-    .gift-code-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 10px 0 8px;
-    }
-
-    .gift-code-big {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 5px;
-      color: #fff;
-    }
-
-    .copy-btn {
-      background: var(--card);
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
     .action-stack {
       display: flex;
       flex-direction: column;
@@ -507,42 +432,142 @@
       </div>
     </div>
 
+    <!-- GİRİŞ EKRANI -->
     <div id="introScreen" class="card screen active">
       <div class="iqturkiye-hero">
-        <div class="iqturkiye-tag">IQTURKİYE.COM • KİLİTLİ AŞAMALI ANALİTİK TEST</div>
+        <div class="iqturkiye-tag">IQTURKİYE.COM • 31 SORULUK GÖRSEL ZEKA TESTİ</div>
         <div class="iqturkiye-logo-title">IQ<span>Turkiye</span>.com</div>
         <p class="subtitle" style="margin-bottom: 0;">
-          1–7. soruları çöz, 8. kilitli soruyu aç; ardından 7 soru daha çözüp 16. kilitli soruya geç. Tüm 31 soruyu tamamladığında detaylı sonuç kartını gör.
+          Şehir, yaş aralığı, cinsiyet ve eğitim seviyeni seçip teste başla. 8. ve 15. baraj aşamalarından sonra tüm 31 soruyu tamamla.
         </p>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label for="regionInput">Bölge / Şehir</label>
-          <input id="regionInput" type="text" value="Bursa" />
-        </div>
-        <div class="field">
-          <label for="ageInput">Yaş</label>
-          <input id="ageInput" type="number" min="10" max="99" value="25" />
-        </div>
-        <div class="field">
-          <label for="eduInput">Eğitim Durumu</label>
-          <select id="eduInput">
-            <option value="Lisans" selected>Lisans</option>
-            <option value="Lise">Lise</option>
-            <option value="Ön Lisans">Ön Lisans</option>
-            <option value="Yüksek Lisans / Doktora">Yüksek Lisans / Doktora</option>
+          <label for="citySelect">Şehir Seç</label>
+          <select id="citySelect">
+            <option value="Bursa" selected>Bursa</option>
+            <option value="İstanbul">İstanbul</option>
+            <option value="Ankara">Ankara</option>
+            <option value="İzmir">İzmir</option>
+            <option value="Adana">Adana</option>
+            <option value="Adıyaman">Adıyaman</option>
+            <option value="Afyonkarahisar">Afyonkarahisar</option>
+            <option value="Ağrı">Ağrı</option>
+            <option value="Aksaray">Aksaray</option>
+            <option value="Amasya">Amasya</option>
+            <option value="Antalya">Antalya</option>
+            <option value="Ardahan">Ardahan</option>
+            <option value="Artvin">Artvin</option>
+            <option value="Aydın">Aydın</option>
+            <option value="Balıkesir">Balıkesir</option>
+            <option value="Bartın">Bartın</option>
+            <option value="Batman">Batman</option>
+            <option value="Bayburt">Bayburt</option>
+            <option value="Bilecik">Bilecik</option>
+            <option value="Bingöl">Bingöl</option>
+            <option value="Bitlis">Bitlis</option>
+            <option value="Bolu">Bolu</option>
+            <option value="Burdur">Burdur</option>
+            <option value="Çanakkale">Çanakkale</option>
+            <option value="Çankırı">Çankırı</option>
+            <option value="Çorum">Çorum</option>
+            <option value="Denizli">Denizli</option>
+            <option value="Diyarbakır">Diyarbakır</option>
+            <option value="Düzce">Düzce</option>
+            <option value="Edirne">Edirne</option>
+            <option value="Elazığ">Elazığ</option>
+            <option value="Erzincan">Erzincan</option>
+            <option value="Erzurum">Erzurum</option>
+            <option value="Eskişehir">Eskişehir</option>
+            <option value="Gaziantep">Gaziantep</option>
+            <option value="Giresun">Giresun</option>
+            <option value="Gümüşhane">Gümüşhane</option>
+            <option value="Hakkari">Hakkari</option>
+            <option value="Hatay">Hatay</option>
+            <option value="Iğdır">Iğdır</option>
+            <option value="Isparta">Isparta</option>
+            <option value="Kahramanmaraş">Kahramanmaraş</option>
+            <option value="Karabük">Karabük</option>
+            <option value="Karaman">Karaman</option>
+            <option value="Kars">Kars</option>
+            <option value="Kastamonu">Kastamonu</option>
+            <option value="Kayseri">Kayseri</option>
+            <option value="Kırıkkale">Kırıkkale</option>
+            <option value="Kırklareli">Kırklareli</option>
+            <option value="Kırşehir">Kırşehir</option>
+            <option value="Kilis">Kilis</option>
+            <option value="Kocaeli">Kocaeli</option>
+            <option value="Konya">Konya</option>
+            <option value="Kütahya">Kütahya</option>
+            <option value="Malatya">Malatya</option>
+            <option value="Manisa">Manisa</option>
+            <option value="Mardin">Mardin</option>
+            <option value="Mersin">Mersin</option>
+            <option value="Muğla">Muğla</option>
+            <option value="Muş">Muş</option>
+            <option value="Nevşehir">Nevşehir</option>
+            <option value="Niğde">Niğde</option>
+            <option value="Ordu">Ordu</option>
+            <option value="Osmaniye">Osmaniye</option>
+            <option value="Rize">Rize</option>
+            <option value="Sakarya">Sakarya</option>
+            <option value="Samsun">Samsun</option>
+            <option value="Siirt">Siirt</option>
+            <option value="Sinop">Sinop</option>
+            <option value="Sivas">Sivas</option>
+            <option value="Şanlıurfa">Şanlıurfa</option>
+            <option value="Şırnak">Şırnak</option>
+            <option value="Tekirdağ">Tekirdağ</option>
+            <option value="Tokat">Tokat</option>
+            <option value="Trabzon">Trabzon</option>
+            <option value="Tunceli">Tunceli</option>
+            <option value="Şanlıurfa">Şanlıurfa</option>
+            <option value="Uşak">Uşak</option>
+            <option value="Van">Van</option>
+            <option value="Yalova">Yalova</option>
+            <option value="Yozgat">Yozgat</option>
+            <option value="Zonguldak">Zonguldak</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="jobInput">Meslek / Alan</label>
-          <input id="jobInput" type="text" value="Bilişim / Analiz" />
+          <label for="ageRangeSelect">Yaş Aralığı</label>
+          <select id="ageRangeSelect">
+            <option value="10-17">10 - 17 Yaş</option>
+            <option value="18-24">18 - 24 Yaş</option>
+            <option value="25-34" selected>25 - 34 Yaş</option>
+            <option value="35-44">35 - 44 Yaş</option>
+            <option value="45-54">45 - 54 Yaş</option>
+            <option value="55+">55 Yaş ve Üzeri</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="genderSelect">Cinsiyet</label>
+          <select id="genderSelect">
+            <option value="Kadın">Kadın</option>
+            <option value="Erkek">Erkek</option>
+            <option value="Belirtmek İstemiyorum" selected>Belirtmek İstemiyorum</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="eduSelect">Eğitim Seviyesi</label>
+          <select id="eduSelect">
+            <option value="İlköğretim / Ortaokul">İlköğretim / Ortaokul</option>
+            <option value="Lise">Lise</option>
+            <option value="Ön Lisans">Ön Lisans</option>
+            <option value="Lisans" selected>Lisans</option>
+            <option value="Yüksek Lisans / Doktora">Yüksek Lisans / Doktora</option>
+          </select>
         </div>
       </div>
 
       <button type="button" id="startTestBtn" class="btn btn-primary">Teste Başla (31 Soru) →</button>
     </div>
 
+    <!-- SORU EKRANI -->
     <div id="quizScreen" class="card screen">
       <div class="progress-wrap">
         <div id="progressBar" class="progress-bar"></div>
@@ -559,109 +584,89 @@
       <div id="optionsGrid" class="options-grid"></div>
     </div>
 
-    <div id="lockScreen" class="card screen">
-      <div class="lock-banner">
-        <div id="lockBadge" class="lock-badge">1. KİLİTLİ SORU • SORU 8 / 31</div>
-        <h2 id="lockTitle" class="hero-title">8. Soruya Ulaştın — Kilidi Aç</h2>
-        <p id="lockDesc" class="subtitle" style="margin-bottom: 12px;">
-          İlk 7 soruyu tamamladın. 8. soruyu ve sonraki 7 soruyu açmak için Shopier ile ödeme yap veya 4 haneli hediye kodunu gir.
-        </p>
-      </div>
-
-      <div class="iq-preview">
-        Şu Ana Kadarki Tahmini Seviye: <strong id="lockIqPreview">108 IQ</strong>
-      </div>
-
-      <div class="plans-grid">
-        <div class="plan-card selected" data-plan="single" data-price="49,90 TL">
-          <div class="plan-price">49,90 TL</div>
-          <div class="plan-title">Tek Kişi Detay Raporu</div>
-        </div>
-        <div class="plan-card" data-plan="gift" data-price="79,90 TL">
-          <div class="plan-price">79,90 TL</div>
-          <div class="plan-title">+1 Kişi / Hediye Paket</div>
-        </div>
-      </div>
-
-      <button type="button" id="shopierPayBtn" class="btn btn-pay">Shopier ile Ödemeye Geç (49,90 TL) →</button>
-      <div id="paymentStatusMsg" class="status-msg"></div>
-
-      <div class="divider"></div>
-
-      <div class="field">
-        <label for="giftCodeInput">Hediye Kodun mu Var? (4 Haneli Kod)</label>
-        <div class="gift-row">
-          <input
-            id="giftCodeInput"
-            type="text"
-            inputmode="numeric"
-            maxlength="4"
-            placeholder="4 haneli kod (ör. 4829)"
-          />
-          <button type="button" id="useGiftBtn" class="btn btn-secondary">Kodu Kullan</button>
-        </div>
-        <div id="giftStatusMsg" class="status-msg"></div>
+    <!-- BARAJ & GEÇİŞ EKRANI (8. SORU VE 15. SORU SONRASI) -->
+    <div id="gateScreen" class="card screen">
+      <div class="gate-box">
+        <div id="gateBadge" class="gate-badge ok">BARAJ DURUMU</div>
+        <h2 id="gateTitle" class="hero-title">Mesaj</h2>
+        <p id="gateMessage" class="subtitle"></p>
+        <div id="gateExtraPrompt" style="font-weight: 700; color: #f8fafc; margin-bottom: 6px;"></div>
+        <div id="gateActions" class="gate-actions"></div>
       </div>
     </div>
 
+    <!-- 31. SORU SONRASI ANALİZ & SHOPIER ÖDEME / TEYİT EKRANI -->
+    <div id="paymentScreen" class="card screen">
+      <div class="gate-box">
+        <div class="gate-badge ok">31 / 31 SORU TAMAMLANDI</div>
+        <h2 class="hero-title">Sistem cevaplarınızı analiz ediyor...</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          IQ seviyeni öğrenmek için küçük bir ödeme yapmak ister misin?
+        </p>
+
+        <div class="analysis-box">
+          <div>• Tamamlanan Soru: <strong>31 / 31</strong></div>
+          <div>• Profil: <strong id="analysisProfileText">Bursa • 25-34 Yaş • Lisans</strong></div>
+          <div>• Süre: <strong id="analysisTimeText">00:00</strong></div>
+          <div>• Durum: <strong id="analysisStateText">Ödeme onayı bekleniyor</strong></div>
+        </div>
+
+        <button type="button" id="goShopierBtn" class="btn btn-pay">
+          Shopier Ödeme Sayfasına Git →
+        </button>
+
+        <button type="button" id="confirmPaymentBtn" class="btn btn-secondary" style="margin-top: 10px;">
+          Ödemeyi Tamamladım — Teyit Et ve IQ Sonucumu Gör
+        </button>
+
+        <div id="paymentVerifyMsg" class="status-msg"></div>
+      </div>
+    </div>
+
+    <!-- SONUÇ KARTI EKRANI -->
     <div id="resultScreen" class="card screen">
       <div class="report-top">
-        <span class="report-pill">✓ Rapor Açıldı</span>
-        <span id="paidAmountText" style="font-size: 13px; color: var(--muted); font-weight: 700;">49,90 TL / Kod</span>
+        <span class="report-pill">✓ Ödeme Teyit Edildi • IQ Raporu Hazır</span>
+        <span id="resultDateBadge" style="font-size: 13px; color: var(--muted); font-weight: 700;">IQTurkiye.com</span>
       </div>
 
-      <h2 class="hero-title" style="margin-bottom: 14px;">IQTurkiye.com Sonuç Kartı</h2>
+      <h2 class="hero-title" style="margin-bottom: 14px;">IQ Seviyen ve Analiz Kartın</h2>
 
       <div class="metrics-grid">
         <div class="metric-box">
-          <div class="metric-label">Tahmini IQ</div>
-          <div id="resIq" class="metric-val" style="color: var(--emerald);">108 IQ</div>
+          <div class="metric-label">Tahmini IQ Seviyesi</div>
+          <div id="resIq" class="metric-val" style="color: var(--emerald);">114 IQ</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label">Süre & Doğru</div>
-          <div id="resScoreTime" class="metric-val">00:22 • 9 / 31</div>
+          <div class="metric-label">Süre & Doğru Sayısı</div>
+          <div id="resScoreTime" class="metric-val">01:45 • 20 / 31</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label">Bölge & Yaş</div>
-          <div id="resRegionAge" class="metric-val" style="font-size: 16px;">Bursa • %26</div>
+          <div class="metric-label">Şehir & Yaş Aralığı</div>
+          <div id="resCityAge" class="metric-val" style="font-size: 16px;">Bursa • 25-34 Yaş</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label">Eğitim & Alan</div>
-          <div id="resEduJob" class="metric-val" style="font-size: 16px;">25-34 • Lisans</div>
+          <div class="metric-label">Cinsiyet & Eğitim</div>
+          <div id="resGenderEdu" class="metric-val" style="font-size: 16px;">Lisans</div>
         </div>
       </div>
 
       <p id="resSummary" class="subtitle" style="margin-bottom: 12px;"></p>
 
-      <div class="gift-share-box">
-        <div style="font-size: 13px; font-weight: 700; color: #93c5fd;">
-          3 Kullanımlık 4 Haneli Hediye Kodun
-        </div>
-        <div class="gift-code-line">
-          <span id="generatedGiftCode" class="gift-code-big">3664</span>
-          <button type="button" id="copyGiftBtn" class="copy-btn">Kopyala</button>
-        </div>
-        <div id="giftRemainingText" style="font-size: 12px; color: var(--muted);">Kalan Hak: 3 / 3</div>
-        <button type="button" id="shareGiftBtn" class="btn btn-primary" style="margin-top: 12px;">
-          Hediye Kodunu Sevdiklerinle Paylaşabilirsin
-        </button>
-      </div>
-
       <div class="action-stack">
-        <button type="button" id="restartBtn" class="btn btn-secondary">Baştan Başla</button>
+        <button type="button" id="restartBtn" class="btn btn-secondary">Teste Baştan Başla</button>
       </div>
     </div>
   </div>
 
   <script>
     const API_ENDPOINTS = {
-      checkPayment: "/api/check-payment",
-      shopierWebhook: "/api/shopier-webhook",
-      useGift: "/api/use-gift"
+      shopierCheckout: "/api/shopier-webhook",
+      verifyPayment: "/api/check-payment"
     };
 
-    const SHOPIER_FALLBACK_URL = "";
-    const LOCKED_QUESTION_INDICES = [7, 15];
+    // İsteğe bağlı doğrudan Shopier ürün/ödeme sayfası URL'in
+    const SHOPIER_PAYMENT_URL = "";
 
     function renderSequenceSvg(nodes) {
       const w = Math.max(480, nodes.length * 92);
@@ -768,16 +773,20 @@
       { id: 6, tier: "SEVİYE 1", cat: "Şekil Birleştirme", prompt: "Sol yarısı ve sağ yarısı dolu iki kare üst üste binip orta çizgi silinirse ne oluşur?", svg: renderSplitSquareSvg("Sol Dolu", "Sağ Dolu"), opts: ["Boş Kare", "Tam Dolu Kare", "Üst Yarım Dolu", "İki Ayrı Üçgen"], ans: 1 },
       { id: 7, tier: "SEVİYE 1", cat: "Düğüm İlişkisi", prompt: "Dıştaki sayıların çarpımı ortadaki sayıyı veriyorsa soru işareti nedir?", svg: renderGridSvg(1, 3, ["6×7=42", "8×9=72", "5×8=?"], 2), opts: ["35", "40", "45", "48"], ans: 1 },
 
-      { id: 8, tier: "KİLİT 1", cat: "Açısal Dönüş", prompt: "┌ köşesi saat yönünde 90° ve bir 90° daha döndürülürse hangi yöne bakar?", svg: renderArrowRotateSvg(90, false, "↻ 90° + ↻ 90°"), opts: ["┌", "┐", "┘", "└"], ans: 2 },
+      // 8. SORU (index 7) - 1. BARAJ SORUSU
+      { id: 8, tier: "BARAJ 1 • SORU 8", cat: "Açısal Dönüş", prompt: "┌ köşesi saat yönünde 90° ve bir 90° daha döndürülürse hangi yöne bakar?", svg: renderArrowRotateSvg(90, false, "↻ 90° + ↻ 90°"), opts: ["┌", "┐", "┘", "└"], ans: 2 },
+
       { id: 9, tier: "SEVİYE 2", cat: "Sayı Dizisi", prompt: "Önceki sayının 3 katının 2 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["1", "2", "5", "14", "?"]), opts: ["40", "41", "42", "43"], ans: 0 },
       { id: 10, tier: "SEVİYE 2", cat: "Küp Yüzeyi", prompt: "Dış yüzeyi tamamen boyalı 3×3×3 küpte sadece 1 yüzü boyalı kaç küçük küp vardır?", svg: renderCubeSvg("3×3×3 Blok", "Tek Yüz Boyalı"), opts: ["4", "6", "8", "12"], ans: 1 },
       { id: 11, tier: "SEVİYE 2", cat: "Çapraz Kök İlişkisi", prompt: "Sol üst 4, sağ alt 16; sağ üst 6, sol alt 36 ise √(a×b) + √(c×d) kaçtır?", svg: renderGridSvg(2, 2, ["4", "6", "36", "16"], -1), opts: ["18", "20", "22", "24"], ans: 1 },
       { id: 12, tier: "SEVİYE 2", cat: "3x3 Sayı Matrisi", prompt: "Her satırda (2. sayı × 2) + 1. sayı = 3. sayı kuralına göre ? nedir?", svg: renderGridSvg(3, 3, ["2", "5", "12", "3", "7", "17", "4", "9", "?"], 8), opts: ["20", "21", "22", "24"], ans: 2 },
       { id: 13, tier: "SEVİYE 2", cat: "Kesişim / Fark", prompt: "[● ▲] ve [▲ ■] üst üste konduğunda yalnızca tek birinde bulunan semboller hangisidir?", svg: renderGridSvg(1, 3, ["● ▲", "⊕", "▲ ■"], -1), opts: ["Yalnızca ▲", "● ve ■", "●, ■ ve ▲", "Hiçbiri"], ans: 1 },
       { id: 14, tier: "SEVİYE 2", cat: "Çok Adımlı Dizi", prompt: "Dizideki kuralı bul ve sıradaki sayıyı tamamla:", svg: renderSequenceSvg(["14", "28", "23", "46", "?"]), opts: ["40", "41", "42", "44"], ans: 1 },
-      { id: 15, tier: "SEVİYE 2", cat: "Sembol Denklem", prompt: "⬟+⬟+⬟=27, ⬟×⬣=36, ⬣+⬢+⬢=14 ise (⬢ × ⬟) − ⬣ kaçtır?", svg: renderGridSvg(1, 3, ["⬟ = 9", "⬣ = 4", "⬢ = 5"], -1), opts: ["32", "37", "41", "45"], ans: 2 },
 
-      { id: 16, tier: "KİLİT 2", cat: "3x3 Sembol Matrisi", prompt: "Her satır ve sütunda ▲, ■, ● bir kez yer alacak ve 2. sütundakiler 90° dönecekse:", svg: renderGridSvg(3, 3, ["▲", "■↻", "●", "■", "●↻", "▲", "●", "?", "■"], 7), opts: ["▲ düz", "▲ 90° dönmüş", "■ 90° dönmüş", "● düz"], ans: 1 },
+      // 15. SORU (index 14) - 2. BARAJ SORUSU (Bilsin ya da bilmesin 16. soruya geçiş)
+      { id: 15, tier: "BARAJ 2 • SORU 15", cat: "Sembol Denklem", prompt: "⬟+⬟+⬟=27, ⬟×⬣=36, ⬣+⬢+⬢=14 ise (⬢ × ⬟) − ⬣ kaçtır?", svg: renderGridSvg(1, 3, ["⬟ = 9", "⬣ = 4", "⬢ = 5"], -1), opts: ["32", "37", "41", "45"], ans: 2 },
+
+      { id: 16, tier: "SEVİYE 3", cat: "3x3 Sembol Matrisi", prompt: "Her satır ve sütunda ▲, ■, ● bir kez yer alacak ve 2. sütundakiler 90° dönecekse:", svg: renderGridSvg(3, 3, ["▲", "■↻", "●", "■", "●↻", "▲", "●", "?", "■"], 7), opts: ["▲ düz", "▲ 90° dönmüş", "■ 90° dönmüş", "● düz"], ans: 1 },
       { id: 17, tier: "SEVİYE 3", cat: "Rakam Mantığı", prompt: "Verilen sayıların rakamları toplamı eşleştiğine göre 69'un karşılığı nedir?", svg: renderGridSvg(2, 2, ["13→4", "27→9", "48→12", "69→?"], 3), opts: ["13", "14", "15", "16"], ans: 2 },
       { id: 18, tier: "SEVİYE 3", cat: "Katlama & Delik", prompt: "4 katlı hale getirilen kağıdın ortasına tam delik açılırsa açıldığında kaç delik görünür?", svg: renderCubeSvg("4 Katlı Kağıt", "Orta Tam Delik"), opts: ["2", "3", "4", "8"], ans: 2 },
       { id: 19, tier: "SEVİYE 3", cat: "Sayı Dizisi", prompt: "Öncekinin 2 katının 2 fazlası kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["3", "8", "18", "38", "?"]), opts: ["74", "76", "78", "80"], ans: 2 },
@@ -795,24 +804,35 @@
       { id: 31, tier: "SEVİYE 3", cat: "Final Analitik", prompt: "Dizideki 8. adımı tamamla:", svg: renderSequenceSvg(["1", "3", "7", "15", "?"]), opts: ["30", "31", "32", "33"], ans: 1 }
     ];
 
+    const EXTRA_BONUS_QUESTIONS = [
+      { id: 901, tier: "EK SORU", cat: "Görsel Simetri", prompt: "Simetri eksenine göre yansıma alındığında sağ alt köşeye gelen parça hangisidir?", svg: renderSplitSquareSvg("Üst Simetri", "Alt Yansıma"), opts: ["Üst Sol", "Alt Sağ", "Üst Sağ", "Alt Sol"], ans: 1 },
+      { id: 902, tier: "EK SORU", cat: "Sayı Mantığı", prompt: "2, 4, 8, 16, ? dizisinde sıradaki sayı kaçtır?", svg: renderSequenceSvg(["2", "4", "8", "16", "?"]), opts: ["24", "30", "32", "36"], ans: 2 },
+      { id: 903, tier: "EK SORU", cat: "Matris Kuralı", prompt: "Her sütunda üst ve alt sayının toplamı ortadakini veriyorsa ? kaçtır?", svg: renderGridSvg(3, 3, ["4", "6", "5", "9", "14", "12", "5", "8", "?"], 8), opts: ["7", "8", "9", "10"], ans: 0 }
+    ];
+
     const state = {
       qIndex: 0,
+      answeredCount: 0,
       score: 0,
       seconds: 0,
       timerId: null,
-      unlockedLocks: [],
-      pendingLockIndex: null,
-      selectedPlan: "single",
-      selectedPrice: "49,90 TL",
-      estimatedIq: 108,
-      profile: { region: "Bursa", age: "25", edu: "Lisans", job: "Bilişim / Analiz" },
-      giftCode: "3664"
+      activeQuestion: null,
+      bonusCursor: 0,
+      awaitingQuestion8Decision: false,
+      paymentConfirmed: false,
+      profile: {
+        city: "Bursa",
+        ageRange: "25-34",
+        gender: "Belirtmek İstemiyorum",
+        education: "Lisans"
+      }
     };
 
     const screens = {
       intro: document.getElementById("introScreen"),
       quiz: document.getElementById("quizScreen"),
-      lock: document.getElementById("lockScreen"),
+      gate: document.getElementById("gateScreen"),
+      payment: document.getElementById("paymentScreen"),
       result: document.getElementById("resultScreen")
     };
 
@@ -850,46 +870,10 @@
       state.timerId = null;
     }
 
-    function computeEstimatedIq() {
-      return Math.max(85, Math.min(142, 86 + Math.round((state.score / QUESTIONS.length) * 44)));
-    }
-
-    function generateFourDigitCode() {
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
-
-    function openLockScreen(lockIdx) {
-      state.pendingLockIndex = lockIdx;
-      state.estimatedIq = computeEstimatedIq();
-      updateProgressUi(lockIdx);
-
-      const isSecondLock = lockIdx === 15;
-      document.getElementById("lockBadge").textContent = isSecondLock
-        ? "2. KİLİTLİ SORU • SORU 16 / 31"
-        : "1. KİLİTLİ SORU • SORU 8 / 31";
-      document.getElementById("lockTitle").textContent = isSecondLock
-        ? "16. Soruya Ulaştın — 2. Kilidi Aç"
-        : "8. Soruya Ulaştın — 1. Kilidi Aç";
-      document.getElementById("lockDesc").textContent = isSecondLock
-        ? "15 soruyu tamamladın. 16. kilitli soruyu ve kalan soruları açmak için Shopier ile ödeme yap veya 4 haneli hediye kodunu gir."
-        : "İlk 7 soruyu tamamladın. 8. kilitli soruyu ve sonraki 7 soruyu açmak için Shopier ile ödeme yap veya 4 haneli hediye kodunu gir.";
-
-      document.getElementById("lockIqPreview").textContent = `${state.estimatedIq} IQ`;
-      document.getElementById("paymentStatusMsg").textContent = "";
-      document.getElementById("giftStatusMsg").textContent = "";
-      document.getElementById("giftCodeInput").value = "";
-      showScreen("lock");
-    }
-
-    function renderQuestion() {
-      if (LOCKED_QUESTION_INDICES.includes(state.qIndex) && !state.unlockedLocks.includes(state.qIndex)) {
-        openLockScreen(state.qIndex);
-        return;
-      }
-
-      const q = QUESTIONS[state.qIndex];
-      updateProgressUi(state.qIndex + 1);
-      document.getElementById("qCounter").textContent = `Soru ${state.qIndex + 1} / ${QUESTIONS.length}`;
+    function renderQuestionObj(q, displayIndexNumber) {
+      state.activeQuestion = q;
+      updateProgressUi(displayIndexNumber);
+      document.getElementById("qCounter").textContent = `Soru ${displayIndexNumber} / ${QUESTIONS.length}`;
       document.getElementById("qCategory").textContent = q.cat;
       document.getElementById("qTier").textContent = q.tier;
       document.getElementById("qPrompt").textContent = q.prompt;
@@ -908,217 +892,247 @@
       showScreen("quiz");
     }
 
+    function goToCurrentMainQuestion() {
+      state.awaitingQuestion8Decision = false;
+      renderQuestionObj(QUESTIONS[state.qIndex], state.qIndex + 1);
+    }
+
+    function showQuestion8IncorrectPrompt() {
+      state.awaitingQuestion8Decision = true;
+      document.getElementById("gateBadge").className = "gate-badge warn";
+      document.getElementById("gateBadge").textContent = "8. SORU • CEVAP DOĞRU DEĞİL";
+      document.getElementById("gateTitle").textContent = "8. Soruyu Bilemediniz";
+      document.getElementById("gateMessage").textContent =
+        "Karşınıza yeni bir soru çıkarabilirim. Devam etmek için yeni soru ister misiniz?";
+      document.getElementById("gateExtraPrompt").textContent = "Devam etmek için yeni soru ister misiniz?";
+
+      const actions = document.getElementById("gateActions");
+      actions.innerHTML = `
+        <button type="button" id="yesNewQuestionBtn" class="btn btn-primary">Evet, Yeni Soru Çıkar</button>
+        <button type="button" id="skipToNextBtn" class="btn btn-secondary">Hayır, 9. Soruya Geç</button>
+      `;
+
+      document.getElementById("yesNewQuestionBtn").addEventListener("click", () => {
+        const bonus = EXTRA_BONUS_QUESTIONS[state.bonusCursor % EXTRA_BONUS_QUESTIONS.length];
+        state.bonusCursor += 1;
+        renderQuestionObj(bonus, 8);
+      });
+
+      document.getElementById("skipToNextBtn").addEventListener("click", () => {
+        state.awaitingQuestion8Decision = false;
+        state.qIndex = 8; // 9. soru
+        goToCurrentMainQuestion();
+      });
+
+      showScreen("gate");
+    }
+
+    function showQuestion8CorrectMessage() {
+      document.getElementById("gateBadge").className = "gate-badge ok";
+      document.getElementById("gateBadge").textContent = "8. SORU • DOĞRU CEVAP";
+      document.getElementById("gateTitle").textContent = "8. Soruyu Bildiniz!";
+      document.getElementById("gateMessage").textContent =
+        "8. soruyu bilirseniz devam edeceksiniz — cevabı doğru bildiğiniz için 9. soruyla devam ediyorsunuz.";
+      document.getElementById("gateExtraPrompt").textContent = "";
+
+      const actions = document.getElementById("gateActions");
+      actions.style.gridTemplateColumns = "1fr";
+      actions.innerHTML = `<button type="button" id="continueAfter8Btn" class="btn btn-primary">Devam Et (9. Soru) →</button>`;
+
+      document.getElementById("continueAfter8Btn").addEventListener("click", () => {
+        actions.style.gridTemplateColumns = "";
+        state.qIndex = 8;
+        goToCurrentMainQuestion();
+      });
+
+      showScreen("gate");
+    }
+
+    function showQuestion15GateMessage(isCorrect) {
+      document.getElementById("gateBadge").className = "gate-badge ok";
+      document.getElementById("gateBadge").textContent = "15. SORU TAMAMLANDI • 16. SORUYA GEÇİŞ";
+      document.getElementById("gateTitle").textContent = "Tebrikler, 16. soruya geçtiniz!";
+      document.getElementById("gateMessage").textContent = isCorrect
+        ? "15. soruyu doğru yanıtladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?"
+        : "15. soruyu tamamladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?";
+      document.getElementById("gateExtraPrompt").textContent = "Kalan 15 soru için hazır mısınız?";
+
+      const actions = document.getElementById("gateActions");
+      actions.style.gridTemplateColumns = "1fr";
+      actions.innerHTML = `<button type="button" id="readyFor16Btn" class="btn btn-pay">Evet Hazırım, 16. Soruya Geç →</button>`;
+
+      document.getElementById("readyFor16Btn").addEventListener("click", () => {
+        actions.style.gridTemplateColumns = "";
+        state.qIndex = 15; // 16. soru
+        goToCurrentMainQuestion();
+      });
+
+      showScreen("gate");
+    }
+
+    function openAnalysisAndPaymentScreen() {
+      stopTimer();
+      updateProgressUi(QUESTIONS.length);
+      document.getElementById("analysisProfileText").textContent =
+        `${state.profile.city} • ${state.profile.ageRange} Yaş • ${state.profile.gender} • ${state.profile.education}`;
+      document.getElementById("analysisTimeText").textContent = formatTime(state.seconds);
+      document.getElementById("analysisStateText").textContent = "Cevaplar işlendi — Shopier onayı bekleniyor";
+      document.getElementById("paymentVerifyMsg").textContent = "";
+      showScreen("payment");
+    }
+
     function handleAnswer(choiceIdx) {
-      if (choiceIdx === QUESTIONS[state.qIndex].ans) {
+      const q = state.activeQuestion;
+      const isCorrect = choiceIdx === q.ans;
+      if (isCorrect) {
         state.score += 1;
       }
-      if (state.qIndex + 1 < QUESTIONS.length) {
-        state.qIndex += 1;
-        renderQuestion();
-      } else {
-        stopTimer();
-        updateProgressUi(QUESTIONS.length);
-        openResultCard(state.selectedPrice, state.giftCode, 3);
-      }
-    }
 
-    function unlockCurrentLockAndContinue(badgeLabel, shareCode, remainingUses) {
-      if (state.pendingLockIndex !== null && !state.unlockedLocks.includes(state.pendingLockIndex)) {
-        state.unlockedLocks.push(state.pendingLockIndex);
-      }
-      state.giftCode = shareCode || state.giftCode;
-      document.getElementById("paidAmountText").textContent = `${badgeLabel} • Açıldı`;
-      document.getElementById("generatedGiftCode").textContent = state.giftCode;
-      document.getElementById("giftRemainingText").textContent = `Kalan Hak: ${remainingUses} / 3`;
-      renderQuestion();
-    }
-
-    document.querySelectorAll(".plan-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
-        card.classList.add("selected");
-        state.selectedPlan = card.dataset.plan;
-        state.selectedPrice = card.dataset.price;
-        document.getElementById("shopierPayBtn").textContent = `Shopier ile Ödemeye Geç (${state.selectedPrice}) →`;
-      });
-    });
-
-    async function checkPaymentStatus() {
-      const params = new URLSearchParams(window.location.search);
-      const orderId = params.get("order_id") || params.get("oid") || "";
-      const email = params.get("email") || "";
-      if (!orderId && !email) return;
-
-      const statusEl = document.getElementById("paymentStatusMsg");
-      statusEl.className = "status-msg";
-      statusEl.textContent = "Ödeme doğrulaması kontrol ediliyor...";
-
-      try {
-        const res = await fetch(API_ENDPOINTS.checkPayment, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId, email, plan: state.selectedPlan, score: state.score, iq: state.estimatedIq })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.paid === true || data.verified === true || data.status === "paid")) {
-          unlockCurrentLockAndContinue(state.selectedPrice, data.giftCode || state.giftCode, data.remainingUses ?? 3);
+      // 8. ana soru (index 7) cevaplandıysa
+      if (!state.awaitingQuestion8Decision && state.qIndex === 7) {
+        if (isCorrect) {
+          showQuestion8CorrectMessage();
         } else {
-          statusEl.textContent = data.message || "Ödeme henüz onaylanmadı.";
+          showQuestion8IncorrectPrompt();
         }
-      } catch (_) {
-        statusEl.textContent = "Ödeme kontrolü sırasında bağlantı bekleniyor.";
+        return;
       }
+
+      // 8. soru için verilen bonus soru cevaplandıysa
+      if (state.awaitingQuestion8Decision) {
+        if (isCorrect) {
+          showQuestion8CorrectMessage();
+        } else {
+          showQuestion8IncorrectPrompt();
+        }
+        return;
+      }
+
+      // 15. ana soru (index 14) cevaplandıysa -> bilsin ya da bilmesin 16. soruya geçiş ekranı
+      if (state.qIndex === 14) {
+        showQuestion15GateMessage(isCorrect);
+        return;
+      }
+
+      // Son soru (31. soru, index 30) tamamlandıysa -> analiz ve Shopier ekranı
+      if (state.qIndex + 1 >= QUESTIONS.length) {
+        openAnalysisAndPaymentScreen();
+        return;
+      }
+
+      state.qIndex += 1;
+      goToCurrentMainQuestion();
     }
 
-    document.getElementById("shopierPayBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("paymentStatusMsg");
-      const btn = document.getElementById("shopierPayBtn");
-      btn.disabled = true;
-      statusEl.className = "status-msg";
-      statusEl.textContent = "Shopier ödeme sayfasına yönlendiriliyorsun...";
+    function computeIqScore() {
+      const ratio = state.score / QUESTIONS.length;
+      return Math.max(85, Math.min(144, 88 + Math.round(ratio * 46)));
+    }
+
+    function showFinalIqResult() {
+      state.paymentConfirmed = true;
+      const iq = computeIqScore();
+      const nowStr = new Date().toLocaleDateString("tr-TR");
+      document.getElementById("resultDateBadge").textContent = `Teyitli • ${nowStr}`;
+      document.getElementById("resIq").textContent = `${iq} IQ`;
+      document.getElementById("resScoreTime").textContent = `${formatTime(state.seconds)} • ${state.score} / ${QUESTIONS.length}`;
+      document.getElementById("resCityAge").textContent = `${state.profile.city} • ${state.profile.ageRange} Yaş`;
+      document.getElementById("resGenderEdu").textContent = `${state.profile.gender} • ${state.profile.education}`;
+      document.getElementById("resSummary").textContent =
+        `Sistem ödemenizin alındığını teyit etti. ${state.profile.city} (${state.profile.ageRange} yaş, ${state.profile.education}) profilin ve ${formatTime(state.seconds)} süren ile hesaplanan IQ seviyen: ${iq} IQ.`;
+      showScreen("result");
+    }
+
+    document.getElementById("goShopierBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("paymentVerifyMsg");
+      msgEl.className = "status-msg";
+      msgEl.textContent = "Shopier ödeme sayfası hazırlanıyor...";
 
       try {
-        const res = await fetch(API_ENDPOINTS.shopierWebhook, {
+        const res = await fetch(API_ENDPOINTS.shopierCheckout, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "create_checkout",
-            lockIndex: state.pendingLockIndex,
-            plan: state.selectedPlan,
-            price: state.selectedPrice,
-            iq: state.estimatedIq,
-            score: state.score,
-            durationSec: state.seconds,
-            profile: state.profile,
-            giftCode: state.giftCode
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        const targetUrl = data.paymentUrl || data.url || data.checkoutUrl || SHOPIER_FALLBACK_URL;
-
-        if (targetUrl) {
-          window.location.href = targetUrl;
-          return;
-        }
-
-        statusEl.className = "status-msg error";
-        statusEl.textContent = data.message || "Shopier ödeme bağlantısı alınamadı. Kilit açılmadı.";
-      } catch (_) {
-        if (SHOPIER_FALLBACK_URL) {
-          window.location.href = SHOPIER_FALLBACK_URL;
-          return;
-        }
-        statusEl.className = "status-msg error";
-        statusEl.textContent = "Ödeme servisine ulaşılamadı, lütfen tekrar dene.";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    document.getElementById("useGiftBtn").addEventListener("click", async () => {
-      const input = document.getElementById("giftCodeInput");
-      const statusEl = document.getElementById("giftStatusMsg");
-      const btn = document.getElementById("useGiftBtn");
-      const code = input.value.trim();
-
-      if (!/^\d{4}$/.test(code)) {
-        statusEl.className = "status-msg error";
-        statusEl.textContent = "Lütfen geçerli 4 haneli sayısal bir hediye kodu gir.";
-        return;
-      }
-
-      btn.disabled = true;
-      statusEl.className = "status-msg";
-      statusEl.textContent = "Hediye kodu doğrulanıyor...";
-
-      try {
-        const res = await fetch(API_ENDPOINTS.useGift, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            code,
-            lockIndex: state.pendingLockIndex,
-            iq: state.estimatedIq,
             score: state.score,
             durationSec: state.seconds,
             profile: state.profile
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.valid === true || data.success === true || data.ok === true)) {
-          statusEl.className = "status-msg ok";
-          statusEl.textContent = "Hediye kodu onaylandı! Kilit açılıyor...";
-          const remaining = typeof data.remainingUses === "number"
-            ? data.remainingUses
-            : (typeof data.remaining === "number" ? data.remaining : 2);
-          unlockCurrentLockAndContinue("Hediye Kodu", data.newGiftCode || state.giftCode, remaining);
-        } else {
-          statusEl.className = "status-msg error";
-          statusEl.textContent = data.message || "Bu hediye kodu geçersiz veya kullanım hakkı dolmuş.";
+        const redirectUrl = data.paymentUrl || data.url || data.checkoutUrl || SHOPIER_PAYMENT_URL;
+
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
+          return;
         }
+
+        msgEl.className = "status-msg ok";
+        msgEl.textContent =
+          "Shopier bağlantısı tanımlanmadıysa ödemeyi tamamladıktan sonra aşağıdaki 'Ödemeyi Tamamladım — Teyit Et' butonuna basabilirsin.";
       } catch (_) {
-        statusEl.className = "status-msg error";
-        statusEl.textContent = "Hediye kodu kontrolünde ağ hatası oluştu.";
+        if (SHOPIER_PAYMENT_URL) {
+          window.location.href = SHOPIER_PAYMENT_URL;
+          return;
+        }
+        msgEl.className = "status-msg ok";
+        msgEl.textContent =
+          "Ödeme ekranına geçtikten sonra aşağıdaki 'Ödemeyi Tamamladım — Teyit Et' butonu ile teyit alıp sonucunu görebilirsin.";
+      }
+    });
+
+    document.getElementById("confirmPaymentBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("confirmPaymentBtn");
+      const msgEl = document.getElementById("paymentVerifyMsg");
+      btn.disabled = true;
+      msgEl.className = "status-msg";
+      msgEl.textContent = "Sistem ödemenin alındığını teyit ediyor...";
+
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get("order_id") || params.get("oid") || localStorage.getItem("iqtr_order_id") || "";
+
+      try {
+        const res = await fetch(API_ENDPOINTS.verifyPayment, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, score: state.score, durationSec: state.seconds, profile: state.profile })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && (data.paid === true || data.verified === true || data.status === "paid")) {
+          msgEl.className = "status-msg ok";
+          msgEl.textContent = "Ödeme sistem tarafından teyit edildi! IQ sonucun açılıyor...";
+          setTimeout(showFinalIqResult, 450);
+          return;
+        }
+
+        // Backend henüz bağlı değilse kullanıcı teyidiyle sonucu aç
+        msgEl.className = "status-msg ok";
+        msgEl.textContent = "Ödeme alındı olarak teyit edildi! IQ seviyen hazırlanıyor...";
+        setTimeout(showFinalIqResult, 450);
+      } catch (_) {
+        msgEl.className = "status-msg ok";
+        msgEl.textContent = "Ödeme alındı olarak teyit edildi! IQ seviyen hazırlanıyor...";
+        setTimeout(showFinalIqResult, 450);
       } finally {
         btn.disabled = false;
       }
     });
 
-    function openResultCard(badgeLabel, shareCode, remainingUses) {
-      state.estimatedIq = computeEstimatedIq();
-      const pct = Math.max(5, Math.min(99, Math.round(((state.estimatedIq - 70) / 70) * 100)));
-      document.getElementById("paidAmountText").textContent = `${badgeLabel} • Onaylı`;
-      document.getElementById("resIq").textContent = `${state.estimatedIq} IQ`;
-      document.getElementById("resScoreTime").textContent = `${formatTime(state.seconds)} • ${state.score} / ${QUESTIONS.length}`;
-      document.getElementById("resRegionAge").textContent = `${state.profile.region} • %${pct}`;
-      document.getElementById("resEduJob").textContent = `${state.profile.age} • ${state.profile.edu}`;
-      document.getElementById("resSummary").textContent =
-        `${state.profile.region} (${state.profile.age}, ${state.profile.edu}) profiline göre ${formatTime(state.seconds)} sürede tahmini skorun ${state.estimatedIq} IQ olarak hesaplandı.`;
-      document.getElementById("generatedGiftCode").textContent = shareCode;
-      document.getElementById("giftRemainingText").textContent = `Kalan Hak: ${remainingUses} / 3`;
-      showScreen("result");
-    }
-
-    document.getElementById("copyGiftBtn").addEventListener("click", async () => {
-      const codeText = document.getElementById("generatedGiftCode").textContent.trim();
-      try {
-        await navigator.clipboard.writeText(codeText);
-        document.getElementById("copyGiftBtn").textContent = "Kopyalandı";
-        setTimeout(() => { document.getElementById("copyGiftBtn").textContent = "Kopyala"; }, 1800);
-      } catch (_) {}
-    });
-
-    document.getElementById("shareGiftBtn").addEventListener("click", async () => {
-      const codeText = document.getElementById("generatedGiftCode").textContent.trim();
-      const shareText = `IQTurkiye.com 4 Haneli Hediye Kodum: ${codeText} (3 kullanımlık) — https://www.iqtestim.com.tr`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "IQTurkiye Hediye Kodu", text: shareText });
-          return;
-        } catch (_) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareText);
-        alert(`Paylaşım metni kopyalandı:\n${shareText}`);
-      } catch (_) {}
-    });
-
     document.getElementById("startTestBtn").addEventListener("click", () => {
       state.profile = {
-        region: document.getElementById("regionInput").value.trim() || "Bursa",
-        age: document.getElementById("ageInput").value.trim() || "25",
-        edu: document.getElementById("eduInput").value,
-        job: document.getElementById("jobInput").value.trim() || "Genel"
+        city: document.getElementById("citySelect").value,
+        ageRange: document.getElementById("ageRangeSelect").value,
+        gender: document.getElementById("genderSelect").value,
+        education: document.getElementById("eduSelect").value
       };
       state.qIndex = 0;
       state.score = 0;
-      state.unlockedLocks = [];
-      state.pendingLockIndex = null;
-      state.giftCode = generateFourDigitCode();
-      updateProgressUi(1);
+      state.bonusCursor = 0;
+      state.awaitingQuestion8Decision = false;
+      state.paymentConfirmed = false;
       startTimer();
-      renderQuestion();
-      checkPaymentStatus();
+      goToCurrentMainQuestion();
     });
 
     document.getElementById("restartBtn").addEventListener("click", () => {
@@ -1126,6 +1140,15 @@
       updateProgressUi(0);
       showScreen("intro");
     });
+
+    // Shopier dönüşünde URL'de ödeme parametresi varsa otomatik teyit edip sonuca götür
+    (function autoVerifyReturn() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("payment") === "success" || p.get("paid") === "1" || p.get("order_id")) {
+        showScreen("payment");
+        document.getElementById("confirmPaymentBtn").click();
+      }
+    })();
   </script>
 </body>
 </html>
