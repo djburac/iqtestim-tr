@@ -38,14 +38,14 @@
 
     .app {
       width: 100%;
-      max-width: 700px;
+      max-width: 720px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(14, 22, 43, 0.92);
+      background: rgba(14, 22, 43, 0.94);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 16px;
@@ -79,7 +79,7 @@
     }
 
     .card {
-      background: rgba(14, 22, 43, 0.96);
+      background: rgba(14, 22, 43, 0.97);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px 20px;
@@ -203,11 +203,12 @@
     }
 
     .progress-wrap {
-      height: 8px;
+      height: 10px;
       background: var(--card-2);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 18px;
+      border: 1px solid var(--border);
     }
 
     .progress-bar {
@@ -252,12 +253,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 165px;
+      min-height: 180px;
     }
 
     .visual-stage svg {
       width: 100%;
-      max-width: 540px;
+      max-width: 580px;
       height: auto;
       display: block;
     }
@@ -540,7 +541,7 @@
         </div>
       </div>
 
-      <button id="startTestBtn" class="btn btn-primary">Teste Başla (31 Soru) →</button>
+      <button type="button" id="startTestBtn" class="btn btn-primary">Teste Başla (31 Soru) →</button>
     </div>
 
     <!-- SORU EKRANI -->
@@ -566,7 +567,7 @@
         <div id="lockBadge" class="lock-badge">1. KİLİTLİ SORU • SORU 8 / 31</div>
         <h2 id="lockTitle" class="hero-title">8. Soruya Ulaştın — Kilidi Aç</h2>
         <p id="lockDesc" class="subtitle" style="margin-bottom: 12px;">
-          İlk 7 soruyu tamamladın. 8. soruyu ve sonraki 7 soruyu açmak için ödeme yap veya 4 haneli hediye kodunu gir.
+          İlk 7 soruyu tamamladın. 8. soruyu ve sonraki 7 soruyu açmak için Shopier ile ödeme yap veya 4 haneli hediye kodunu gir.
         </p>
       </div>
 
@@ -585,7 +586,7 @@
         </div>
       </div>
 
-      <button id="shopierPayBtn" class="btn btn-pay">Shopier ile Ödemeye Geç (49,90 TL) →</button>
+      <button type="button" id="shopierPayBtn" class="btn btn-pay">Shopier ile Ödemeye Geç (49,90 TL) →</button>
       <div id="paymentStatusMsg" class="status-msg"></div>
 
       <div class="divider"></div>
@@ -600,7 +601,7 @@
             maxlength="4"
             placeholder="4 haneli kod (ör. 4829)"
           />
-          <button id="useGiftBtn" class="btn btn-secondary">Kodu Kullan</button>
+          <button type="button" id="useGiftBtn" class="btn btn-secondary">Kodu Kullan</button>
         </div>
         <div id="giftStatusMsg" class="status-msg"></div>
       </div>
@@ -642,16 +643,16 @@
         </div>
         <div class="gift-code-line">
           <span id="generatedGiftCode" class="gift-code-big">3664</span>
-          <button id="copyGiftBtn" class="copy-btn">Kopyala</button>
+          <button type="button" id="copyGiftBtn" class="copy-btn">Kopyala</button>
         </div>
         <div id="giftRemainingText" style="font-size: 12px; color: var(--muted);">Kalan Hak: 3 / 3</div>
-        <button id="shareGiftBtn" class="btn btn-primary" style="margin-top: 12px;">
+        <button type="button" id="shareGiftBtn" class="btn btn-primary" style="margin-top: 12px;">
           Hediye Kodunu Sevdiklerinle Paylaşabilirsin
         </button>
       </div>
 
       <div class="action-stack">
-        <button id="restartBtn" class="btn btn-secondary">Baştan Başla</button>
+        <button type="button" id="restartBtn" class="btn btn-secondary">Baştan Başla</button>
       </div>
     </div>
   </div>
@@ -663,33 +664,35 @@
       useGift: "/api/use-gift"
     };
 
+    // İsteğe bağlı doğrudan Shopier ödeme sayfa bağlantısı (webhook link dönmezse kullanılır)
+    const SHOPIER_FALLBACK_URL = "";
+
     // 1. Kilit: Soru 8 (index 7) | 2. Kilit: Soru 16 (index 15)
     const LOCKED_QUESTION_INDICES = [7, 15];
 
     function renderSequenceSvg(nodes) {
-      const w = Math.max(460, nodes.length * 88);
+      const w = Math.max(480, nodes.length * 92);
       const items = nodes.map((txt, i) => {
-        const x = 14 + i * 86;
+        const x = 16 + i * 90;
         const isLast = i === nodes.length - 1;
         const fill = isLast ? "#1e3a8a" : "#0f1c38";
         const stroke = isLast ? "#38bdf8" : "#475569";
         const arrow = i < nodes.length - 1
-          ? `<path d="M ${x + 64} 55 L ${x + 82} 55 M ${x + 77} 50 L ${x + 82} 55 L ${x + 77} 60" stroke="#10b981" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+          ? `<path d="M ${x + 66} 58 L ${x + 86} 58 M${x + 80} 52 L ${x + 86} 58 L${x + 80} 64" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
           : "";
         return `
-          <rect x="${x}" y="25" width="60" height="60" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-          <text x="${x + 30}" y="62" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800">${txt}</text>
-          ${arrow}
+          <rect x="${x}" y="26" width="64" height="64" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+          <text x="${x + 32}" y="65" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800">${txt}</text>${arrow}
         `;
       }).join("");
-      return `<svg viewBox="0 0 ${w} 110" xmlns="http://www.w3.org/2000/svg">${items}</svg>`;
+      return `<svg viewBox="0 0 ${w} 116" xmlns="http://www.w3.org/2000/svg">${items}</svg>`;
     }
 
     function renderGridSvg(rows, cols, cells, highlightIndex = -1) {
-      const cellW = 96;
-      const cellH = 54;
+      const cellW = 104;
+      const cellH = 58;
       const padX = 24;
-      const padY = 14;
+      const padY = 16;
       const width = cols * cellW + padX * 2;
       const height = rows * cellH + padY * 2;
       let rects = "";
@@ -700,11 +703,11 @@
           const y = padY + r * cellH;
           const isTarget = idx === highlightIndex;
           rects += `
-            <rect x="${x}" y="${y}" width="${cellW - 8}" height="${cellH - 8}" rx="10"
+            <rect x="${x}" y="${y}" width="${cellW - 10}" height="${cellH - 10}" rx="12"
               fill="${isTarget ? "#1d4ed8" : "#0f1c38"}"
-              stroke="${isTarget ? "#60a5fa" : "#334155"}" stroke-width="2"/>
-            <text x="${x + (cellW - 8) / 2}" y="${y + (cellH - 8) / 2 + 6}"
-              text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="800">${cells[idx] ?? ""}</text>
+              stroke="${isTarget ? "#60a5fa" : "#334155"}" stroke-width="2.2"/>
+            <text x="${x + (cellW - 10) / 2}" y="${y + (cellH - 10) / 2 + 6}"
+              text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">${cells[idx] ?? ""}</text>
           `;
         }
       }
@@ -713,38 +716,41 @@
 
     function renderArrowRotateSvg(angleDeg, filled, titleText) {
       return `
-        <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="14" width="120" height="106" rx="16" fill="#0f1c38" stroke="#334155" stroke-width="2"/>
-          <g transform="translate(80, 67) rotate(${angleDeg})">
-            <polygon points="0,-28 24,20 -24,20" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3.5"/>
+        <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="18" width="130" height="114" rx="16" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <g transform="translate(89, 75) rotate(${angleDeg})">
+            <polygon points="0,-32 27,22 -27,22" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3.6"/>
           </g>
-          <path d="M 162 67 L 240 67 M 232 59 L 242 67 L 232 75" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <text x="201" y="51" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">${titleText}</text>
-          <rect x="260" y="14" width="140" height="106" rx="16" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
-          <text x="330" y="75" text-anchor="middle" fill="#f8fafc" font-size="28" font-weight="900">?</text>
+          <path d="M 176 75 L 266 75 M 257 66 L 268 75 L 257 84" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="221" y="57" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="800">${titleText}</text>
+          <rect x="290" y="18" width="146" height="114" rx="16" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="363" y="84" text-anchor="middle" fill="#f8fafc" font-size="30" font-weight="900">?</text>
         </svg>
       `;
     }
 
     function renderCubeSvg(sizeLabel, subLabel) {
       return `
-        <svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(115, 20)">
-            <polygon points="35,0 95,0 120,25 60,25" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
-            <polygon points="0,25 60,25 60,85 0,85" fill="#0f1c38" stroke="#38bdf8" stroke-width="2"/>
-            <polygon points="60,25 120,25 120,85 60,85" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
-            <line x1="20" y1="25" x2="20" y2="85" stroke="#334155" stroke-width="1.5"/>
-            <line x1="40" y1="25" x2="40" y2="85" stroke="#334155" stroke-width="1.5"/>
-            <line x1="0" y1="45" x2="60" y2="45" stroke="#334155" stroke-width="1.5"/>
-            <line x1="0" y1="65" x2="60" y2="65" stroke="#334155" stroke-width="1.5"/>
+        <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(95, 22)">
+            <polygon points="38,0 104,0 132,28 66,28" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.2"/>
+            <polygon points="0,28 66,28 66,94 0,94" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+            <polygon points="66,28 132,28 132,94 66,94" fill="#172554" stroke="#3b82f6" stroke-width="2.2"/>
+            <line x1="22" y1="28" x2="22" y2="94" stroke="#475569" stroke-width="1.6"/>
+            <line x1="44" y1="28" x2="44" y2="94" stroke="#475569" stroke-width="1.6"/>
+            <line x1="0" y1="50" x2="66" y2="50" stroke="#475569" stroke-width="1.6"/>
+            <line x1="0" y1="72" x2="66" y2="72" stroke="#475569" stroke-width="1.6"/>
           </g>
-          <rect x="255" y="25" width="160" height="90" rx="14" fill="#0f1c38" stroke="#10b981" stroke-width="2"/>
-          <text x="335" y="61" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="800">${sizeLabel}</text>
-          <text x="335" y="88" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">${subLabel}</text>
+          <rect x="255" y="28" width="180" height="96" rx="14" fill="#0f1c38" stroke="#10b981" stroke-width="2.2"/>
+          <text x="345" y="66" text-anchor="middle" fill="#6ee7b7" font-size="17" font-weight="800">${sizeLabel}</text>
+          <text x="345" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">${subLabel}</text>
         </svg>
       `;
     }
 
-    const QUESTIONS = [
-      // 1 - 7. Sorular (1. Kilit öncesi)
-      { id: 1
+    function renderSplitSquareSvg(leftLabel, rightLabel) {
+      return `
+        <svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="20" width="96" height="96" rx="14" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <rect x="40" y="20" width="48" height="96" rx="12" fill="rgba(16,185,129,0.35)"/>
+          <text x="88" y="132
