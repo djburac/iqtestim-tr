@@ -1,1358 +1,265 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IQTurkiye.com | 31 Soruluk Görsel Zeka Testi</title>
-  <style>
-    :root {
-      --bg: #070b16;
-      --card: #0e162b;
-      --card-2: #152242;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --green: #22c55e;
-      --blue: #3b82f6;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      height: 100dvh;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #152952 0%, var(--bg) 70%);
-      color: var(--text);
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 450px;
-      height: 100%;
-      max-height: 790px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-      padding: 0 4px;
-      flex-shrink: 0;
-    }
-
-    .top-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-pill {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--emerald), var(--blue));
-      transition: width 0.25s ease;
-    }
-
-    .card {
-      flex: 1;
-      min-height: 0;
-      background: rgba(14, 22, 43, 0.97);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 9px;
-      overflow-y: auto;
-    }
-
-    .brand-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: grid;
-      place-items: center;
-      color: #34d399;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .tr-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    h1 {
-      font-size: 21px;
-      line-height: 1.2;
-      letter-spacing: -0.3px;
-    }
-
-    h1 .green-hl {
-      color: var(--green);
-    }
-
-    p {
-      font-size: 12.5px;
-      line-height: 1.42;
-      color: var(--muted);
-    }
-
-    p strong {
-      color: var(--text);
-    }
-
-    .profile-box {
-      background: rgba(8, 13, 27, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .profile-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-
-    .profile-top .lbl {
-      color: #60a5fa;
-      text-transform: uppercase;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .field-lbl {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 10px;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .chip-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .chip-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .chip-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 4px;
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip-btn.active {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-    }
-
-    .start-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #04130c;
-      background: linear-gradient(90deg, var(--emerald), var(--green));
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
-      flex-shrink: 0;
-    }
-
-    .start-btn:active {
-      transform: scale(0.98);
-    }
-
-    .secondary-btn {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .back-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .back-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      font-size: 10.5px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .q-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .q-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .q-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .gate-banner {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 13px;
-      padding: 9px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.38;
-      flex-shrink: 0;
-    }
-
-    .matrix-stage {
-      flex: 1;
-      min-height: 0;
-      background: #090e1c;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .matrix-stage svg {
-      width: 100%;
-      height: 100%;
-      max-width: 256px;
-      max-height: 256px;
-      display: block;
-    }
-
-    .answers-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .ans-card {
-      aspect-ratio: 1 / 1;
-      background: var(--card-2);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 7px;
-      cursor: pointer;
-    }
-
-    .ans-card:active {
-      transform: scale(0.95);
-    }
-
-    .ans-card.selected {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.22);
-    }
-
-    .ans-card.wrong {
-      border-color: var(--danger);
-      background: rgba(239, 68, 68, 0.2);
-    }
-
-    .ans-card svg {
-      width: 100%;
-      height: 100%;
-      max-width: 46px;
-      max-height: 46px;
-      display: block;
-    }
-
-    .center-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      padding: 2px 4px;
-    }
-
-    .pulse-ring {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 3px solid rgba(16, 185, 129, 0.25);
-      border-top-color: var(--green);
-      display: grid;
-      place-items: center;
-      animation: spin 1.1s linear infinite;
-    }
-
-    .pulse-inner {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(16, 185, 129, 0.16);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      font-weight: 800;
-      color: #6ee7b7;
-      animation: counterSpin 1.1s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes counterSpin {
-      to { transform: rotate(-360deg); }
-    }
-
-    .blurred-iq-box {
-      width: 100%;
-      background: rgba(9, 14, 28, 0.92);
-      border: 1px dashed rgba(245, 158, 11, 0.55);
-      border-radius: 13px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .blurred-iq-label {
-      font-size: 11.5px;
-      color: #fde68a;
-      font-weight: 700;
-      text-align: left;
-    }
-
-    .blurred-iq-value {
-      font-size: 20px;
-      font-weight: 900;
-      color: #34d399;
-      filter: blur(7px);
-      user-select: none;
-      letter-spacing: 1px;
-    }
-
-    .paywall-box, .gift-box {
-      background: rgba(8, 13, 27, 0.85);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .pkg-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .pkg-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .pkg-card.active {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.16);
-    }
-
-    .pkg-card strong {
-      display: block;
-      font-size: 15.5px;
-      color: #6ee7b7;
-    }
-
-    .pkg-card span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .shopier-btn {
-      width: 100%;
-      border: none;
-      border-radius: 13px;
-      padding: 13px 15px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #04130c;
-      background: linear-gradient(90deg, var(--emerald), var(--green));
-      cursor: pointer;
-    }
-
-    .share-btn {
-      width: 100%;
-      border: none;
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #d97706, var(--amber));
-      cursor: pointer;
-    }
-
-    .gift-code-banner {
-      background: #060a14;
-      border: 1px dashed #fbbf24;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .gift-code-val {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #fbbf24;
-    }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .stat-box {
-      background: #090e1c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-    }
-
-    .stat-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .stat-box strong {
-      font-size: 15.5px;
-    }
-
-    .status-note {
-      font-size: 11.5px;
-      color: #fbbf24;
-      min-height: 15px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <div class="topbar">
-      <span>IQTurkiye.com • 31 Görsel Matris</span>
-      <div class="top-meta">
-        <span class="timer-pill" id="timerPill">00:00</span>
-        <span id="topProgress">Hazır</span>
-      </div>
-    </div>
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-
-    <!-- 1. Açılış Ekranı -->
-    <section class="card" id="startScreen">
-      <div class="brand-head">
-        <div class="brand-left">
-          <div class="brand-logo">☀</div>
-          <div>
-            <div class="brand-title">IQTurkiye.com</div>
-            <div class="brand-sub">Türkiye Bilişsel Ölçüm Platformu</div>
-          </div>
-        </div>
-        <div class="tr-pill">● TR Ort: 98.4 IQ</div>
-      </div>
-
-      <div>
-        <h1 style="margin-bottom:5px;">Türkiye'nin Zeka Ortalamasına Göre <span class="green-hl">Sen Neredesin?</span></h1>
-        <p>Okuma yorgunluğu yok! <strong>31 saf görsel matris sorusu</strong> ve baraj sorularıyla şehrindeki ve yaş grubundaki gerçek sıralamanı gör.</p>
-      </div>
-
-      <div class="profile-box">
-        <div class="profile-top">
-          <span class="lbl">KIYASLAMA PROFİLİ</span>
-          <span>15 Saniyede Seç</span>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="field-lbl" for="citySelect">Şehir (81 İl)</label>
-            <select id="citySelect">
-              <option value="Bursa" selected>Bursa</option>
-              <option value="İstanbul">İstanbul</option>
-              <option value="Ankara">Ankara</option>
-              <option value="İzmir">İzmir</option>
-              <option value="Antalya">Antalya</option>
-              <option value="Konya">Konya</option>
-              <option value="Adana">Adana</option>
-              <option value="Gaziantep">Gaziantep</option>
-              <option value="Kocaeli">Kocaeli</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl" for="eduSelect">Eğitim Durumu</label>
-            <select id="eduSelect">
-              <option value="Lise">Lise</option>
-              <option value="Ön Lisans">Ön Lisans</option>
-              <option value="Lisans" selected>Lisans</option>
-              <option value="Yüksek Lisans">Yüksek Lisans</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <span class="field-lbl">Yaş Grubu</span>
-          <div class="chip-row-4" id="ageChips">
-            <button type="button" class="chip-btn" data-val="18-24">18-24</button>
-            <button type="button" class="chip-btn active" data-val="25-34">25-34</button>
-            <button type="button" class="chip-btn" data-val="35-44">35-44</button>
-            <button type="button" class="chip-btn" data-val="45+">45+</button>
-          </div>
-        </div>
-        <div>
-          <span class="field-lbl">Cinsiyet</span>
-          <div class="chip-row-3" id="genderChips">
-            <button type="button" class="chip-btn" data-val="Kadın">Kadın</button>
-            <button type="button" class="chip-btn active" data-val="Erkek">Erkek</button>
-            <button type="button" class="chip-btn" data-val="Belirtmek İstemiyorum">Belirtmek İstemiyorum</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="start-btn" id="startBtn">Testi Başlat →</button>
-
-      <div class="trust-strip">
-        <span>✓ Tek Seferlik Ödeme</span>
-        <span>•</span>
-        <span>✓ Gizli Abonelik Yoktur</span>
-        <span>•</span>
-        <span>🛡️ 3D Secure Güvencesi</span>
-      </div>
-    </section>
-
-    <!-- 2. Görsel Soru Ekranı -->
-    <section class="card hidden" id="quizScreen">
-      <div class="q-top">
-        <div class="q-left">
-          <button type="button" class="back-btn" id="backBtn">← Geri</button>
-          <span class="q-pill" id="qPill">1 / 31</span>
-        </div>
-        <span style="font-size:11px;color:var(--muted);" id="qTag">Görsel Matris</span>
-      </div>
-      <div class="gate-banner hidden" id="gateBanner"></div>
-      <div class="matrix-stage" id="matrixStage"></div>
-      <div class="answers-grid" id="answersGrid"></div>
-      <button type="button" class="secondary-btn hidden" id="retryAltBtn">
-        Tekrar denemek istersen başka soru gönderebilirim
-      </button>
-    </section>
-
-    <!-- 3. Baraj Geçiş / Bilgilendirme Kartı -->
-    <section class="card hidden" id="gateNoticeScreen">
-      <div class="center-box" style="flex:1;">
-        <div class="pulse-inner" id="noticeIcon">✓</div>
-        <h1 id="noticeTitle"></h1>
-        <p id="noticeDesc"></p>
-      </div>
-      <button type="button" class="start-btn" id="continueFromNoticeBtn">Devam Et →</button>
-    </section>
-
-    <!-- 4. 31. Soru Sonrası Analiz & Ödeme Yönlendirme Kartı -->
-    <section class="card hidden" id="analysisPaywallScreen">
-      <div class="center-box">
-        <div class="pulse-ring"><div class="pulse-inner">IQ</div></div>
-        <h1>Tebrikler! 31 Soruyu Tamamladın</h1>
-        <p><strong>Verdiğin tüm soruların cevaplarını sistem analiz ediyor...</strong></p>
-        <div class="blurred-iq-box">
-          <span class="blurred-iq-label">Tahmini IQ Derecen (Kilitli)</span>
-          <span class="blurred-iq-value" id="blurredIqText">124 IQ</span>
-        </div>
-      </div>
-
-      <div class="paywall-box">
-        <p style="color:#e2e8f0;font-weight:700;font-size:12.5px;">
-          Sonucu görmek için ufak bir ödeme yapmak ister misin?
-        </p>
-
-        <div class="pkg-row" id="pkgSelector">
-          <button type="button" class="pkg-card active" data-pkg="solo" data-price="49,90 TL">
-            <strong>49,90 TL</strong>
-            <span>Tek Kişi Detay Raporu</span>
-          </button>
-          <button type="button" class="pkg-card" data-pkg="duo" data-price="79,90 TL">
-            <strong>79,90 TL</strong>
-            <span>+1 Kişi / Hediye Paket</span>
-          </button>
-        </div>
-
-        <button type="button" class="shopier-btn" id="goShopierBtn">
-          Shopier ile Ödemeye Geç (49,90 TL) →
-        </button>
-
-        <div style="border-top:1px solid var(--border);padding-top:8px;">
-          <label class="field-lbl" for="giftCodeInput">Hediye Kodun mu Var? (4 Haneli Kod)</label>
-          <div class="input-row">
-            <input type="text" id="giftCodeInput" maxlength="4" placeholder="4 haneli kod (ör. 4829)" />
-            <button type="button" class="secondary-btn" style="width:auto;" id="applyGiftBtn">Kodu Kullan</button>
-          </div>
-        </div>
-        <div class="status-note" id="payStatus"></div>
-      </div>
-    </section>
-
-    <!-- 5. Sonuç & Hediye Kodu Kartı -->
-    <section class="card hidden" id="resultScreen">
-      <div class="brand-head">
-        <span class="tr-pill">● Rapor Açıldı</span>
-        <span style="font-size:11px;color:var(--muted);" id="resultPkgBadge">49,90 TL</span>
-      </div>
-      <h1>IQTurkiye.com Sonuç Kartı</h1>
-      <div class="report-grid">
-        <div class="stat-box"><span>Tahmini IQ</span><strong id="iqScore">-</strong></div>
-        <div class="stat-box"><span>Süre & Doğru</span><strong id="timeCorrectStat">-</strong></div>
-        <div class="stat-box"><span>Bölge & Yaş</span><strong id="cohortStat">-</strong></div>
-        <div class="stat-box"><span>Profil</span><strong id="profileStat">-</strong></div>
-      </div>
-      <p id="resultSummary"></p>
-
-      <div class="gift-box">
-        <span class="field-lbl">3 Kullanımlık 4 Haneli Hediye Kodun</span>
-        <div class="gift-code-banner">
-          <div>
-            <div class="gift-code-val" id="giftCodeDisplay">----</div>
-            <div style="font-size:11.5px;color:var(--muted);" id="giftUsageText">Kalan hak: 3 / 3</div>
-          </div>
-          <button type="button" class="secondary-btn" style="width:auto;" id="copyGiftBtn">Kopyala</button>
-        </div>
-        <button type="button" class="share-btn" id="shareGiftBtn">Hediye Kodunu Sevdiklerinle Paylaşabilirsin</button>
-        <div class="status-note" id="shareStatus"></div>
-      </div>
-
-      <button type="button" class="secondary-btn" id="restartBtn">Baştan Başla</button>
-    </section>
-  </div>
-
-  <script>
-    (function () {
-      const SHOPIER_SOLO_URL = "";
-      const SHOPIER_DUO_URL = "";
-      const GIFT_KEY = "iqturkiye_baraj_gifts_v1";
-
-      const profile = { city: "Bursa", edu: "Lisans", age: "25-34", gender: "Erkek" };
-
-      function getGifts() {
-        try { return JSON.parse(localStorage.getItem(GIFT_KEY) || "{}"); } catch (e) { return {}; }
-      }
-      function setGifts(obj) {
-        try { localStorage.setItem(GIFT_KEY, JSON.stringify(obj)); } catch (e) {}
-      }
-      function generateGiftCode() {
-        const gifts = getGifts();
-        let code = "";
-        do { code = String(Math.floor(1000 + Math.random() * 9000)); } while (gifts[code]);
-        gifts[code] = { remaining: 3 };
-        setGifts(gifts);
-        return code;
-      }
-      function useGiftCode(raw) {
-        const code = String(raw || "").replace(/\D/g, "").slice(0, 4);
-        if (code.length !== 4) return { ok: false, msg: "4 haneli sayısal hediye kodu gir." };
-        const gifts = getGifts();
-        if (!gifts[code]) return { ok: false, msg: code + " kodu bulunamadı. Önce rapor açıp kod üret." };
-        if (gifts[code].remaining <= 0) return { ok: false, msg: code + " kodunun 3 kullanım hakkı tükendi (0 / 3)." };
-        gifts[code].remaining -= 1;
-        setGifts(gifts);
-        return { ok: true, code: code, remaining: gifts[code].remaining, msg: code + " kullanıldı! Kalan hak: " + gifts[code].remaining + " / 3" };
-      }
-
-      function renderGlyph(spec, cx, cy) {
-        const col = spec.color || "#60a5fa";
-        const rot = spec.rot || 0;
-        const filled = Boolean(spec.filled);
-        const dots = spec.dots || 0;
-        const ring = Boolean(spec.ring);
-        const innerDot = Boolean(spec.innerDot);
-        let g = "";
-        if (spec.shape === "circle") g += '<circle r="15" fill="' + (filled ? col : "none") + '" stroke="' + col + '" stroke-width="2.8"/>';
-        else if (spec.shape === "square") g += '<rect x="-13.5" y="-13.5" width="27" height="27" rx="3.5" fill="' + (filled ? col : "none") + '" stroke="' + col + '" stroke-width="2.8"/>';
-        else if (spec.shape === "triangle") g += '<polygon points="0,-16 15,13 -15,13" fill="' + (filled ? col : "none") + '" stroke="' + col + '" stroke-width="2.8"/>';
-        else if (spec.shape === "diamond") g += '<polygon points="0,-16 16,0 0,16 -16,0" fill="' + (filled ? col : "none") + '" stroke="' + col + '" stroke-width="2.8"/>';
-        else if (spec.shape === "arrow") g += '<line x1="0" y1="14" x2="0" y2="-13" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/><polyline points="-8,-5 0,-14 8,-5" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-        else if (spec.shape === "cross") g += '<line x1="-12" y1="0" x2="12" y2="0" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="-12" x2="0" y2="12" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
-        else g += '<line x1="-13" y1="0" x2="13" y2="0" stroke="' + col + '" stroke-width="3.2" stroke-linecap="round"/>';
-
-        if (ring) g += '<circle r="19" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 2.5"/>';
-        if (innerDot) g += '<circle r="4" fill="#fbbf24"/>';
-        if (dots > 0) {
-          for (let d = 0; d < dots; d++) {
-            const offset = (d - (dots - 1) / 2) * 7.5;
-            g += '<circle cx="' + offset + '" cy="0" r="2.6" fill="#ffffff"/>';
-          }
-        }
-        return '<g transform="translate(' + cx + "," + cy + ") rotate(" + rot + ')">' + g + "</g>";
-      }
-
-      function buildMatrixSvg(cells) {
-        let out = "";
-        for (let i = 0; i < 9; i++) {
-          const col = i % 3;
-          const row = Math.floor(i / 3);
-          const x = 10 + col * 72;
-          const y = 10 + row * 72;
-          const isQ = cells[i] === "?";
-          out += '<rect x="' + x + '" y="' + y + '" width="64" height="64" rx="10" fill="#111b36" stroke="' + (isQ ? "#f59e0b" : "#3b82f6") + '" stroke-width="' + (isQ ? "2.2" : "1.6") + '"' + (isQ ? ' stroke-dasharray="5 3.5"' : "") + "/>";
-          if (isQ) out += '<text x="' + (x + 32) + '" y="' + (y + 41) + '" text-anchor="middle" fill="#fbbf24" font-size="26" font-weight="800">?</text>';
-          else out += renderGlyph(cells[i], x + 32, y + 32);
-        }
-        return '<svg viewBox="0 0 228 228">' + out + "</svg>";
-      }
-
-      function buildChoiceSvg(spec) {
-        return '<svg viewBox="-24 -24 48 48">' + renderGlyph(spec, 0, 0) + "</svg>";
-      }
-
-      const shapes = ["circle", "square", "triangle", "diamond"];
-      const palette = ["#60a5fa", "#34d399", "#fbbf24"];
-
-      function createPuzzleVariant(seed) {
-        const mode = seed % 7;
-        const cells = [];
-        let correct = null;
-        let wrongs = [];
-
-        if (mode === 0) {
-          const baseRot = (seed * 45) % 360;
-          const col = palette[seed % 3];
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: "arrow", rot: (baseRot + (r + c) * 90) % 360, color: col });
-            }
-          }
-          const ansRot = (baseRot + 360) % 360;
-          correct = { shape: "arrow", rot: ansRot, color: "#fbbf24" };
-          wrongs = [
-            { shape: "arrow", rot: (ansRot + 90) % 360, color: "#fbbf24" },
-            { shape: "arrow", rot: (ansRot + 180) % 360, color: "#fbbf24" },
-            { shape: "arrow", rot: (ansRot + 270) % 360, color: "#fbbf24" }
-          ];
-        } else if (mode === 1) {
-          const shift = seed % 4;
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: shapes[(r + c + shift) % 4], filled: c === 1, color: palette[r] });
-            }
-          }
-          const ansSh = shapes[(4 + shift) % 4];
-          correct = { shape: ansSh, filled: false, color: "#fbbf24" };
-          wrongs = [
-            { shape: ansSh, filled: true, color: "#fbbf24" },
-            { shape: shapes[(shift + 1) % 4], filled: false, color: "#fbbf24" },
-            { shape: shapes[(shift + 2) % 4], filled: true, color: "#fbbf24" }
-          ];
-        } else if (mode === 2) {
-          const sh = shapes[seed % 4];
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: sh, dots: ((r + c + seed) % 3) + 1, color: palette[c] });
-            }
-          }
-          const ansDots = ((4 + seed) % 3) + 1;
-          correct = { shape: sh, dots: ansDots, color: "#fbbf24" };
-          wrongs = [
-            { shape: sh, dots: (ansDots % 3) + 1, color: "#fbbf24" },
-            { shape: sh, dots: ((ansDots + 1) % 3) + 1, color: "#fbbf24" },
-            { shape: shapes[(seed + 1) % 4], dots: ansDots, color: "#fbbf24" }
-          ];
-        } else if (mode === 3) {
-          const shA = shapes[seed % 4];
-          const shB = shapes[(seed + 1) % 4];
-          const shC = shapes[(seed + 2) % 4];
-          cells.push(
-            { shape: shA, ring: false, innerDot: false, color: "#60a5fa" },
-            { shape: shA, ring: true, innerDot: false, color: "#60a5fa" },
-            { shape: shA, ring: true, innerDot: true, color: "#60a5fa" },
-            { shape: shB, ring: false, innerDot: false, color: "#34d399" },
-            { shape: shB, ring: true, innerDot: false, color: "#34d399" },
-            { shape: shB, ring: true, innerDot: true, color: "#34d399" },
-            { shape: shC, ring: false, innerDot: false, color: "#fbbf24" },
-            { shape: shC, ring: true, innerDot: false, color: "#fbbf24" },
-            "?"
-          );
-          correct = { shape: shC, ring: true, innerDot: true, color: "#fbbf24" };
-          wrongs = [
-            { shape: shC, ring: false, innerDot: true, color: "#fbbf24" },
-            { shape: shC, ring: true, innerDot: false, color: "#fbbf24" },
-            { shape: shA, ring: true, innerDot: true, color: "#fbbf24" }
-          ];
-        } else if (mode === 4) {
-          const rotStep = seed % 2 === 0 ? 45 : 90;
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: "cross", rot: ((r + c) * rotStep) % 180, ring: c === 2, color: palette[r] });
-            }
-          }
-          const ansRot = (4 * rotStep) % 180;
-          correct = { shape: "cross", rot: ansRot, ring: true, color: "#fbbf24" };
-          wrongs = [
-            { shape: "cross", rot: (ansRot + 45) % 180, ring: true, color: "#fbbf24" },
-            { shape: "cross", rot: ansRot, ring: false, color: "#fbbf24" },
-            { shape: "circle", rot: 0, ring: true, color: "#fbbf24" }
-          ];
-        } else if (mode === 5) {
-          const base = (seed * 30) % 180;
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: "bar", rot: (base + c * 45 + r * 30) % 180, color: palette[c] });
-            }
-          }
-          const ansRot = (base + 90 + 60) % 180;
-          correct = { shape: "bar", rot: ansRot, color: "#fbbf24" };
-          wrongs = [
-            { shape: "bar", rot: (ansRot + 45) % 180, color: "#fbbf24" },
-            { shape: "bar", rot: (ansRot + 90) % 180, color: "#fbbf24" },
-            { shape: "bar", rot: (ansRot + 135) % 180, color: "#fbbf24" }
-          ];
-        } else {
-          const sh = seed % 2 === 0 ? "triangle" : "diamond";
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              if (r === 2 && c === 2) cells.push("?");
-              else cells.push({ shape: sh, rot: (c * 90 + r * 90) % 360, filled: (r + c) % 2 === 0, color: palette[(r + c) % 3] });
-            }
-          }
-          correct = { shape: sh, rot: 0, filled: true, color: "#fbbf24" };
-          wrongs = [
-            { shape: sh, rot: 90, filled: false, color: "#fbbf24" },
-            { shape: sh, rot: 180, filled: true, color: "#fbbf24" },
-            { shape: sh, rot: 270, filled: false, color: "#fbbf24" }
-          ];
-        }
-
-        const ansIndex = seed % 4;
-        const options = wrongs.slice();
-        options.splice(ansIndex, 0, correct);
-        return { cells: cells, options: options, ans: ansIndex };
-      }
-
-      const QUESTIONS = [];
-      for (let i = 0; i < 31; i++) {
-        QUESTIONS.push(createPuzzleVariant(i));
-      }
-
-      let phase = "normal";
-      let qIndex = 0;
-      let historyStack = [];
-      let altSeedCounter = 100;
-      let activePuzzle = null;
-      let score = 0;
-      let locked = false;
-      let selectedPkg = { key: "solo", price: "49,90 TL", label: "49,90 TL (Tek Kişi)" };
-      let activeCode = null;
-      let nextActionAfterNotice = null;
-
-      // Zaman dilimi takibi (1. sorudan itibaren)
-      let elapsedSeconds = 0;
-      let timerInterval = null;
-
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-      }
-
-      function startTimer() {
-        stopTimer();
-        elapsedSeconds = 0;
-        document.getElementById("timerPill").textContent = formatTime(0);
-        timerInterval = setInterval(function () {
-          elapsedSeconds += 1;
-          document.getElementById("timerPill").textContent = formatTime(elapsedSeconds);
-        }, 1000);
-      }
-
-      function stopTimer() {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-      }
-
-      function calculateIq() {
-        const ratio = score / 31;
-        return Math.round(95 + ratio * 45);
-      }
-
-      const startScreen = document.getElementById("startScreen");
-      const quizScreen = document.getElementById("quizScreen");
-      const gateNoticeScreen = document.getElementById("gateNoticeScreen");
-      const analysisPaywallScreen = document.getElementById("analysisPaywallScreen");
-      const resultScreen = document.getElementById("resultScreen");
-      const topProgress = document.getElementById("topProgress");
-      const progressBar = document.getElementById("progressBar");
-
-      function show(el) {
-        [startScreen, quizScreen, gateNoticeScreen, analysisPaywallScreen, resultScreen].forEach(function (s) {
-          s.classList.add("hidden");
-        });
-        el.classList.remove("hidden");
-      }
-
-      function bindChips(id, key) {
-        const wrap = document.getElementById(id);
-        wrap.querySelectorAll(".chip-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            wrap.querySelectorAll(".chip-btn").forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            profile[key] = btn.getAttribute("data-val");
-          });
-        });
-      }
-      bindChips("ageChips", "age");
-      bindChips("genderChips", "gender");
-      document.getElementById("citySelect").addEventListener("change", function (e) { profile.city = e.target.value; });
-      document.getElementById("eduSelect").addEventListener("change", function (e) { profile.edu = e.target.value; });
-
-      function openNotice(icon, title, desc, btnText, onNext) {
-        document.getElementById("noticeIcon").textContent = icon;
-        document.getElementById("noticeTitle").textContent = title;
-        document.getElementById("noticeDesc").textContent = desc;
-        document.getElementById("continueFromNoticeBtn").textContent = btnText;
-        nextActionAfterNotice = onNext;
-        show(gateNoticeScreen);
-      }
-
-      function pushSnapshot() {
-        historyStack.push({
-          phase: phase,
-          qIndex: qIndex,
-          score: score,
-          puzzle: activePuzzle
-        });
-      }
-
-      function renderCurrentQuestion() {
-        locked = false;
-        const qNum = qIndex + 1;
-        topProgress.textContent = qNum + " / 31";
-        progressBar.style.width = ((qNum / 31) * 100) + "%";
-        document.getElementById("qPill").textContent = qNum + " / 31";
-
-        const backBtn = document.getElementById("backBtn");
-        backBtn.disabled = historyStack.length === 0;
-
-        const gateBanner = document.getElementById("gateBanner");
-        const retryAltBtn = document.getElementById("retryAltBtn");
-        const qTag = document.getElementById("qTag");
-
-        if (!activePuzzle) {
-          activePuzzle = QUESTIONS[qIndex];
-        }
-
-        if (phase === "q8_gate") {
-          qTag.textContent = "1. Baraj Sorusu";
-          gateBanner.textContent = "Sonraki soruları görebilmen için bu soruyu doğru cevaplamalısın.";
-          gateBanner.classList.remove("hidden");
-          retryAltBtn.classList.add("hidden");
-        } else if (phase === "q16_gate") {
-          qTag.textContent = "2. Baraj Sorusu";
-          gateBanner.textContent = "İkinci baraj sorusu — cevabını seçerek devam edebilirsin.";
-          gateBanner.classList.remove("hidden");
-          retryAltBtn.classList.add("hidden");
-        } else {
-          qTag.textContent = "Görsel Matris";
-          gateBanner.classList.add("hidden");
-          retryAltBtn.classList.add("hidden");
-        }
-
-        document.getElementById("matrixStage").innerHTML = buildMatrixSvg(activePuzzle.cells);
-        const grid = document.getElementById("answersGrid");
-        grid.innerHTML = "";
-
-        activePuzzle.options.forEach(function (opt, optIdx) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ans-card";
-          btn.innerHTML = buildChoiceSvg(opt);
-          btn.addEventListener("click", function () {
-            if (locked) return;
-
-            if (phase === "q8_gate") {
-              if (optIdx === activePuzzle.ans) {
-                pushSnapshot();
-                locked = true;
-                btn.classList.add("selected");
-                score += 1;
-                setTimeout(function () {
-                  openNotice(
-                    "✓",
-                    "Tebrikler!",
-                    "Baraj sorusunu başarı ile açtın, şimdi diğer sorulara geçebilirsin.",
-                    "9. Soruya Geç →",
-                    function () {
-                      phase = "normal";
-                      qIndex = 8;
-                      activePuzzle = QUESTIONS[qIndex];
-                      show(quizScreen);
-                      renderCurrentQuestion();
-                    }
-                  );
-                }, 180);
-              } else {
-                btn.classList.add("wrong");
-                retryAltBtn.classList.remove("hidden");
-              }
-              return;
-            }
-
-            if (phase === "q16_gate") {
-              pushSnapshot();
-              locked = true;
-              btn.classList.add(optIdx === activePuzzle.ans ? "selected" : "wrong");
-              if (optIdx === activePuzzle.ans) score += 1;
-              setTimeout(function () {
-                openNotice(
-                  "★",
-                  "Tebrikler!",
-                  "Kalan 15 soruda gerçek IQ seviyeni belirlemek için ilerleyebilirsin.",
-                  "17. Soruya Geç →",
-                  function () {
-                    phase = "normal";
-                    qIndex = 16;
-                    activePuzzle = QUESTIONS[qIndex];
-                    show(quizScreen);
-                    renderCurrentQuestion();
-                  }
-                );
-              }, 180);
-              return;
-            }
-
-            pushSnapshot();
-            locked = true;
-            btn.classList.add("selected");
-            if (optIdx === activePuzzle.ans) score += 1;
-
-            setTimeout(function () {
-              if (qIndex === 6) {
-                phase = "q8_gate";
-                qIndex = 7;
-                activePuzzle = QUESTIONS[7];
-                show(quizScreen);
-                renderCurrentQuestion();
-              } else if (qIndex === 14) {
-                phase = "q16_ready";
-                openNotice(
-                  "16",
-                  "İkinci baraj sorusu için hazır mısın?",
-                  "16. baraj sorusunu açmak için devam butonuna dokun.",
-                  "16. Baraj Sorusunu Aç →",
-                  function () {
-                    phase = "q16_gate";
-                    qIndex = 15;
-                    activePuzzle = QUESTIONS[15];
-                    show(quizScreen);
-                    renderCurrentQuestion();
-                  }
-                );
-              } else if (qIndex < 30) {
-                qIndex += 1;
-                activePuzzle = QUESTIONS[qIndex];
-                renderCurrentQuestion();
-              } else {
-                stopTimer();
-                progressBar.style.width = "100%";
-                topProgress.textContent = "31 / 31";
-                document.getElementById("blurredIqText").textContent = calculateIq() + " IQ";
-                document.getElementById("payStatus").textContent = "";
-                show(analysisPaywallScreen);
-              }
-            }, 160);
-          });
-          grid.appendChild(btn);
-        });
-      }
-
-      document.getElementById("backBtn").addEventListener("click", function () {
-        if (historyStack.length === 0 || locked) return;
-        const prev = historyStack.pop();
-        phase = prev.phase;
-        qIndex = prev.qIndex;
-        score = prev.score;
-        activePuzzle = prev.puzzle;
-        show(quizScreen);
-        renderCurrentQuestion();
-      });
-
-      document.getElementById("retryAltBtn").addEventListener("click", function () {
-        altSeedCounter += 1;
-        activePuzzle = createPuzzleVariant(altSeedCounter);
-        renderCurrentQuestion();
-      });
-
-      document.getElementById("continueFromNoticeBtn").addEventListener("click", function () {
-        if (typeof nextActionAfterNotice === "function") {
-          nextActionAfterNotice();
-        }
-      });
-
-      document.getElementById("startBtn").addEventListener("click", function () {
-        phase = "normal";
-        qIndex = 0;
-        historyStack = [];
-        score = 0;
-        activePuzzle = QUESTIONS[0];
-        startTimer();
-        show(quizScreen);
-        renderCurrentQuestion();
-      });
-
-      document.querySelectorAll(".pkg-card").forEach(function (card) {
-        card.addEventListener("click", function () {
-          document.querySelectorAll(".pkg-card").forEach(function (c) { c.classList.remove("active"); });
-          card.classList.add("active");
-          const price = card.getAttribute("data-price");
-          const key = card.getAttribute("data-pkg");
-          selectedPkg = {
-            key: key,
-            price: price,
-            label: key === "solo" ? price + " (Tek Kişi)" : price + " (+1 Kişi)"
-          };
-          document.getElementById("goShopierBtn").textContent = "Shopier ile Ödemeye Geç (" + price + ") →";
-        });
-      });
-
-      function showResult(pkgLabel, code, remText) {
-        const iq = calculateIq();
-        const ratio = score / 31;
-        const topPct = Math.max(2, Math.min(45, Math.round(35 - ratio * 30)));
-
-        document.getElementById("resultPkgBadge").textContent = pkgLabel;
-        document.getElementById("iqScore").textContent = iq + " IQ";
-        document.getElementById("timeCorrectStat").textContent = formatTime(elapsedSeconds) + " • " + score + "/31";
-        document.getElementById("cohortStat").textContent = profile.city + " • %" + topPct;
-        document.getElementById("profileStat").textContent = profile.age + " • " + profile.edu;
-        document.getElementById("resultSummary").textContent =
-          profile.city + " (" + profile.age + ", " + profile.edu + ") sıralamasında " + formatTime(elapsedSeconds) + " sürede tahmini skorun " + iq + " IQ (TR Ort: 98.4 IQ). 3 kullanımlık 4 haneli hediye kodunu sevdiklerinle paylaşabilirsin.";
-        document.getElementById("giftCodeDisplay").textContent = code || "----";
-        document.getElementById("giftUsageText").textContent = remText || "Kalan hak: 3 / 3";
-        document.getElementById("shareStatus").textContent = "";
-        show(resultScreen);
-      }
-
-      document.getElementById("goShopierBtn").addEventListener("click", function () {
-        const targetUrl = selectedPkg.key === "solo" ? SHOPIER_SOLO_URL : SHOPIER_DUO_URL;
-        if (targetUrl) {
-          window.open(targetUrl, "_blank", "noopener,noreferrer");
-        }
-        const code = generateGiftCode();
-        activeCode = code;
-        showResult(selectedPkg.label, code, "Kalan hak: 3 / 3");
-      });
-
-      document.getElementById("applyGiftBtn").addEventListener("click", function () {
-        const res = useGiftCode(document.getElementById("giftCodeInput").value);
-        document.getElementById("payStatus").textContent = res.msg;
-        if (res.ok) {
-          activeCode = res.code;
-          showResult("Hediye Kodu (" + res.code + ")", res.code, "Kalan hak: " + res.remaining + " / 3");
-        }
-      });
-
-      document.getElementById("copyGiftBtn").addEventListener("click", function () {
-        if (!activeCode) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(activeCode).catch(function () {});
-        }
-        document.getElementById("shareStatus").textContent = "4 haneli hediye kodu (" + activeCode + ") panoya kopyalandı!";
-      });
-
-      document.getElementById("shareGiftBtn").addEventListener("click", function () {
-        if (!activeCode) return;
-        const txt = "IQTurkiye.com 4 haneli hediye kodum: " + activeCode + " (3 kullanımlık). Sen de testini çöz: https://iqtestim.com.tr";
-        if (navigator.share) {
-          navigator.share({ title: "IQTurkiye.com Hediye Kodu", text: txt, url: "https://iqtestim.com.tr" }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(function () {});
-        }
-        document.getElementById("shareStatus").textContent = "Paylaşım metni hazır: " + txt;
-      });
-
-      document.getElementById("restartBtn").addEventListener("click", function () {
-        stopTimer();
-        elapsedSeconds = 0;
-        document.getElementById("timerPill").textContent = "00:00";
-        phase = "normal";
-        qIndex = 0;
-        historyStack = [];
-        score = 0;
-        activePuzzle = QUESTIONS[0];
-        progressBar.style.width = "0%";
-        topProgress.textContent = "Hazır";
-        show(startScreen);
-      });
-    })();
-  </script>
-</body>
-</html>
+const QUESTIONS = [
+  {
+    id: 1,
+    cat: "Sayı Dizisi",
+    prompt: "Dizideki kuralı bul ve soru işaretini tamamla:",
+    puzzle: "3 → 7 → 15 → 31 → 63 → ?",
+    opts: ["125", "127", "126", "129"],
+    ans: 1
+  },
+  {
+    id: 2,
+    cat: "Görsel Döndürme + Doluluk",
+    prompt: "Dönüş ve doluluk kuralına göre sıradaki şekli seç:",
+    puzzle: "[▲ boş] → [▶ dolu] → [▼ boş] → ?",
+    opts: ["[◀ boş]", "[◀ dolu]", "[▲ dolu]", "[▼ dolu]"],
+    ans: 1
+  },
+  {
+    id: 3,
+    cat: "2x2 Matris — Satır/Sütun",
+    prompt: "Matristeki karesel ilişkiye göre eksik sayıyı bul:",
+    puzzle: "Üst: 4 | 9   —   Alt: 16 | ?",
+    opts: ["24", "25", "27", "36"],
+    ans: 1
+  },
+  {
+    id: 4,
+    cat: "Sembol Denklem",
+    prompt: "★ + ★ = 14, ★ × ◆ = 42, ◆ − ▲ = 2 ise:",
+    puzzle: "▲ × ★ + ◆ = ?",
+    opts: ["31", "34", "35", "38"],
+    ans: 2
+  },
+  {
+    id: 5,
+    cat: "Çok Adımlı Dizi",
+    prompt: "İki aşamalı işlem kuralını çözerek sıradaki sayıyı bul:",
+    puzzle: "2 → 6 → 18 → 15 → 45 → 42 → ?",
+    opts: ["120", "123", "126", "129"],
+    ans: 2
+  },
+  {
+    id: 6,
+    cat: "Görsel Birleştirme",
+    prompt: "İki parça üst üste binip ortak orta çizgi silinirse dış çerçeve nasıl görünür?",
+    puzzle: "[◫ sol dolu] + [◫ sağ dolu] → ?",
+    opts: ["[Tam boş çerçeve]", "[Tam dolu çerçeve]", "[Üst yarım dolu]", "[Alt yarım dolu]"],
+    ans: 1
+  },
+  {
+    id: 7,
+    cat: "Sayısal İlişki",
+    prompt: "Parantez içindeki sayıyı belirleyen kuralı bul:",
+    puzzle: "6(42)7  •  8(72)9  •  5(?)8",
+    opts: ["35", "40", "45", "48"],
+    ans: 1
+  },
+  {
+    id: 8,
+    cat: "Görsel Döndürme",
+    prompt: "┌ şekli saat yönünde 90° döndürülüp bir 90° daha çevrilirse hangisi olur?",
+    puzzle: "┌  ↻90°  →  ┐  ↻90°  →  ?",
+    opts: ["┌", "┐", "┘", "└"],
+    ans: 2
+  },
+  {
+    id: 9,
+    cat: "Sayı Dizisi",
+    prompt: "Artış kuralını çözerek soru işaretini doldur:",
+    puzzle: "1 → 2 → 5 → 14 → 41 → ?",
+    opts: ["120", "122", "123", "125"],
+    ans: 1
+  },
+  {
+    id: 10,
+    cat: "Parça-Bütün / Hacim",
+    prompt: "3×3×3 birim küpten oluşan bloğun dışı boyanıyor. Sadece 1 yüzü boyalı kaç küçük küp var?",
+    puzzle: "3×3×3 Dış Boyalı Küp → Tek Yüzü Boyalı = ?",
+    opts: ["4", "6", "8", "12"],
+    ans: 1
+  },
+  {
+    id: 11,
+    cat: "Çapraz Sayı İlişkisi",
+    prompt: "Sol üst 4, sağ alt 16; sağ üst 6, sol alt 36 ise √(a×b) + √(c×d) değeri:",
+    puzzle: "Çapraz Kök Çarpım Toplamı = ?",
+    opts: ["18", "20", "22", "24"],
+    ans: 1
+  },
+  {
+    id: 12,
+    cat: "3x3 Sayı Matrisi",
+    prompt: "Satır kuralına göre son sayıyı hesapla:",
+    puzzle: "S1: 2, 5, 12 | S2: 3, 7, 17 | S3: 4, 9, ?",
+    opts: ["20", "21", "22", "24"],
+    ans: 2
+  },
+  {
+    id: 13,
+    cat: "Görsel Örtüşme (XOR)",
+    prompt: "İki kutu üst üste konduğunda yalnızca tek birinde bulunan semboller kalırsa:",
+    puzzle: "[● ▲]  ⊕  [▲ ■]  →  ?",
+    opts: ["▲", "● ve ■", "●, ■ ve ▲", "Hiçbiri"],
+    ans: 1
+  },
+  {
+    id: 14,
+    cat: "Çok Adımlı Dizi",
+    prompt: "Dizideki kuralı bul ve sıradaki sayıyı yaz:",
+    puzzle: "14 → 28 → 23 → 46 → 41 → 82 → ?",
+    opts: ["75", "77", "79", "80"],
+    ans: 1
+  },
+  {
+    id: 15,
+    cat: "Sembol Denklem",
+    prompt: "⬟+⬟+⬟ = 27, ⬟×⬣ = 36, ⬣+⬢+⬢ = 14 ise:",
+    puzzle: "(⬢ × ⬟) − ⬣ = ?",
+    opts: ["32", "37", "41", "45"],
+    ans: 2
+  },
+  {
+    id: 16,
+    cat: "3x3 Sembol Matrisi",
+    prompt: "Her satır ve sütunda ▲, ■, ● bir kez yer alacak ve 2. sütundakiler 90° dönecekse:",
+    puzzle: "Satır 3, Sütun 2 Kuralı → ?",
+    opts: [
+      "Eksik sembolün düz hali",
+      "Eksik sembolün 90° dönmüş hali",
+      "1. sütundaki sembolün aynısı",
+      "3. sütundaki sembolün tersi"
+    ],
+    ans: 1
+  },
+  {
+    id: 17,
+    cat: "Sayısal İlişki",
+    prompt: "Sayılarla verilen eşleşmedeki mantığı bul:",
+    puzzle: "13 → 4  •  27 → 9  •  48 → 12  •  69 → ?",
+    opts: ["13", "14", "15", "16"],
+    ans: 2
+  },
+  {
+    id: 18,
+    cat: "Mekansal Katlama",
+    prompt: "4 katlı hale getirilen kağıdın ortasına tam delik açılırsa açıldığında kaç delik görünür?",
+    puzzle: "4 Katlı Kağıt + Orta Tam Delik → ?",
+    opts: ["2", "3", "4", "8"],
+    ans: 2
+  },
+  {
+    id: 19,
+    cat: "Sayı Dizisi",
+    prompt: "Artış formülünü çözerek sıradaki sayıyı bul:",
+    puzzle: "3 → 8 → 18 → 38 → 78 → ?",
+    opts: ["154", "156", "158", "160"],
+    ans: 2
+  },
+  {
+    id: 20,
+    cat: "Görsel İlerleme",
+    prompt: "1 (sol) → 2 (çapraz) → 3 (üçgen) → 4 (kare) → 5 (zar 5'lisi) → 6 nokta:",
+    puzzle: "6 Noktalı Düzen → ?",
+    opts: [
+      "Tek yatay çizgide 6 nokta",
+      "3×2 düzenli iki sütun halinde 6 nokta",
+      "Dairesel 5 nokta ve ortada 1 nokta",
+      "Çapraz tek sıra 6 nokta"
+    ],
+    ans: 1
+  },
+  {
+    id: 21,
+    cat: "Çapraz Matris",
+    prompt: "Üst/alt oran eşitliğine göre soru işaretini bul:",
+    puzzle: "Üst: 12, 8  |  Alt: 6, ?",
+    opts: ["3", "4", "5", "6"],
+    ans: 1
+  },
+  {
+    id: 22,
+    cat: "3x3 Sayı Matrisi",
+    prompt: "Satırlardaki karesel ve çıkarım kuralını çöz:",
+    puzzle: "S1: 5, 3, 19 | S2: 6, 4, 28 | S3: 7, 5, ?",
+    opts: ["37", "39", "41", "44"],
+    ans: 1
+  },
+  {
+    id: 23,
+    cat: "Görsel Döndürme + Simetri",
+    prompt: "◧ (sol yarısı dolu kare) 180° döndürülüp dikey eksende aynalanırsa nasıl görünür?",
+    puzzle: "◧  ↻180°  →  Dikey Ayna  →  ?",
+    opts: ["Sol yarısı dolu", "Sağ yarısı dolu", "Üst yarısı dolu", "Tam dolu"],
+    ans: 0
+  },
+  {
+    id: 24,
+    cat: "Çok Adımlı Dizi",
+    prompt: "Dizideki kuralı tamamla:",
+    puzzle: "4 → 9 → 19 → 39 → 79 → ?",
+    opts: ["157", "158", "159", "161"],
+    ans: 2
+  },
+  {
+    id: 25,
+    cat: "Sembol Denklem",
+    prompt: "◈+◈ = 18, ◈+❖+❖ = 21, ❖−⬡ = 3 ise:",
+    puzzle: "◈ × ⬡ + ❖ = ?",
+    opts: ["27", "30", "33", "36"],
+    ans: 2
+  },
+  {
+    id: 26,
+    cat: "3x3 Sayı Matrisi",
+    prompt: "Satır sonundaki sayıyı bul:",
+    puzzle: "S1: 14, 9, 5 | S2: 23, 14, 9 | S3: 35, 19, ?",
+    opts: ["14", "15", "16", "18"],
+    ans: 2
+  },
+  {
+    id: 27,
+    cat: "Mekansal / Parça-Bütün",
+    prompt: "2×2×2 = 8 eş küpe bölünen büyük küpte hiç boyanmayan iç çekirdek küp sayısı kaçtır?",
+    puzzle: "2×2×2 Küp → Boyasız İç Küp = ?",
+    opts: ["0", "1", "2", "4"],
+    ans: 0
+  },
+  {
+    id: 28,
+    cat: "Çok Adımlı Dizi",
+    prompt: "Dizideki sıradaki sayıyı bul:",
+    puzzle: "2 → 5 → 14 → 41 → 122 → ?",
+    opts: ["363", "365", "366", "368"],
+    ans: 1
+  },
+  {
+    id: 29,
+    cat: "Görsel Matris — Birleştirme",
+    prompt: "Çizgi birleştirme kuralına göre son şekli seç:",
+    puzzle: "— + | = +  |  / + \\ = ✕  |  + + ✕ = ?",
+    opts: [
+      "Tek yatay çizgi",
+      "8 köşeli yıldız / kesişen çizgiler",
+      "Boş kare",
+      "Yalnızca dikey çizgi"
+    ],
+    ans: 1
+  },
+  {
+    id: 30,
+    cat: "Sayısal İlişki",
+    prompt: "Eşleşmedeki kurala göre 6'nın karşılığını bul:",
+    puzzle: "3 → 10  •  4 → 17  •  5 → 26  •  6 → ?",
+    opts: ["35", "36", "37", "38"],
+    ans: 2
+  },
+  {
+    id: 31,
+    cat: "Final Analitik Mantık",
+    prompt: "Dizideki 8. adımı tamamla:",
+    puzzle: "1 → 3 → 7 → 15 → 31 → 63 → 127 → ?",
+    opts: ["253", "254", "255", "256"],
+    ans: 2
+  }
+];
