@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQTurkiye.com - 4 Haneli Hediye Kodlu & Paketli IQ Testi</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --card: #0e162b;
+      --card-2: #14203d;
+      --text: #f4f7ff;
+      --muted: #98a9cf;
+      --accent: #10b981;
+      --accent-2: #22c55e;
+      --blue: #4f7cff;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #14264a 0%, var(--bg) 62%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 4px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      background: rgba(14, 22, 43, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+      color: #34d399;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tr-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: 27px;
+      line-height: 1.18;
+      letter-spacing: -0.4px;
+    }
+
+    h1 .green-hl {
+      color: #22c55e;
+    }
+
+    h2 {
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    p strong {
+      color: var(--text);
+    }
+
+    .profile-box {
+      background: rgba(8, 13, 27, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .profile-top .lbl {
+      color: #60a5fa;
+      text-transform: uppercase;
+    }
+
+    .profile-top .sub {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .chip-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .chip-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .chip-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 6px;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .start-btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #04130c;
+      background: linear-gradient(90deg, #10b981, #22c55e);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(79, 124, 255, 0.16);
+      color: #b7cbff;
+      border: 1px solid rgba(79, 124, 255, 0.35);
+    }
+
+    .badge.green {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .visual-box {
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 155px;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      max-width: 330px;
+      height: auto;
+      display: block;
+    }
+
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .shape-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shape-btn.selected {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), #355ee0);
+      cursor: pointer;
+    }
+
+    .primary-btn.green {
+      background: linear-gradient(135deg, #10b981, #22c55e);
+      color: #04130c;
+    }
+
+    .primary-btn.share {
+      background: linear-gradient(135deg, #d97706, var(--warn));
+      color: #fff;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hook-banner {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    .paywall-box, .gift-box {
+      background: rgba(8, 13, 27, 0.82);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pkg-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pkg-card.active {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .pkg-card strong {
+      display: block;
+      font-size: 16px;
+      color: #6ee7b7;
+    }
+
+    .pkg-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: #fbbf24;
+      min-height: 16px;
+    }
+
+    .gift-code-banner {
+      background: #060a14;
+      border: 1px dashed #fbbf24;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gift-code-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fbbf24;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-box strong {
+      font-size: 17px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <span id="topBrand">IQTurkiye.com • Görsel Bilişsel Ölçüm</span>
+      <span id="topProgress">31 Soru</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Giriş & Kıyaslama Profili Ekranı -->
+    <section class="card" id="startScreen">
+      <div class="brand-head">
+        <div class="brand-left">
+          <div class="brand-logo">☀</div>
+          <div>
+            <div class="brand-title">IQTurkiye.com</div>
+            <div class="brand-sub">Türkiye Bilişsel Ölçüm Platformu</div>
+          </div>
+        </div>
+        <div class="tr-pill">● TR Ort: 98.4 IQ</div>
+      </div>
+
+      <h1>
+        Türkiye'nin Zeka Ortalamasına Göre <span class="green-hl">Sen Neredesin?</span>
+      </h1>
+
+      <p>
+        Okuma yorgunluğu yok! <strong>31 saf görsel matris sorusu</strong> ve kilit barajlarıyla
+        şehrindeki ve yaş grubundaki gerçek sıralamanı gör.
+      </p>
+
+      <div class="profile-box">
+        <div class="profile-top">
+          <span class="lbl">KIYASLAMA PROFİLİ</span>
+          <span class="sub">15 Saniyede Seç</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-lbl" for="citySelect">Şehir (81 İl)</label>
+            <select id="citySelect">
+              <option value="Bursa" selected>Bursa</option>
+              <option value="İstanbul">İstanbul</option>
+              <option value="Ankara">Ankara</option>
+              <option value="İzmir">İzmir</option>
+              <option value="Antalya">Antalya</option>
+              <option value="Adana">Adana</option>
+              <option value="Konya">Konya</option>
+              <option value="Gaziantep">Gaziantep</option>
+              <option value="Kocaeli">Kocaeli</option>
+              <option value="Eskişehir">Eskişehir</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="eduSelect">Eğitim Durumu</label>
+            <select id="eduSelect">
+              <option value="Lise">Lise</option>
+              <option value="Ön Lisans">Ön Lisans</option>
+              <option value="Lisans" selected>Lisans</option>
+              <option value="Yüksek Lisans / Doktora">Yüksek Lisans / Doktora</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-lbl">Yaş Grubu</span>
+          <div class="chip-row-4" id="ageChips">
+            <button type="button" class="chip-btn" data-val="18-24">18-24</button>
+            <button type="button" class="chip-btn active" data-val="25-34">25-34</button>
+            <button type="button" class="chip-btn" data-val="35-44">35-44</button>
+            <button type="button" class="chip-btn" data-val="45+">45+</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-lbl">Cinsiyet</span>
+          <div class="chip-row-3" id="genderChips">
+            <button type="button" class="chip-btn" data-val="Kadın">Kadın</button>
+            <button type="button" class="chip-btn active" data-val="Erkek">Erkek</button>
+            <button type="button" class="chip-btn" data-val="Belirtmek İstemiyorum">Belirtmek İstemiyorum</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="start-btn" id="startBtn">Testi Başlat →</button>
+
+      <div class="trust-strip">
+        <span>✓ Tek Seferlik Ödeme</span>
+        <span>•</span>
+        <span>✓ Gizli Abonelik Yoktur</span>
+        <span>•</span>
+        <span>🛡️ 3D Secure Güvencesi</span>
+      </div>
+    </section>
+
+    <!-- Soru & Ara Kanca Ekranı -->
+    <section class="card hidden" id="quizScreen">
+      <div class="badge green" id="qBadge">Soru 1 / 31</div>
+      <h2 id="qTitle"></h2>
+      <div class="visual-box" id="qVisual"></div>
+      <div class="hook-banner hidden" id="qHook"></div>
+      <div class="shape-grid" id="qOptions"></div>
+      <button class="primary-btn green" id="nextBtn" disabled>Devam Et →</button>
+    </section>
+
+    <!-- 31. Soru Ego Kancalı Ödeme Duvarı & 4 Haneli Hediye Kodu -->
+    <section class="card hidden" id="paywallScreen">
+      <div class="badge warn">31 / 31 Tamamlandı • Ego Kilit Barajı Aktif</div>
+      <h1>Profiline Göre Gerçek IQ Sıralaman Hazır</h1>
+      <p id="profileSummaryText"></p>
+
+      <div class="hook-banner">
+        <strong>Son Baraj:</strong> İlk 31 görsel matris ve dönüşüm adımı kaydedildi. Paketini seçip
+        raporu açtığında <strong>3 kullanımlık 4 haneli hediye kodu</strong> üretilir; dilersen elindeki
+        4 haneli hediye kodunu aşağıdan sorgulayıp kullanım hakkını düşürebilirsin.
+      </div>
+
+      <div class="paywall-box">
+        <div class="pkg-row" id="pkgSelector">
+          <button type="button" class="pkg-card active" data-pkg="solo" data-price="49,90 TL">
+            <strong>49,90 TL</strong>
+            <span>Tek Kişi • Detaylı IQ Raporu</span>
+          </button>
+          <button type="button" class="pkg-card" data-pkg="plus1" data-price="79,90 TL">
+            <strong>79,90 TL</strong>
+            <span>+1 Kişi • Çift Rapor & Hediye</span>
+          </button>
+        </div>
+
+        <button class="primary-btn green" id="unlockPayBtn">49,90 TL ile Raporu Aç & 4 Haneli Kod Üret</button>
+
+        <div style="border-top:1px solid var(--border);padding-top:10px;">
+          <label class="field-lbl" for="giftCodeInput">Hediye Kodun mu Var? (4 Haneli Kod)</label>
+          <div class="input-row">
+            <input type="text" id="giftCodeInput" maxlength="4" placeholder="Örn. 4829" />
+            <button class="secondary-btn" id="applyGiftBtn">Kodu Kullan</button>
+          </div>
+        </div>
+
+        <div class="status-note" id="payStatus"></div>
+      </div>
+    </section>
+
+    <!-- Sonuç ve Hediye Kodu Paylaşım Kartı -->
+    <section class="card hidden" id="resultScreen">
+      <div class="badge green">Rapor Açıldı • 4 Haneli Hediye Kodu Hazır</div>
+      <h1>IQTurkiye.com Sonuç Kartı</h1>
+
+      <div class="report-grid">
+        <div class="stat-box">
+          <span>Tahmini IQ Skoru</span>
+          <strong id="iqScore">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>Doğru / Toplam</span>
+          <strong id="correctStat">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>Bölgesel & Yaş Dilimi</span>
+          <strong id="cohortStat">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>Seçilen Paket</span>
+          <strong id="pkgStat">-</strong>
+        </div>
+      </div>
+
+      <p id="resultSummary"></p>
+
+      <div class="gift-box">
+        <span class="field-lbl">3 Kullanımlık 4 Haneli Hediye Kodun</span>
+        <div class="gift-code-banner">
+          <div>
+            <div class="gift-code-val" id="giftCodeDisplay">----</div>
+            <div style="font-size:12px;color:var(--muted);" id="giftUsageText">Kalan hak: 3 / 3</div>
+          </div>
+          <button class="secondary-btn" id="copyGiftBtn">Kopyala</button>
+        </div>
+
+        <button class="primary-btn share" id="shareGiftBtn">Hediye Kodunu Sevdiklerinle Paylaşabilirsin</button>
+        <div class="status-note" id="shareStatus"></div>
+      </div>
+
+      <button class="primary-btn" id="restartBtn">Baştan Çöz</button>
+    </section>
+  </div>
+
+  <script>
+    const GIFT_KEY = "iqturkiye_v2_gifts";
+    const profile = {
+      city: "Bursa",
+      edu: "Lisans",
+      age: "25-34",
+      gender: "Erkek"
+    };
+
+    function getGifts() {
+      try {
+        return JSON.parse(localStorage.getItem(GIFT_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function setGifts(obj) {
+      localStorage.setItem(GIFT_KEY, JSON.stringify(obj));
+    }
+
+    function generateGiftCode() {
+      const gifts = getGifts();
+      let code = "";
+      do {
+        code = String(Math.floor(1000 + Math.random() * 9000));
+      } while (gifts[code]);
+      gifts[code] = { remaining: 3 };
+      setGifts(gifts);
+      return code;
+    }
+
+    function useGiftCode(raw) {
+      const code = (raw || "").replace(/\D/g, "").slice(0, 4);
+      if (code.length !== 4) {
+        return { ok: false, msg: "Lütfen 4 haneli hediye kodunu gir." };
+      }
+      const gifts = getGifts();
+      if (!gifts[code]) {
+        return { ok: false, msg: `${code} kodu sistemde bulunamadı. Önce bir rapor açarak 4 haneli kod üret.` };
+      }
+      if (gifts[code].remaining <= 0) {
+        return { ok: false, msg: `${code} kodunun 3 kullanım hakkı da doldu (0 / 3).` };
+      }
+      gifts[code].remaining -= 1;
+      setGifts(gifts);
+      return {
+        ok: true,
+        code,
+        remaining: gifts[code].remaining,
+        msg: `${code} kodu onaylandı! Kalan kullanım hakkı: ${gifts[code].remaining} / 3`
+      };
+    }
+
+    function renderMiniShapeSvg(shape, rot = 0, filled = false, color = "#60a5fa") {
+      let body = "";
+      if (shape === "circle") {
+        body = `<circle r="13" fill="${filled ? color : "none"}" stroke="${color}" stroke-width="2.4"/>`;
+      } else if (shape === "square") {
+        body = `<rect x="-11" y="-11" width="22" height="22" rx="3" fill="${filled ? color : "none"}" stroke="${color}" stroke-width="2.4"/>`;
+      } else if (shape === "triangle") {
+        body = `<polygon points="0,-13 13,11 -13,11" fill="${filled ? color : "none"}" stroke="${color}" stroke-width="2.4"/>`;
+      } else {
+        body = `<line x1="0" y1="12" x2="0" y2="-11" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><polyline points="-7,-4 0,-12 7,-4" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      return `<svg width="36" height="36" viewBox="-20 -20 40 40"><g transform="rotate(${rot})">${body}</g></svg>`;
+    }
+
+    function renderMatrixSvg(cells) {
+      const size = 54;
+      const gap = 8;
+      const startX = 36;
+      const startY = 10;
+      let inner = "";
+
+      cells.forEach((cell, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const x = startX + col * (size + gap);
+        const y = startY + row * (size +
