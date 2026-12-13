@@ -1,4 +1,4 @@
-const PAYMENT_MODE = process.env.PAYMENT_MODE || "test"; // "test" -> 1.99 TL | "live" -> 49.90 TL
+const PAYMENT_MODE = process.env.PAYMENT_MODE || "test";
 const EXPECTED_AMOUNT = PAYMENT_MODE === "live" ? "49.90" : "1.99";
 
 export default async function handler(req, res) {
@@ -9,25 +9,25 @@ export default async function handler(req, res) {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const query = req.query && typeof req.query === "object" ? req.query : {};
 
-  const orderId = String(
-    body.orderId ||
-      body.order_id ||
-      body.sessionId ||
+  const sessionId = String(
+    body.sessionId ||
       body.session_id ||
-      query.orderId ||
-      query.order_id ||
+      body.orderId ||
+      body.order_id ||
       query.sessionId ||
       query.session_id ||
+      query.orderId ||
+      query.order_id ||
       ""
   ).trim();
 
-  if (!orderId) {
+  if (!sessionId) {
     return res.status(400).json({
       paid: false,
       verified: false,
-      status: "missing_order_id",
+      status: "missing_session_id",
       expectedAmount: EXPECTED_AMOUNT,
-      message: "Sipariş veya oturum bilgisi eksik."
+      message: "Oturum veya sipariş bilgisi eksik."
     });
   }
 
@@ -48,9 +48,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/payments?order_id=eq.${encodeURIComponent(
-      orderId
-    )}&select=order_id,status,amount,currency,paid_at`;
+    const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/payments?session_id=eq.${encodeURIComponent(
+      sessionId
+    )}&select=session_id,status,package_type,gift_code`;
 
     const response = await fetch(endpoint, {
       method: "GET",
@@ -65,7 +65,7 @@ export default async function handler(req, res) {
       return res.status(502).json({
         paid: false,
         verified: false,
-        orderId,
+        sessionId,
         error: "Ödeme kaydı sorgulanırken veritabanı hatası oluştu."
       });
     }
@@ -77,42 +77,27 @@ export default async function handler(req, res) {
       return res.status(200).json({
         paid: false,
         verified: false,
-        orderId,
+        orderId: sessionId,
+        sessionId,
         status: record ? record.status : "not_found",
         expectedAmount: EXPECTED_AMOUNT,
         message: `Bu siparişe ait ${EXPECTED_AMOUNT} TL ödeme henüz onaylanmadı.`
       });
     }
 
-    const paidAmount = Number(String(record.amount ?? EXPECTED_AMOUNT).replace(",", "."));
-    const minAmount = Number(EXPECTED_AMOUNT);
-
-    if (Number.isNaN(paidAmount) || paidAmount < minAmount) {
-      return res.status(200).json({
-        paid: false,
-        verified: false,
-        orderId,
-        status: "amount_mismatch",
-        expectedAmount: EXPECTED_AMOUNT,
-        paidAmount: record.amount,
-        message: `Ödenen tutar beklenen ${EXPECTED_AMOUNT} TL tutarının altında.`
-      });
-    }
-
     return res.status(200).json({
       paid: true,
       verified: true,
-      orderId: record.order_id,
-      amount: String(record.amount || EXPECTED_AMOUNT),
-      currency: record.currency || "TRY",
-      status: "paid",
-      paidAt: record.paid_at || null
+      orderId: record.session_id,
+      sessionId: record.session_id,
+      packageType: record.package_type || "",
+      status: "paid"
     });
   } catch (err) {
     return res.status(500).json({
       paid: false,
       verified: false,
-      orderId,
+      sessionId,
       error: "Ödeme kontrolü sırasında beklenmeyen bir hata oluştu."
     });
   }
