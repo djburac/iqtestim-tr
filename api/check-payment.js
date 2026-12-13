@@ -1,53 +1,119 @@
+const PAYMENT_MODE = process.env.PAYMENT_MODE || "test"; // "test" -> 1.99 TL | "live" -> 49.90 TL
+const EXPECTED_AMOUNT = PAYMENT_MODE === "live" ? "49.90" : "1.99";
+
 export default async function handler(req, res) {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
+  if (req.method !== "POST" && req.method !== "GET") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const query = req.query && typeof req.query === "object" ? req.query : {};
+
+  const orderId = String(
+    body.orderId ||
+      body.order_id ||
+      body.sessionId ||
+      body.session_id ||
+      query.orderId ||
+      query.order_id ||
+      query.sessionId ||
+      query.session_id ||
+      ""
+  ).trim();
+
+  if (!orderId) {
+    return res.status(400).json({
+      paid: false,
+      verified: false,
+      status: "missing_order_id",
+      expectedAmount: EXPECTED_AMOUNT,
+      message: "Sipariş veya oturum bilgisi eksik."
+    });
+  }
+
+  const supabaseUrl =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    "";
+
   if (!supabaseUrl || !supabaseKey) {
-    return res.status(500).json({ ok: false, error: "Missing Supabase env vars" });
+    return res.status(500).json({
+      paid: false,
+      verified: false,
+      error: "Supabase ortam değişkenleri tanımlı değil."
+    });
   }
-
-  const sessionId = String((req.query && req.query.session_id) || (req.body && req.body.session_id) || "").trim();
-  if (!sessionId) {
-    return res.status(400).json({ ok: false, paid: false, error: "Missing session_id" });
-  }
-
-  const headers = {
-    apikey: supabaseKey,
-    Authorization: "Bearer " + supabaseKey,
-    "Content-Type": "application/json"
-  };
 
   try {
-    const payRes = await fetch(
-      supabaseUrl + "/rest/v1/payments?session_id=eq." + encodeURIComponent(sessionId) + "&select=status,package_type,gift_code",
-      { headers }
-    );
-    const rows = await payRes.json();
-    const row = rows && rows[0];
+    const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/payments?order_id=eq.${encodeURIComponent(
+      orderId
+    )}&select=order_id,status,amount,currency,paid_at`;
 
-    if (!row || row.status !== "paid") {
-      return res.status(200).json({ ok: true, paid: false });
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        "Content-Type": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      return res.status(502).json({
+        paid: false,
+        verified: false,
+        orderId,
+        error: "Ödeme kaydı sorgulanırken veritabanı hatası oluştu."
+      });
     }
 
-    let remaining = 3;
-    if (row.gift_code) {
-      const giftRes = await fetch(
-        supabaseUrl + "/rest/v1/gift_codes?code=eq." + encodeURIComponent(row.gift_code) + "&select=remaining",
-        { headers }
-      );
-      const giftRows = await giftRes.json();
-      if (giftRows && giftRows[0] && typeof giftRows[0].remaining === "number") {
-        remaining = giftRows[0].remaining;
-      }
+    const rows = await response.json();
+    const record = Array.isArray(rows) ? rows[0] : null;
+
+    if (!record || String(record.status || "").toLowerCase() !== "paid") {
+      return res.status(200).json({
+        paid: false,
+        verified: false,
+        orderId,
+        status: record ? record.status : "not_found",
+        expectedAmount: EXPECTED_AMOUNT,
+        message: `Bu siparişe ait ${EXPECTED_AMOUNT} TL ödeme henüz onaylanmadı.`
+      });
+    }
+
+    const paidAmount = Number(String(record.amount ?? EXPECTED_AMOUNT).replace(",", "."));
+    const minAmount = Number(EXPECTED_AMOUNT);
+
+    if (Number.isNaN(paidAmount) || paidAmount < minAmount) {
+      return res.status(200).json({
+        paid: false,
+        verified: false,
+        orderId,
+        status: "amount_mismatch",
+        expectedAmount: EXPECTED_AMOUNT,
+        paidAmount: record.amount,
+        message: `Ödenen tutar beklenen ${EXPECTED_AMOUNT} TL tutarının altında.`
+      });
     }
 
     return res.status(200).json({
-      ok: true,
       paid: true,
-      package_type: row.package_type || "solo",
-      gift_code: row.gift_code || "",
-      remaining: remaining
+      verified: true,
+      orderId: record.order_id,
+      amount: String(record.amount || EXPECTED_AMOUNT),
+      currency: record.currency || "TRY",
+      status: "paid",
+      paidAt: record.paid_at || null
     });
   } catch (err) {
-    return res.status(500).json({ ok: false, paid: false, error: String(err) });
+    return res.status(500).json({
+      paid: false,
+      verified: false,
+      orderId,
+      error: "Ödeme kontrolü sırasında beklenmeyen bir hata oluştu."
+    });
   }
 }
