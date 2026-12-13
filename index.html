@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IQTurkiye.com | 31 Soruluk Görsel Zeka Testi</title>
+  <title>IQ Türkiye | 31 Soruluk Görsel Zeka Testi</title>
   <style>
     :root {
       --bg: #070b16;
@@ -451,7 +451,7 @@
     <div class="topbar">
       <div class="brand">
         <span class="brand-badge">IQ</span>
-        <span>IQTurkiye.com</span>
+        <span>IQ Türkiye</span>
       </div>
       <div class="stats-pill">
         <span id="timerText">00:00</span>
@@ -463,8 +463,8 @@
     <!-- GİRİŞ EKRANI -->
     <div id="introScreen" class="card screen active">
       <div class="iqturkiye-hero">
-        <div class="iqturkiye-tag">IQTURKİYE.COM • 31 SORULUK GÖRSEL ZEKA TESTİ</div>
-        <div class="iqturkiye-logo-title">IQ<span>Turkiye</span>.com</div>
+        <div class="iqturkiye-tag">IQ TÜRKİYE • 31 SORULUK GÖRSEL ZEKA TESTİ</div>
+        <div class="iqturkiye-logo-title">IQ <span>Türkiye</span></div>
         <p class="subtitle" style="margin-bottom: 0;">
           Şehir, yaş aralığı, cinsiyet ve eğitim seviyeni seçip teste başla. Tüm 31 soruyu tamamladıktan sonra analiz sonuçlarını görüntüle.
         </p>
@@ -664,7 +664,7 @@
     <div id="resultScreen" class="card screen">
       <div class="report-top">
         <span class="report-pill">✓ Ödeme Teyit Edildi • IQ Raporu Hazır</span>
-        <span id="resultDateBadge" style="font-size: 13px; color: var(--muted); font-weight: 700;">IQTurkiye.com</span>
+        <span id="resultDateBadge" style="font-size: 13px; color: var(--muted); font-weight: 700;">IQ Türkiye</span>
       </div>
 
       <h2 class="hero-title" style="margin-bottom: 14px;">IQ Seviyen ve Analiz Kartın</h2>
@@ -930,18 +930,14 @@
       `;
     }
 
-    // 16. Soru ana sahnesi: Şıklarla aynı koyu #0b1429 fon üzerinde büyük, parlak SVG şekil matrisi
     function renderMatrix16QuestionSvg() {
       const cells = [
-        // Row 0
         `<polygon points="0,-13 13,11 -13,11" fill="#38bdf8"/>`,
         `<g transform="rotate(90)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/></g><path d="M 10 -14 A 8 8 0 0 1 15 -7" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`,
         `<circle cx="0" cy="0" r="12" fill="#a855f7"/>`,
-        // Row 1
         `<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/>`,
         `<circle cx="0" cy="0" r="12" fill="#a855f7"/><path d="M 10 -14 A 8 8 0 0 1 15 -7" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`,
         `<polygon points="0,-13 13,11 -13,11" fill="#38bdf8"/>`,
-        // Row 2
         `<circle cx="0" cy="0" r="12" fill="#a855f7"/>`,
         `<text x="0" y="8" text-anchor="middle" fill="#6ee7b7" font-size="22" font-weight="900">?</text>`,
         `<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/>`
@@ -1024,9 +1020,7 @@
       `;
     }
 
-    // 22. Soru (Yeni): 4-Bölmeli Çarkta Çift Hareket (Yeşil nokta saat yönü +1, Turuncu kare karşı köşe)
     function renderWheelStepSvg(cx, cy, r, greenPos, amberPos, isQuestion = false) {
-      // Positions: 0=Top, 1=Right, 2=Bottom, 3=Left
       const coords = [
         [cx, cy - r * 0.56],
         [cx + r * 0.56, cy],
@@ -1074,7 +1068,6 @@
       `;
     }
 
-    // 23. Soru görsel şık üretici (Sol dolu, Sağ dolu, Üst dolu, Tam dolu)
     function renderHalfSquareOptionSvg(side) {
       let fillRect = "";
       if (side === "left") {
@@ -1094,11 +1087,9 @@
       `;
     }
 
-    // 25. Soru (Yeni): Görsel Mantık Birleşimi (Dış Şekil + İç Nokta Rengi Kuralı)
     function renderLogicFusionQuestionSvg() {
       return `
         <svg viewBox="0 0 470 118" xmlns="http://www.w3.org/2000/svg">
-          <!-- 1. Satır / Sol grup: Mavi Üçgen + Yeşil Daire -> Mavi Üçgen içinde Yeşil Nokta -->
           <rect x="10" y="12" width="212" height="94" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
           <polygon points="44,36 62,74 26,74" fill="none" stroke="#38bdf8" stroke-width="3"/>
           <text x="78" y="64" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="900">+</text>
@@ -1107,7 +1098,6 @@
           <polygon points="184,34 205,76 163,76" fill="none" stroke="#38bdf8" stroke-width="3"/>
           <circle cx="184" cy="61" r="6.5" fill="#10b981"/>
 
-          <!-- 2. Grup: Turuncu Kare + Mor Daire -> ? -->
           <rect x="236" y="12" width="224" height="94" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
           <rect x="256" y="38" width="38" height="38" rx="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
           <text x="310" y="64" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="900">+</text>
@@ -1150,7 +1140,6 @@
       `;
     }
 
-    // 29. Soru görsel şık üretici (Çizgi birleştirme tamamen SVG)
     function renderLinesOptionSvg(kind) {
       let lines = "";
       if (kind === "horiz") {
@@ -1352,7 +1341,6 @@
         ],
         ans: 1
       },
-      // 16. SORU GÜNCELLENDİ: Soru sahnesi şıklarla aynı koyu #0b1429 fon üzerinde büyük renkli SVG şekiller
       {
         id: 16,
         tier: "SEVİYE 3",
@@ -1396,7 +1384,6 @@
         ans: 1
       },
       { id: 21, tier: "SEVİYE 3", cat: "Orantı Matrisi", prompt: "Üst ve alt satır oran eşitliğine göre soru işaretini bul:", svg: renderGridSvg(2, 2, ["12", "8", "6", "?"], 3), opts: ["3", "4", "5", "6"], ans: 1 },
-      // 22. SORU KOMPLE DEĞİŞTİ: Mantıksal SVG 4-bölmeli çark hareketi
       {
         id: 22,
         tier: "SEVİYE 3",
@@ -1412,7 +1399,6 @@
         ],
         ans: 0
       },
-      // 23. SORU GÜNCELLENDİ: Cevaplar yazı değil SVG
       {
         id: 23,
         tier: "SEVİYE 3",
@@ -1429,7 +1415,6 @@
         ans: 0
       },
       { id: 24, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Dizideki artan/katlanan kurala göre sıradaki sayıyı bul:", svg: renderSequenceSvg(["4", "9", "19", "39", "?"]), opts: ["77", "78", "79", "81"], ans: 2 },
-      // 25. SORU KOMPLE DEĞİŞTİ: Görsel SVG şekil birleşimi mantığı
       {
         id: 25,
         tier: "SEVİYE 3",
@@ -1448,7 +1433,6 @@
       { id: 26, tier: "SEVİYE 3", cat: "3x3 Fark Matrisi", prompt: "Satır sonundaki sayıyı bul:", svg: renderGridSvg(3, 3, ["14", "9", "5", "23", "14", "9", "35", "19", "?"], 8), opts: ["14", "15", "16", "18"], ans: 2 },
       { id: 27, tier: "SEVİYE 3", cat: "İç Çekirdek Küp", prompt: "2×2×2 = 8 eş küpe bölünen büyük küpte hiç boyanmayan iç çekirdek küp sayısı kaçtır?", svg: renderCubeSvg("2×2×2 Küp", "Boyasız İç Küp"), opts: ["0", "1", "2", "4"], ans: 0 },
       { id: 28, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Öncekinin 3 katının 1 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["2", "5", "14", "41", "?"]), opts: ["120", "122", "124", "126"], ans: 1 },
-      // 29. SORU GÜNCELLENDİ: Cevaplar yazı değil SVG
       {
         id: 29,
         tier: "SEVİYE 3",
