@@ -2,24 +2,21 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IQ Türkiye | 31 Soruluk Görsel &amp; Mantık Zeka Testi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IQ Türkiye | 31 Soruluk Görsel Zeka Testi</title>
   <style>
     :root {
-      --bg-0: #060b19;
-      --bg-1: #0c152b;
-      --card: rgba(16, 26, 51, 0.92);
-      --card-2: rgba(24, 38, 74, 0.92);
+      --bg: #070b16;
+      --card: #0e162b;
+      --card-2: #152242;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.2);
-      --blue: #3b82f6;
-      --cyan: #38bdf8;
       --emerald: #10b981;
       --green: #22c55e;
+      --blue: #3b82f6;
       --amber: #f59e0b;
-      --red: #ef4444;
-      --purple: #8b5cf6;
+      --danger: #f87171;
+      --border: rgba(148, 163, 184, 0.16);
     }
 
     * {
@@ -31,236 +28,196 @@
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.22), transparent 36%),
-        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.16), transparent 38%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+      background: radial-gradient(circle at 50% -10%, #1b2f61 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px 14px 48px;
+      padding: 10px 12px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
 
-    .app-shell {
-      max-width: 820px;
-      margin: 0 auto;
+    .app {
+      width: 100%;
+      max-width: 720px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      background: rgba(14, 22, 43, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 15px;
     }
 
     .brand-badge {
       background: linear-gradient(135deg, var(--blue), var(--emerald));
       color: #04101f;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
     }
 
     .stats-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 13px;
       color: var(--muted);
-      font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 7px 13px;
-      border-radius: 999px;
+      font-weight: 600;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
+      background: rgba(14, 22, 43, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
-    @media (min-width: 640px) {
-      .card {
-        padding: 30px 32px;
-      }
+    .screen {
+      display: none;
     }
 
-    .hero-tag {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+    .screen.active {
+      display: block;
     }
 
-    h1 {
-      font-size: clamp(24px, 4.2vw, 34px);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      color: #cbd5e1;
-      font-size: 15px;
+    .iqturkiye-hero {
+      text-align: center;
+      padding: 8px 4px 18px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .iqturkiye-tag {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .iqturkiye-logo-title {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .iqturkiye-logo-title span {
+      color: var(--emerald);
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.28;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
       margin-bottom: 18px;
     }
 
-    @media (min-width: 600px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     .field label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: var(--bg-0);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--cyan);
-    }
-
-    .info-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .info-box {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .info-box strong {
-      display: block;
-      font-size: 16px;
-      color: var(--emerald);
-      font-weight: 900;
-    }
-
-    .info-box span {
       font-size: 12px;
       color: var(--muted);
+      margin-bottom: 6px;
       font-weight: 600;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 20px;
-      font-size: 15px;
-      font-weight: 800;
+    .field select,
+    .field input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
-      text-decoration: none;
     }
 
-    .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
+    .field select:focus {
+      border-color: var(--emerald);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #031124;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.3);
+      background: linear-gradient(135deg, var(--blue), var(--emerald));
+      color: #04101f;
+      font-weight: 800;
     }
 
-    .btn-success {
+    .btn-pay {
       background: linear-gradient(135deg, var(--emerald), var(--green));
       color: #03150c;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+      font-weight: 800;
     }
 
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--line);
+    .btn-secondary {
+      background: var(--card-2);
       color: var(--text);
-    }
-
-    .btn-sm {
-      padding: 9px 14px;
-      font-size: 13px;
-      border-radius: 11px;
+      border: 1px solid var(--border);
     }
 
     .progress-wrap {
-      margin-bottom: 18px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: rgba(148, 163, 184, 0.18);
+      height: 7px;
+      background: var(--card-2);
       border-radius: 999px;
       overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
     }
 
-    .progress-fill {
+    .progress-bar {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--blue), var(--emerald));
@@ -269,930 +226,1532 @@
 
     .q-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .q-cat {
+      align-items: center;
       font-size: 12px;
-      font-weight: 800;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 11px;
-      border-radius: 999px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+      gap: 8px;
     }
 
-    .q-timer {
-      font-size: 13px;
+    .q-tier {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 800;
-      color: #fde68a;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
     }
 
     .q-prompt {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      line-height: 1.3;
     }
 
-    .q-visual {
+    .visual-stage {
       background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      min-height: 120px;
+      align-items: center;
+      max-height: 152px;
+      overflow: hidden;
     }
 
-    .q-visual svg {
+    .visual-stage svg {
       width: 100%;
-      max-height: 130px;
+      max-width: 530px;
+      max-height: 138px;
       height: auto;
+      display: block;
     }
 
     .options-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    @media (min-width: 560px) {
-      .options-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .opt-btn {
-      background: var(--bg-0);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 15px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
+      text-align: center;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 58px;
-      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+      min-height: 46px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn.visual-opt {
+      padding: 6px;
+      min-height: 68px;
+    }
+
+    .opt-btn.visual-opt svg {
+      width: 60px;
+      height: 60px;
+      display: block;
+    }
+
+    .opt-btn.visual-opt-wide svg {
+      width: 112px;
+      height: 58px;
+      display: block;
+    }
+
+    .opt-btn.selected-prev {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
     }
 
     .opt-btn:hover {
-      border-color: var(--cyan);
-      transform: translateY(-1px);
+      border-color: var(--blue);
+      background: #1c2d56;
     }
 
-    .opt-btn.selected {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-    }
-
-    .opt-btn svg {
-      width: 56px;
-      height: 56px;
-    }
-
-    .q-actions {
+    .quiz-nav-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
     }
 
-    .milestone-box {
-      text-align: center;
-      padding: 14px 6px;
-    }
-
-    .milestone-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      padding: 6px 14px;
-      border-radius: 999px;
+    .btn-back {
+      width: auto;
+      padding: 8px 13px;
       font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .gate-box {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .gate-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 800;
       margin-bottom: 12px;
     }
 
-    .paywall-box {
+    .gate-badge.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .gate-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .analysis-box {
       background: var(--card-2);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 18px;
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
       margin: 16px 0;
-    }
-
-    .price-tag {
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--emerald);
-      margin: 6px 0;
-    }
-
-    .price-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .order-meta {
-      font-size: 12.5px;
+      text-align: left;
+      font-size: 14px;
       color: #cbd5e1;
-      background: rgba(6, 11, 25, 0.65);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 12px;
-      word-break: break-all;
+      line-height: 1.6;
     }
 
     .status-msg {
       margin-top: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      min-height: 20px;
-    }
-
-    .status-msg.err {
-      color: #fca5a5;
+      font-size: 13px;
+      min-height: 18px;
+      color: var(--muted);
     }
 
     .status-msg.ok {
       color: #6ee7b7;
+      font-weight: 700;
     }
 
-    .result-hero {
-      text-align: center;
-      padding: 10px 0 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+    .status-msg.error {
+      color: var(--danger);
+      font-weight: 700;
     }
 
-    .iq-score-big {
-      font-size: clamp(42px, 8vw, 60px);
-      font-weight: 900;
-      color: var(--emerald);
-      line-height: 1.05;
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .iq-tier {
-      font-size: 18px;
-      font-weight: 800;
-      color: #93c5fd;
-      margin-top: 6px;
+    .report-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .breakdown-grid {
+    .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    @media (min-width: 600px) {
-      .breakdown-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .breakdown-card {
+    .metric-box {
       background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
     }
 
-    .breakdown-card strong {
-      display: block;
-      font-size: 18px;
-      color: var(--text);
-    }
-
-    .breakdown-card span {
+    .metric-label {
       font-size: 12px;
       color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 17, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
     }
 
-    .modal-backdrop.open {
+    .action-stack {
       display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .hidden {
-      display: none !important;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app">
     <div class="topbar">
       <div class="brand">
         <span class="brand-badge">IQ</span>
         <span>IQ Türkiye</span>
       </div>
       <div class="stats-pill">
-        <span id="headerStep">Hazırlık</span>
+        <span id="timerText">00:00</span>
         <span>•</span>
-        <span id="headerTimer">00:00</span>
+        <span id="progressText">0 / 31</span>
       </div>
     </div>
 
-    <!-- 1. GİRİŞ EKRANI -->
-    <section class="card" id="introScreen">
-      <span class="hero-tag">31 SORULUK MANTIK &amp; GÖRSEL ANALİZ • TEST MODU</span>
-      <h1>Bilişsel Hızını ve Mantık Kapasiteni Ölç</h1>
-      <p class="lead">
-        Sayı dizileri, görsel döndürmeler, matrisler ve sembolik denklemlerden oluşan 31 soruluk testi tamamla; 15. sorudaki ara analizin ardından tam IQ raporunu aç.
-      </p>
-
-      <div class="info-strip">
-        <div class="info-box">
-          <strong>31 Soru</strong>
-          <span>4 Farklı Mantık Alanı</span>
-        </div>
-        <div class="info-box">
-          <strong>15. Soru</strong>
-          <span>Ara Performans Barajı</span>
-        </div>
-        <div class="info-box">
-          <strong>1,99 TL</strong>
-          <span>Test Dönemi Tek Sefer</span>
-        </div>
+    <!-- GİRİŞ EKRANI -->
+    <div id="introScreen" class="card screen active">
+      <div class="iqturkiye-hero">
+        <div class="iqturkiye-tag">IQ TÜRKİYE • 31 SORULUK GÖRSEL ZEKA TESTİ</div>
+        <div class="iqturkiye-logo-title">IQ <span>Türkiye</span></div>
+        <p class="subtitle" style="margin-bottom: 0;">
+          Şehir, yaş aralığı, cinsiyet ve eğitim seviyeni seçip teste başla. Tüm 31 soruyu tamamladıktan sonra analiz sonuçlarını görüntüle.
+        </p>
       </div>
 
-      <div class="grid-2">
+      <div class="form-grid">
         <div class="field">
-          <label for="citySelect">Şehir</label>
+          <label for="citySelect">Şehir Seç</label>
           <select id="citySelect">
             <option value="Bursa" selected>Bursa</option>
             <option value="İstanbul">İstanbul</option>
             <option value="Ankara">Ankara</option>
             <option value="İzmir">İzmir</option>
-            <option value="Diğer">Diğer</option>
+            <option value="Adana">Adana</option>
+            <option value="Adıyaman">Adıyaman</option>
+            <option value="Afyonkarahisar">Afyonkarahisar</option>
+            <option value="Ağrı">Ağrı</option>
+            <option value="Aksaray">Aksaray</option>
+            <option value="Amasya">Amasya</option>
+            <option value="Antalya">Antalya</option>
+            <option value="Ardahan">Ardahan</option>
+            <option value="Artvin">Artvin</option>
+            <option value="Aydın">Aydın</option>
+            <option value="Balıkesir">Balıkesir</option>
+            <option value="Bartın">Bartın</option>
+            <option value="Batman">Batman</option>
+            <option value="Bayburt">Bayburt</option>
+            <option value="Bilecik">Bilecik</option>
+            <option value="Bingöl">Bingöl</option>
+            <option value="Bitlis">Bitlis</option>
+            <option value="Bolu">Bolu</option>
+            <option value="Burdur">Burdur</option>
+            <option value="Çanakkale">Çanakkale</option>
+            <option value="Çankırı">Çankırı</option>
+            <option value="Çorum">Çorum</option>
+            <option value="Denizli">Denizli</option>
+            <option value="Diyarbakır">Diyarbakır</option>
+            <option value="Düzce">Düzce</option>
+            <option value="Edirne">Edirne</option>
+            <option value="Elazığ">Elazığ</option>
+            <option value="Erzincan">Erzincan</option>
+            <option value="Erzurum">Erzurum</option>
+            <option value="Eskişehir">Eskişehir</option>
+            <option value="Gaziantep">Gaziantep</option>
+            <option value="Giresun">Giresun</option>
+            <option value="Gümüşhane">Gümüşhane</option>
+            <option value="Hakkari">Hakkari</option>
+            <option value="Hatay">Hatay</option>
+            <option value="Iğdır">Iğdır</option>
+            <option value="Isparta">Isparta</option>
+            <option value="Kahramanmaraş">Kahramanmaraş</option>
+            <option value="Karabük">Karabük</option>
+            <option value="Karaman">Karaman</option>
+            <option value="Kars">Kars</option>
+            <option value="Kastamonu">Kastamonu</option>
+            <option value="Kayseri">Kayseri</option>
+            <option value="Kırıkkale">Kırıkkale</option>
+            <option value="Kırklareli">Kırklareli</option>
+            <option value="Kırşehir">Kırşehir</option>
+            <option value="Kilis">Kilis</option>
+            <option value="Kocaeli">Kocaeli</option>
+            <option value="Konya">Konya</option>
+            <option value="Kütahya">Kütahya</option>
+            <option value="Malatya">Malatya</option>
+            <option value="Manisa">Manisa</option>
+            <option value="Mardin">Mardin</option>
+            <option value="Mersin">Mersin</option>
+            <option value="Muğla">Muğla</option>
+            <option value="Muş">Muş</option>
+            <option value="Nevşehir">Nevşehir</option>
+            <option value="Niğde">Niğde</option>
+            <option value="Ordu">Ordu</option>
+            <option value="Osmaniye">Osmaniye</option>
+            <option value="Rize">Rize</option>
+            <option value="Sakarya">Sakarya</option>
+            <option value="Samsun">Samsun</option>
+            <option value="Siirt">Siirt</option>
+            <option value="Sinop">Sinop</option>
+            <option value="Sivas">Sivas</option>
+            <option value="Şanlıurfa">Şanlıurfa</option>
+            <option value="Şırnak">Şırnak</option>
+            <option value="Tekirdağ">Tekirdağ</option>
+            <option value="Tokat">Tokat</option>
+            <option value="Trabzon">Trabzon</option>
+            <option value="Tunceli">Tunceli</option>
+            <option value="Uşak">Uşak</option>
+            <option value="Van">Van</option>
+            <option value="Yalova">Yalova</option>
+            <option value="Yozgat">Yozgat</option>
+            <option value="Zonguldak">Zonguldak</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="ageSelect">Yaş Aralığı</label>
-          <select id="ageSelect">
-            <option value="18-24">18-24</option>
-            <option value="25-34" selected>25-34</option>
-            <option value="35-44">35-44</option>
-            <option value="45+">45+</option>
+          <label for="ageRangeSelect">Yaş Aralığı</label>
+          <select id="ageRangeSelect">
+            <option value="10-17">10 - 17 Yaş</option>
+            <option value="18-24">18 - 24 Yaş</option>
+            <option value="25-34" selected>25 - 34 Yaş</option>
+            <option value="35-44">35 - 44 Yaş</option>
+            <option value="45-54">45 - 54 Yaş</option>
+            <option value="55+">55 Yaş ve Üzeri</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="eduSelect">Eğitim Düzeyi</label>
+          <label for="genderSelect">Cinsiyet</label>
+          <select id="genderSelect">
+            <option value="Kadın">Kadın</option>
+            <option value="Erkek">Erkek</option>
+            <option value="Belirtmek İstemiyorum" selected>Belirtmek İstemiyorum</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="eduSelect">Eğitim Seviyesi</label>
           <select id="eduSelect">
+            <option value="İlköğretim / Ortaokul">İlköğretim / Ortaokul</option>
             <option value="Lise">Lise</option>
+            <option value="Ön Lisans">Ön Lisans</option>
             <option value="Lisans" selected>Lisans</option>
             <option value="Yüksek Lisans / Doktora">Yüksek Lisans / Doktora</option>
           </select>
         </div>
-        <div class="field">
-          <label for="nickInput">Rumuz (İsteğe Bağlı)</label>
-          <input id="nickInput" type="text" maxlength="24" placeholder="Örn: Analitik01" />
-        </div>
       </div>
 
-      <div class="q-actions">
-        <button type="button" class="btn btn-primary" id="startBtn">Teste Başla (31 Soru) →</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="openGiftBtn">Hediye Kodu Kullan</button>
-      </div>
-    </section>
+      <button type="button" id="startTestBtn" class="btn btn-primary">Teste Başla (31 Soru) →</button>
+    </div>
 
-    <!-- 2. SORU EKRANI -->
-    <section class="card hidden" id="quizScreen">
+    <!-- SORU EKRANI -->
+    <div id="quizScreen" class="card screen">
       <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="qCounter">Soru 1 / 31</span>
-          <span id="qPct">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div id="progressBar" class="progress-bar"></div>
       </div>
-
       <div class="q-header">
-        <span class="q-cat" id="qCategory">SAYI DİZİSİ</span>
-        <span class="q-timer" id="qElapsed">Soru Süresi: 0s</span>
+        <span id="qCounter">Soru 1 / 31</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="qCategory">Sayı Dizisi</span>
+          <span id="qTier" class="q-tier">SEVİYE 1</span>
+        </div>
       </div>
-
-      <h2 class="q-prompt" id="qPrompt"></h2>
-      <div class="q-visual" id="qVisual"></div>
-      <div class="options-grid" id="optionsGrid"></div>
-
-      <div class="q-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="prevBtn">← Önceki</button>
-        <button type="button" class="btn btn-primary" id="nextBtn" disabled>Devam Et →</button>
+      <div id="qPrompt" class="q-prompt">Soru yükleniyor...</div>
+      <div id="visualStage" class="visual-stage"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+      <div class="quiz-nav-row">
+        <button type="button" id="prevQuestionBtn" class="btn btn-secondary btn-back">← Önceki Soru</button>
+        <span id="answeredHint" style="font-size:12px;color:var(--muted);">Bir şık seçerek ilerleyin</span>
       </div>
-    </section>
+    </div>
 
-    <!-- 3. 15. SORU BARAJ EKRANI -->
-    <section class="card hidden" id="milestoneScreen">
-      <div class="milestone-box">
-        <div class="milestone-badge">15 / 31 SORU TAMAMLANDI • ARA KONTROL</div>
-        <h2>İlk Yarıyı Tamamladın!</h2>
-        <p class="lead" id="milestoneText">
-          İlk 15 sorudaki akışın kaydedildi. Kalan 16 soruda matris ve sembolik mantık ağırlığı artıyor. Hazırsan devam edelim.
+    <!-- 15. SORU SONRASI GEÇİŞ EKRANI -->
+    <div id="gateScreen" class="card screen">
+      <div class="gate-box">
+        <div id="gateBadge" class="gate-badge ok">15. SORU TAMAMLANDI • 16. SORUYA GEÇİŞ</div>
+        <h2 id="gateTitle" class="hero-title">Tebrikler, 16. soruya geçtiniz!</h2>
+        <p id="gateMessage" class="subtitle">
+15. soruyu tamamladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?
         </p>
-        <button type="button" class="btn btn-success" id="continueAfter15Btn">
-          16. Sorudan Devam Et →
+        <div id="gateExtraPrompt" style="font-weight: 700; color: #f8fafc; margin-bottom: 6px;">
+          Kalan 15 soru için hazır mısınız?
+        </div>
+        <div class="gate-actions">
+          <button type="button" id="readyFor16Btn" class="btn btn-pay">Evet Hazırım, 16. Soruya Geç →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31. SORU SONRASI ANALİZ & SHOPIER ÖDEME / TEYİT EKRANI -->
+    <div id="paymentScreen" class="card screen">
+      <div class="gate-box">
+        <div class="gate-badge ok">31 / 31 SORU TAMAMLANDI</div>
+        <h2 class="hero-title">Sistem cevaplarınızı analiz ediyor...</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          IQ seviyeni öğrenmek için test aşaması kapsamında <strong>1,99 TL</strong> ödeme yapmak ister misin?
+        </p>
+
+        <div class="analysis-box">
+          <div>• Tamamlanan Soru: <strong>31 / 31</strong></div>
+          <div>• Profil: <strong id="analysisProfileText">Bursa • 25-34 Yaş • Lisans</strong></div>
+          <div>• Süre: <strong id="analysisTimeText">00:00</strong></div>
+          <div>• Ücret (Test Dönemi): <strong>1,99 TL (Tek Seferlik)</strong></div>
+          <div>• Durum: <strong id="analysisStateText">Ödeme onayı bekleniyor</strong></div>
+        </div>
+
+        <button type="button" id="goShopierBtn" class="btn btn-pay">
+          Shopier Ödeme Sayfasına Git (1,99 TL) →
         </button>
+
+        <button type="button" id="confirmPaymentBtn" class="btn btn-secondary" style="margin-top: 10px;">
+          Ödemeyi Tamamladım — Teyit Et ve IQ Sonucumu Gör
+        </button>
+
+        <div id="paymentVerifyMsg" class="status-msg"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- 4. 31. SORU SONU & ÖDEME DUVARI (TEST TUTARI: 1,99 TL) -->
-    <section class="card hidden" id="paywallScreen">
-      <span class="hero-tag">31 / 31 SORU TAMAMLANDI • RAPOR HAZIR</span>
-      <h2>IQ Analiz Raporun Hazır</h2>
-      <p class="lead">
-        31 soruluk yanıtların ve çözüm hızın analiz edildi. Test aşaması kapsamında tek seferlik <strong>1,99 TL</strong> ödeme ile tam IQ puanını ve kategori dağılımını hemen görüntüleyebilirsin.
-      </p>
-
-      <div class="paywall-box">
-        <div>Test Dönemi Tek Seferlik Erişim Ücreti</div>
-        <div class="price-tag" id="paywallPrice">1,99 TL</div>
-        <div class="price-sub">Ödeme yapılmadan sonuç ekranı açılmaz; siparişin tamamlandığında teyit butonuyla raporun açılır.</div>
-
-        <div class="q-actions">
-          <button type="button" class="btn btn-primary" id="startPaymentBtn">
-            1,99 TL ile Ödemeyi Başlat
-          </button>
-          <button type="button" class="btn btn-success" id="verifyPaymentBtn">
-            Ödemeyi Tamamladım — Teyit Et ve IQ Sonucumu Gör
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="openGiftFromPaywallBtn">
-            Hediye Kodu
-          </button>
-        </div>
-
-        <div class="order-meta" id="orderInfoBox">
-          Sipariş Durumu: Henüz ödeme oturumu başlatılmadı.
-        </div>
-        <div class="status-msg" id="paymentStatusMsg"></div>
-      </div>
-    </section>
-
-    <!-- 5. SONUÇ EKRANI -->
-    <section class="card hidden" id="resultScreen">
-      <div class="result-hero">
-        <span class="hero-tag">DOĞRULANMIŞ IQ RAPORU</span>
-        <div class="iq-score-big" id="finalIqScore">124</div>
-        <div class="iq-tier" id="finalIqTier">Analitik &amp; Ortalamanın Üzeri</div>
-        <p class="lead" id="finalSummaryText" style="margin-top: 8px; margin-bottom: 0;"></p>
+    <!-- SONUÇ KARTI EKRANI -->
+    <div id="resultScreen" class="card screen">
+      <div class="report-top">
+        <span class="report-pill">✓ Ödeme Teyit Edildi • IQ Raporu Hazır</span>
+        <span id="resultDateBadge" style="font-size: 13px; color: var(--muted); font-weight: 700;">IQ Türkiye</span>
       </div>
 
-      <div class="breakdown-grid">
-        <div class="breakdown-card">
-          <strong id="statCorrect">0 / 31</strong>
-          <span>Doğru Yanıt</span>
+      <h2 class="hero-title" style="margin-bottom: 14px;">IQ Seviyen ve Analiz Kartın</h2>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">Tahmini IQ Seviyesi</div>
+          <div id="resIq" class="metric-val" style="color: var(--emerald);">114 IQ</div>
         </div>
-        <div class="breakdown-card">
-          <strong id="statAccuracy">0%</strong>
-          <span>Doğruluk Oranı</span>
+        <div class="metric-box">
+          <div class="metric-label">Süre & Doğru Sayısı</div>
+          <div id="resScoreTime" class="metric-val">01:45 • 20 / 31</div>
         </div>
-        <div class="breakdown-card">
-          <strong id="statDuration">0 sn</strong>
-          <span>Toplam Süre</span>
+        <div class="metric-box">
+          <div class="metric-label">Şehir & Yaş Aralığı</div>
+          <div id="resCityAge" class="metric-val" style="font-size: 16px;">Bursa • 25-34 Yaş</div>
         </div>
-        <div class="breakdown-card">
-          <strong id="statOrderBadge">ONAYLI</strong>
-          <span>Sipariş Durumu</span>
+        <div class="metric-box">
+          <div class="metric-label">Cinsiyet & Eğitim</div>
+          <div id="resGenderEdu" class="metric-val" style="font-size: 16px;">Lisans</div>
         </div>
       </div>
 
-      <div class="q-actions">
-        <button type="button" class="btn btn-ghost" id="restartTestBtn">Testi Yeniden Başlat</button>
-      </div>
-    </section>
-  </div>
+      <p id="resSummary" class="subtitle" style="margin-bottom: 12px;"></p>
 
-  <!-- HEDİYE KODU MODALI -->
-  <div class="modal-backdrop" id="giftModal">
-    <div class="modal-card">
-      <h3 style="margin-bottom: 8px;">Hediye Kodu</h3>
-      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 14px;">
-        Geçerli bir hediye kodun varsa girerek bu oturum için erişimi aktif edebilirsin.
-      </p>
-      <div class="field">
-        <label for="giftCodeInput">Hediye Kodu</label>
-        <input id="giftCodeInput" type="text" placeholder="Kodunu gir" />
-      </div>
-      <div class="status-msg" id="giftStatusMsg"></div>
-      <div class="q-actions" style="margin-top: 14px;">
-        <button type="button" class="btn btn-ghost btn-sm" id="closeGiftBtn">Kapat</button>
-        <button type="button" class="btn btn-success btn-sm" id="submitGiftBtn">Kodu Doğrula</button>
+      <div class="action-stack">
+        <button type="button" id="restartBtn" class="btn btn-secondary">Teste Baştan Başla</button>
       </div>
     </div>
   </div>
 
   <script>
-    const TEST_PRICE_TRY = "1,99 TL";
-    const TEST_PRICE_NUM = 1.99;
+    const API_ENDPOINTS = {
+      shopierCheckout: "/api/shopier-webhook",
+      verifyPayment: "/api/check-payment"
+    };
 
-    function seqSvg(nodes) {
-      const w = nodes.length * 92;
-      const parts = nodes.map((t, i) => {
-        const x = 8 + i * 88;
+    const TEST_AMOUNT_TRY = 1.99;
+    const SHOPIER_PAYMENT_URL = "";
+
+    function renderSequenceSvg(nodes) {
+      const w = Math.max(460, nodes.length * 88);
+      const items = nodes.map((txt, i) => {
+        const x = 14 + i * 86;
         const isLast = i === nodes.length - 1;
+        const fill = isLast ? "#1e3a8a" : "#0f1c38";
+        const stroke = isLast ? "#38bdf8" : "#475569";
         const arrow = i < nodes.length - 1
-          ? `<path d="M ${x + 58} 45 L ${x + 78} 45 M ${x + 71} 39 L ${x + 78} 45 L ${x + 71} 51" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+          ? `<path d="M ${x + 62} 52 L ${x + 82} 52 M ${x + 76} 46 L ${x + 82} 52 L ${x + 76} 58" stroke="#10b981" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
           : "";
         return `
-          <rect x="${x}" y="18" width="56" height="54" rx="12" fill="${isLast ? "#1e3a8a" : "#0b1429"}" stroke="${isLast ? "#38bdf8" : "#475569"}" stroke-width="2"/>
-          <text x="${x + 28}" y="52" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">${t}</text>
+          <rect x="${x}" y="22" width="60" height="60" rx="13" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+          <text x="${x + 30}" y="59" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">${txt}</text>
           ${arrow}
         `;
       }).join("");
-      return `<svg viewBox="0 0 ${w} 90" xmlns="http://www.w3.org/2000/svg">${parts}</svg>`;
+      return `<svg viewBox="0 0 ${w} 104" xmlns="http://www.w3.org/2000/svg">${items}</svg>`;
     }
 
-    function rotSvg(angle, filled) {
-      return `
-        <svg viewBox="0 0 380 96" xmlns="http://www.w3.org/2000/svg">
-          <rect x="28" y="10" width="96" height="76" rx="14" fill="#0b1429" stroke="#38bdf8" stroke-width="2"/>
-          <g transform="translate(76, 48) rotate(${angle})">
-            <polygon points="0,-22 20,16 -20,16" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3.2"/>
-          </g>
-          <path d="M 140 48 L 222 48 M 214 41 L 223 48 L 214 55" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-          <text x="181" y="35" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="800">↻ 90° ${filled ? "+ DOLU" : ""}</text>
-          <rect x="238" y="10" width="110" height="76" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
-          <text x="293" y="56" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="900">?</text>
-        </svg>
-      `;
-    }
-
-    function triOptSvg(angle, filled) {
-      return `
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(32, 32) rotate(${angle})">
-            <polygon points="0,-18 16,14 -16,14" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3"/>
-          </g>
-        </svg>
-      `;
-    }
-
-    function grid2x2Svg(cells) {
+    function renderGridSvg(rows, cols, cells, highlightIndex = -1) {
+      const cellW = 96;
+      const cellH = 48;
+      const padX = 20;
+      const padY = 10;
+      const width = cols * cellW + padX * 2;
+      const height = rows * cellH + padY * 2;
       let rects = "";
-      cells.forEach((val, idx) => {
-        const c = idx % 2;
-        const r = Math.floor(idx / 2);
-        const x = 64 + c * 130;
-        const y = 8 + r * 44;
-        const isQ = val === "?";
-        rects += `
-          <rect x="${x}" y="${y}" width="116" height="38" rx="9" fill="${isQ ? "#1d4ed8" : "#0b1429"}" stroke="${isQ ? "#60a5fa" : "#334155"}" stroke-width="2"/>
-          <text x="${x + 58}" y="${y + 25}" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="800">${val}</text>
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const x = padX + c * cellW;
+          const y = padY + r * cellH;
+          const isTarget = idx === highlightIndex;
+          rects += `
+            <rect x="${x}" y="${y}" width="${cellW - 8}" height="${cellH - 8}" rx="10"
+              fill="${isTarget ? "#1d4ed8" : "#0f1c38"}"
+              stroke="${isTarget ? "#60a5fa" : "#334155"}" stroke-width="2"/>
+            <text x="${x + (cellW - 8) / 2}" y="${y + (cellH - 8) / 2 + 6}"
+              text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="800">${cells[idx] ?? ""}</text>
+          `;
+        }
+      }
+      return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+
+    function renderArrowRotateSvg(angleDeg, filled, titleText) {
+      return `
+        <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="10" width="118" height="100" rx="15" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <g transform="translate(83, 60) rotate(${angleDeg})">
+            <polygon points="0,-26 23,19 -23,19" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3.4"/>
+          </g>
+          <path d="M 164 60 L 254 60 M 245 52 L 256 60 L 245 68" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="209" y="44" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="800">${titleText}</text>
+          <rect x="278" y="10" width="138" height="100" rx="15" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="347" y="69" text-anchor="middle" fill="#f8fafc" font-size="28" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderCornerRotateQuestionSvg() {
+      return `
+        <svg viewBox="0 0 440 112" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="10" width="112" height="92" rx="14" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <path d="M 64 74 L 64 38 L 100 38" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="64" cy="38" r="5" fill="#38bdf8"/>
+          <path d="M 158 56 L 262 56 M 253 48 L 264 56 L 253 64" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="210" y="40" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="800">↻ 90° + ↻ 90°</text>
+          <rect x="284" y="10" width="130" height="92" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="349" y="65" text-anchor="middle" fill="#f8fafc" font-size="26" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderCornerOptionSvg(cornerType) {
+      let pathD = "M 26 54 L 26 26 L 54 26";
+      let dot = `<circle cx="26" cy="26" r="4" fill="#10b981"/>`;
+      if (cornerType === "tr") {
+        pathD = "M 26 26 L 54 26 L 54 54";
+        dot = `<circle cx="54" cy="26" r="4" fill="#10b981"/>`;
+      } else if (cornerType === "br") {
+        pathD = "M 54 26 L 54 54 L 26 54";
+        dot = `<circle cx="54" cy="54" r="4" fill="#10b981"/>`;
+      } else if (cornerType === "bl") {
+        pathD = "M 26 26 L 26 54 L 54 54";
+        dot = `<circle cx="26" cy="54" r="4" fill="#10b981"/>`;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="64" height="64" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          <path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${dot}
+        </svg>
+      `;
+    }
+
+    function renderAnalogyQuestionSvg() {
+      return `
+        <svg viewBox="0 0 460 118" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="84" height="90" rx="13" fill="#0f1c38" stroke="#334155" stroke-width="2"/>
+          <circle cx="56" cy="59" r="24" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+          <path d="M 106 59 L 128 59 M 122 53 L 128 59 L 122 65" stroke="#10b981" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <rect x="136" y="14" width="84" height="90" rx="13" fill="#0f1c38" stroke="#334155" stroke-width="2"/>
+          <circle cx="178" cy="59" r="24" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.2"/>
+          <circle cx="178" cy="59" r="8" fill="#10b981"/>
+          <text x="235" y="66" text-anchor="middle" fill="#93c5fd" font-size="22" font-weight="900">::</text>
+          <rect x="250" y="14" width="84" height="90" rx="13" fill="#0f1c38" stroke="#334155" stroke-width="2"/>
+          <rect x="270" y="37" width="44" height="44" rx="6" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+          <path d="M 342 59 L 364 59 M 358 53 L 364 59 L 358 65" stroke="#10b981" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <rect x="372" y="14" width="76" height="90" rx="13" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="410" y="68" text-anchor="middle" fill="#f8fafc" font-size="26" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderAnalogyOptionSvg(variant) {
+      let inner = "";
+      if (variant === "square_dot") {
+        inner = `
+          <rect x="20" y="20" width="40" height="40" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="40" cy="40" r="8" fill="#10b981"/>
         `;
-      });
-      return `<svg viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+      } else if (variant === "square_empty") {
+        inner = `<rect x="20" y="20" width="40" height="40" rx="5" fill="none" stroke="#38bdf8" stroke-width="3"/>`;
+      } else if (variant === "triangle_dot") {
+        inner = `
+          <polygon points="40,18 62,58 18,58" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="40" cy="44" r="7" fill="#10b981"/>
+        `;
+      } else {
+        inner = `
+          <circle cx="40" cy="40" r="21" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <rect x="33" y="33" width="14" height="14" fill="#10b981"/>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="68" height="68" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function renderXorShapesQuestionSvg() {
+      return `
+        <svg viewBox="0 0 460 116" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="14" width="104" height="88" rx="13" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <circle cx="52" cy="58" r="14" fill="#10b981"/>
+          <polygon points="90,42 104,70 76,70" fill="#f59e0b"/>
+          <text x="144" y="66" text-anchor="middle" fill="#93c5fd" font-size="24" font-weight="900">⊕</text>
+          <rect x="166" y="14" width="104" height="88" rx="13" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <polygon points="200,42 214,70 186,70" fill="#f59e0b"/>
+          <rect x="226" y="44" width="26" height="26" rx="4" fill="#3b82f6"/>
+          <text x="294" y="66" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="900">=</text>
+          <rect x="318" y="14" width="122" height="88" rx="13" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="379" y="67" text-anchor="middle" fill="#f8fafc" font-size="28" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderXorOptionSvg(mode) {
+      let shapes = "";
+      if (mode === "triangle_only") {
+        shapes = `<polygon points="56,22 72,54 40,54" fill="#f59e0b"/>`;
+      } else if (mode === "circle_and_square") {
+        shapes = `
+          <circle cx="36" cy="38" r="13" fill="#10b981"/>
+          <rect x="62" y="25" width="25" height="25" rx="4" fill="#3b82f6"/>
+        `;
+      } else if (mode === "all_three") {
+        shapes = `
+          <circle cx="26" cy="38" r="10" fill="#10b981"/>
+          <polygon points="56,26 68,50 44,50" fill="#f59e0b"/>
+          <rect x="76" y="28" width="20" height="20" rx="3" fill="#3b82f6"/>
+        `;
+      } else {
+        shapes = `<line x1="36" y1="38" x2="76" y2="38" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>`;
+      }
+      return `
+        <svg viewBox="0 0 112 76" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="104" height="68" rx="11" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${shapes}
+        </svg>
+      `;
+    }
+
+    function renderScaleLogicQuestionSvg() {
+      return `
+        <svg viewBox="0 0 470 122" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="142" height="102" rx="12" fill="#0f1c38" stroke="#334155" stroke-width="2"/>
+          <rect x="24" y="34" width="20" height="20" rx="3" fill="#3b82f6"/>
+          <rect x="48" y="34" width="20" height="20" rx="3" fill="#3b82f6"/>
+          <text x="80" y="50" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="900">=</text>
+          <polygon points="102,32 113,54 91,54" fill="#f59e0b"/>
+          <circle cx="131" cy="44" r="10" fill="#10b981"/>
+          <polygon points="184,72 195,94 173,94" fill="#f59e0b" transform="translate(-145,0)"/>
+          <text x="64" y="88" text-anchor="middle" fill="#cbd5e1" font-size="15" font-weight="900">=</text>
+          <circle cx="88" cy="83" r="9" fill="#10b981"/>
+          <circle cx="111" cy="83" r="9" fill="#10b981"/>
+
+          <path d="M 164 61 L 194 61 M 186 54 L 195 61 L 186 68" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+          <rect x="206" y="10" width="254" height="102" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <rect x="226" y="47" width="26" height="26" rx="4" fill="#3b82f6"/>
+          <text x="268" y="67" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="900">+</text>
+          <polygon points="302,44 316,74 288,74" fill="#f59e0b"/>
+          <text x="342" y="67" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="900">=</text>
+          <text x="400" y="69" text-anchor="middle" fill="#6ee7b7" font-size="24" font-weight="900">?  ●</text>
+        </svg>
+      `;
+    }
+
+    function renderCirclesCountOptionSvg(count) {
+      const startX = 56 - ((count - 1) * 18) / 2;
+      let dots = "";
+      for (let i = 0; i < count; i++) {
+        dots += `<circle cx="${startX + i * 18}" cy="38" r="7.5" fill="#10b981"/>`;
+      }
+      return `
+        <svg viewBox="0 0 112 76" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="104" height="68" rx="11" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderMatrix16QuestionSvg() {
+      const cells = [
+        `<polygon points="0,-13 13,11 -13,11" fill="#38bdf8"/>`,
+        `<g transform="rotate(90)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/></g><path d="M 10 -14 A 8 8 0 0 1 15 -7" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`,
+        `<circle cx="0" cy="0" r="12" fill="#a855f7"/>`,
+        `<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/>`,
+        `<circle cx="0" cy="0" r="12" fill="#a855f7"/><path d="M 10 -14 A 8 8 0 0 1 15 -7" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`,
+        `<polygon points="0,-13 13,11 -13,11" fill="#38bdf8"/>`,
+        `<circle cx="0" cy="0" r="12" fill="#a855f7"/>`,
+        `<text x="0" y="8" text-anchor="middle" fill="#6ee7b7" font-size="22" font-weight="900">?</text>`,
+        `<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#3b82f6"/>`
+      ];
+
+      let out = `<rect x="42" y="4" width="376" height="130" rx="14" fill="#0b1429" stroke="#334155" stroke-width="2"/>`;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const x = 58 + c * 116;
+          const y = 11 + r * 40;
+          const isTarget = idx === 7;
+          out += `
+            <rect x="${x}" y="${y}" width="106" height="35" rx="8"
+              fill="${isTarget ? "#172554" : "#111c36"}"
+              stroke="${isTarget ? "#10b981" : "#334155"}" stroke-width="${isTarget ? "2.4" : "1.6"}"/>
+            <g transform="translate(${x + 53}, ${y + 17.5})">${cells[idx]}</g>
+          `;
+        }
+      }
+      return `<svg viewBox="0 0 460 138" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function renderMatrix16OptionSvg(kind) {
+      let shape = "";
+      if (kind === "tri_up") {
+        shape = `<polygon points="40,18 60,56 20,56" fill="#38bdf8"/>`;
+      } else if (kind === "tri_right") {
+        shape = `
+          <g transform="translate(40,40) rotate(90)">
+            <polygon points="0,-21 20,17 -20,17" fill="#10b981"/>
+          </g>
+          <path d="M 55 17 A 12 12 0 0 1 63 28" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+      } else if (kind === "sq_rot") {
+        shape = `
+          <g transform="translate(40,40) rotate(45)">
+            <rect x="-15" y="-15" width="30" height="30" rx="4" fill="#3b82f6"/>
+          </g>
+        `;
+      } else {
+        shape = `<circle cx="40" cy="40" r="19" fill="#a855f7"/>`;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="68" height="68" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${shape}
+        </svg>
+      `;
+    }
+
+    function renderDotPatternOptionSvg(pattern) {
+      let dots = "";
+      if (pattern === "line6") {
+        for (let i = 0; i < 6; i++) {
+          dots += `<circle cx="${16 + i * 16}" cy="38" r="5.5" fill="#38bdf8"/>`;
+        }
+      } else if (pattern === "grid3x2") {
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            dots += `<circle cx="${32 + c * 24}" cy="${26 + r * 24}" r="7.5" fill="#10b981"/>`;
+          }
+        }
+      } else if (pattern === "tri6") {
+        const pts = [[56,18],[44,38],[68,38],[32,58],[56,58],[80,58]];
+        pts.forEach(([x, y]) => {
+          dots += `<circle cx="${x}" cy="${y}" r="6.5" fill="#f59e0b"/>`;
+        });
+      } else {
+        const pts = [[56,16],[76,30],[70,54],[42,54],[36,30],[56,37]];
+        pts.forEach(([x, y]) => {
+          dots += `<circle cx="${x}" cy="${y}" r="6.2" fill="#a855f7"/>`;
+        });
+      }
+      return `
+        <svg viewBox="0 0 112 76" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="104" height="68" rx="11" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderWheelStepSvg(cx, cy, r, greenPos, amberPos, isQuestion = false) {
+      const coords = [
+        [cx, cy - r * 0.56],
+        [cx + r * 0.56, cy],
+        [cx, cy + r * 0.56],
+        [cx - r * 0.56, cy]
+      ];
+      let content = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b1429" stroke="#38bdf8" stroke-width="2.4"/>
+        <line x1="${cx - r * 0.7}" y1="${cy - r * 0.7}" x2="${cx + r * 0.7}" y2="${cy + r * 0.7}" stroke="#334155" stroke-width="1.6"/>
+        <line x1="${cx + r * 0.7}" y1="${cy - r * 0.7}" x2="${cx - r * 0.7}" y2="${cy + r * 0.7}" stroke="#334155" stroke-width="1.6"/>
+      `;
+      if (isQuestion) {
+        content += `<text x="${cx}" y="${cy + 8}" text-anchor="middle" fill="#6ee7b7" font-size="24" font-weight="900">?</text>`;
+      } else {
+        const [gx, gy] = coords[greenPos];
+        const [ax, ay] = coords[amberPos];
+        content += `
+          <circle cx="${gx}" cy="${gy}" r="6.5" fill="#10b981"/>
+          <rect x="${ax - 5.5}" y="${ay - 5.5}" width="11" height="11" rx="2" fill="#f59e0b"/>
+        `;
+      }
+      return content;
+    }
+
+    function renderWheelQuestionSvg() {
+      return `
+        <svg viewBox="0 0 460 116" xmlns="http://www.w3.org/2000/svg">
+          ${renderWheelStepSvg(64, 58, 42, 0, 2, false)}
+          <path d="M 118 58 L 146 58 M 140 52 L 146 58 L 140 64" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          ${renderWheelStepSvg(200, 58, 42, 1, 1, false)}
+          <path d="M 254 58 L 282 58 M 276 52 L 282 58 L 276 64" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          ${renderWheelStepSvg(336, 58, 42, 2, 0, false)}
+          <path d="M 388 58 L 408 58 M 403 53 L 408 58 L 403 63" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <rect x="414" y="22" width="38" height="72" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+          <text x="433" y="66" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderWheelOptionSvg(greenPos, amberPos) {
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          ${renderWheelStepSvg(40, 40, 32, greenPos, amberPos, false)}
+        </svg>
+      `;
+    }
+
+    function renderHalfSquareOptionSvg(side) {
+      let fillRect = "";
+      if (side === "left") {
+        fillRect = `<rect x="16" y="16" width="24" height="48" rx="6" fill="#10b981"/>`;
+      } else if (side === "right") {
+        fillRect = `<rect x="40" y="16" width="24" height="48" rx="6" fill="#3b82f6"/>`;
+      } else if (side === "top") {
+        fillRect = `<rect x="16" y="16" width="48" height="24" rx="6" fill="#f59e0b"/>`;
+      } else {
+        fillRect = `<rect x="16" y="16" width="48" height="48" rx="6" fill="#10b981"/>`;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="52" height="52" rx="8" fill="#0b1429" stroke="#38bdf8" stroke-width="2.5"/>
+          ${fillRect}
+        </svg>
+      `;
+    }
+
+    function renderLogicFusionQuestionSvg() {
+      return `
+        <svg viewBox="0 0 470 118" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="12" width="212" height="94" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          <polygon points="44,36 62,74 26,74" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <text x="78" y="64" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="900">+</text>
+          <circle cx="108" cy="57" r="15" fill="#10b981"/>
+          <text x="140" y="64" text-anchor="middle" fill="#cbd5e1" font-size="20" font-weight="900">=</text>
+          <polygon points="184,34 205,76 163,76" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="184" cy="61" r="6.5" fill="#10b981"/>
+
+          <rect x="236" y="12" width="224" height="94" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <rect x="256" y="38" width="38" height="38" rx="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <text x="310" y="64" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="900">+</text>
+          <circle cx="342" cy="57" r="15" fill="#a855f7"/>
+          <text x="374" y="64" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="900">=</text>
+          <rect x="394" y="34" width="48" height="48" rx="10" fill="#0b1429" stroke="#10b981" stroke-width="2.2"/>
+          <text x="418" y="66" text-anchor="middle" fill="#6ee7b7" font-size="24" font-weight="900">?</text>
+        </svg>
+      `;
+    }
+
+    function renderLogicFusionOptionSvg(kind) {
+      let inner = "";
+      if (kind === "sq_orange_dot_purple") {
+        inner = `
+          <rect x="20" y="20" width="40" height="40" rx="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="40" cy="40" r="8" fill="#a855f7"/>
+        `;
+      } else if (kind === "circle_purple_dot_orange") {
+        inner = `
+          <circle cx="40" cy="40" r="20" fill="none" stroke="#a855f7" stroke-width="3"/>
+          <rect x="33" y="33" width="14" height="14" rx="2" fill="#f59e0b"/>
+        `;
+      } else if (kind === "sq_purple_dot_green") {
+        inner = `
+          <rect x="20" y="20" width="40" height="40" rx="5" fill="none" stroke="#a855f7" stroke-width="3"/>
+          <circle cx="40" cy="40" r="8" fill="#10b981"/>
+        `;
+      } else {
+        inner = `
+          <polygon points="40,18 62,58 18,58" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="40" cy="44" r="7" fill="#a855f7"/>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="68" height="68" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function renderLinesOptionSvg(kind) {
+      let lines = "";
+      if (kind === "horiz") {
+        lines = `<line x1="20" y1="40" x2="60" y2="40" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (kind === "star8") {
+        lines = `
+          <line x1="40" y1="18" x2="40" y2="62" stroke="#10b981" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="18" y1="40" x2="62" y2="40" stroke="#10b981" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="24" y1="24" x2="56" y2="56" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="56" y1="24" x2="24" y2="56" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+        `;
+      } else if (kind === "empty") {
+        lines = ``;
+      } else {
+        lines = `<line x1="40" y1="20" x2="40" y2="60" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>`;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="64" height="64" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          ${lines}
+        </svg>
+      `;
+    }
+
+    function renderTriangleOptionSvg(angleDeg, filled) {
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="68" height="68" rx="12" fill="#0b1429" stroke="#334155" stroke-width="2"/>
+          <g transform="translate(40, 40) rotate(${angleDeg})">
+            <polygon points="0,-20 18,15 -18,15" fill="${filled ? "#10b981" : "none"}" stroke="#38bdf8" stroke-width="3"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderSquareOptionSvg(mode) {
+      let inner = "";
+      if (mode === "full") {
+        inner = `<rect x="16" y="16" width="48" height="48" rx="7" fill="#10b981"/>`;
+      } else if (mode === "top") {
+        inner = `<rect x="16" y="16" width="48" height="24" rx="5" fill="#3b82f6"/>`;
+      } else if (mode === "triangles") {
+        inner = `
+          <polygon points="16,16 38,16 16,64" fill="#10b981"/>
+          <polygon points="64,16 64,64 42,64" fill="#3b82f6"/>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="52" height="52" rx="8" fill="#0b1429" stroke="#38bdf8" stroke-width="2.5"/>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function renderCubeSvg(sizeLabel, subLabel) {
+      return `
+        <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(86, 12)">
+            <polygon points="34,0 92,0 116,24 58,24" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+            <polygon points="0,24 58,24 58,82 0,82" fill="#0f1c38" stroke="#38bdf8" stroke-width="2"/>
+            <polygon points="58,24 116,24 116,82 58,82" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+            <line x1="19" y1="24" x2="19" y2="82" stroke="#475569" stroke-width="1.5"/>
+            <line x1="39" y1="24" x2="39" y2="82" stroke="#475569" stroke-width="1.5"/>
+            <line x1="0" y1="43" x2="58" y2="43" stroke="#475569" stroke-width="1.5"/>
+            <line x1="0" y1="62" x2="58" y2="62" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <rect x="236" y="18" width="176" height="84" rx="13" fill="#0f1c38" stroke="#10b981" stroke-width="2"/>
+          <text x="324" y="52" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="800">${sizeLabel}</text>
+          <text x="324" y="78" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">${subLabel}</text>
+        </svg>
+      `;
+    }
+
+    function renderSplitSquareSvg(leftLabel, rightLabel) {
+      return `
+        <svg viewBox="0 0 440 118" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="10" width="84" height="84" rx="12" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <rect x="36" y="10" width="42" height="84" rx="10" fill="rgba(16,185,129,0.4)"/>
+          <text x="78" y="109" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${leftLabel}</text>
+          <text x="156" y="60" text-anchor="middle" fill="#10b981" font-size="26" font-weight="900">+</text>
+          <rect x="190" y="10" width="84" height="84" rx="12" fill="#0f1c38" stroke="#38bdf8" stroke-width="2.2"/>
+          <rect x="232" y="10" width="42" height="84" rx="10" fill="rgba(59,130,246,0.4)"/>
+          <text x="232" y="109" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${rightLabel}</text>
+          <text x="308" y="60" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800">=</text>
+          <rect x="336" y="10" width="76" height="84" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="374" y="61" text-anchor="middle" fill="#f8fafc" font-size="26" font-weight="900">?</text>
+        </svg>
+      `;
     }
 
     const QUESTIONS = [
-      // 1-8: Sayı Dizileri
-      { cat: "SAYI DİZİSİ", prompt: "Dizideki kuralı bul ve soru işaretini tamamla:", svg: seqSvg(["2", "4", "8", "16", "?"]), opts: ["24", "30", "32", "34"], ans: 2 },
-      { cat: "SAYI DİZİSİ", prompt: "Sıradaki sayıyı belirle:", svg: seqSvg(["5", "9", "13", "17", "?"]), opts: ["19", "21", "22", "25"], ans: 1 },
-      { cat: "SAYI DİZİSİ", prompt: "Dizideki kurala göre eksik sayıyı bul:", svg: seqSvg(["3", "7", "15", "31", "?"]), opts: ["62", "63", "64", "65"], ans: 1 },
-      { cat: "SAYI DİZİSİ", prompt: "Örüntüyü tamamlayan sayı hangisidir?", svg: seqSvg(["100", "92", "84", "76", "?"]), opts: ["66", "68", "70", "72"], ans: 1 },
-      { cat: "SAYI DİZİSİ", prompt: "Dizideki sıradaki sayıyı seç:", svg: seqSvg(["1", "1", "2", "3", "5", "?"]), opts: ["7", "8", "9", "10"], ans: 1 },
-      { cat: "SAYI DİZİSİ", prompt: "Kuralı çöz ve soru işaretini bul:", svg: seqSvg(["6", "12", "10", "20", "18", "?"]), opts: ["16", "24", "36", "38"], ans: 2 },
-      { cat: "SAYI DİZİSİ", prompt: "Dizideki bir sonraki adımı hesapla:", svg: seqSvg(["2", "6", "18", "54", "?"]), opts: ["108", "132", "162", "194"], ans: 2 },
-      { cat: "SAYI DİZİSİ", prompt: "Soru işaretinin yerine hangi sayı gelmeli?", svg: seqSvg(["11", "22", "44", "88", "?"]), opts: ["132", "154", "176", "184"], ans: 2 },
-
-      // 9-16: Görsel Döndürme & Simetri
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Üçgen saat yönünde 90° dönüp içi dolarsa hangisi olur?", svg: rotSvg(0, true), visualOpts: true, opts: [triOptSvg(0, true), triOptSvg(90, true), triOptSvg(180, true), triOptSvg(270, true)], ans: 1 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Şekil 180° döndürüldüğünde hangisine dönüşür?", svg: rotSvg(0, false), visualOpts: true, opts: [triOptSvg(90, false), triOptSvg(180, false), triOptSvg(270, false), triOptSvg(0, true)], ans: 1 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Saat yönünün tersine 90° (270°) dönüş hangisidir?", svg: rotSvg(0, true), visualOpts: true, opts: [triOptSvg(90, true), triOptSvg(180, true), triOptSvg(270, true), triOptSvg(0, false)], ans: 2 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Dolu üçgen 90° sağa döndüğünde hangi şık olur?", svg: rotSvg(90, true), visualOpts: true, opts: [triOptSvg(0, true), triOptSvg(90, true), triOptSvg(180, true), triOptSvg(270, false)], ans: 2 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Boş üçgen 180° döndürüldüğünde hangisi görünür?", svg: rotSvg(90, false), visualOpts: true, opts: [triOptSvg(0, false), triOptSvg(90, false), triOptSvg(180, false), triOptSvg(270, false)], ans: 3 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "270° dönmüş üçgen 90° daha saat yönünde dönerse:", svg: rotSvg(270, true), visualOpts: true, opts: [triOptSvg(0, true), triOptSvg(90, true), triOptSvg(180, true), triOptSvg(270, true)], ans: 0 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "180° dönmüş şekil 90° daha saat yönünde dönerse:", svg: rotSvg(180, false), visualOpts: true, opts: [triOptSvg(0, false), triOptSvg(90, false), triOptSvg(270, false), triOptSvg(90, true)], ans: 2 },
-      { cat: "GÖRSEL DÖNDÜRME", prompt: "Tepe noktası yukarı bakan üçgen 90° sağa dönerse:", svg: rotSvg(0, false), visualOpts: true, opts: [triOptSvg(90, false), triOptSvg(180, false), triOptSvg(270, false), triOptSvg(180, true)], ans: 0 },
-
-      // 17-24: Karesel & İlişkisel Matrisler
-      { cat: "KARESEL MATRİS", prompt: "Matristeki karesel kurala göre soru işaretini bul:", svg: grid2x2Svg(["4", "9", "16", "?"]), opts: ["20", "25", "27", "36"], ans: 1 },
-      { cat: "KARESEL MATRİS", prompt: "Sıradaki kare sayıyı seç:", svg: grid2x2Svg(["1", "4", "9", "?"]), opts: ["12", "15", "16", "20"], ans: 2 },
-      { cat: "KARESEL MATRİS", prompt: "Matristeki örüntüyü tamamla:", svg: grid2x2Svg(["36", "49", "64", "?"]), opts: ["72", "81", "84", "100"], ans: 1 },
-      { cat: "KARESEL MATRİS", prompt: "Eksik sayıyı belirle:", svg: grid2x2Svg(["100", "121", "144", "?"]), opts: ["156", "164", "169", "196"], ans: 2 },
-      { cat: "KARESEL MATRİS", prompt: "Matristeki kurala göre soru işareti kaçtır?", svg: grid2x2Svg(["2", "5", "10", "?"]), opts: ["15", "17", "18", "20"], ans: 1 },
-      { cat: "KARESEL MATRİS", prompt: "Karesel artışı tamamlayan sayıyı bul:", svg: grid2x2Svg(["8", "11", "16", "?"]), opts: ["21", "23", "24", "25"], ans: 1 },
-      { cat: "KARESEL MATRİS", prompt: "Matristeki kurala göre hangi sayı gelmeli?", svg: grid2x2Svg(["14", "19", "26", "?"]), opts: ["33", "35", "36", "37"], ans: 1 },
-      { cat: "KARESEL MATRİS", prompt: "Soru işaretinin yerine gelmesi gereken sayı:", svg: grid2x2Svg(["25", "36", "49", "?"]), opts: ["56", "60", "64", "81"], ans: 2 },
-
-      // 25-31: Sembolik Denklem & Mantık
-      { cat: "SEMBOL DENKLEM", prompt: "★=7, ◆=6, ▲=4 ise ▲ × ★ + ◆ kaçtır?", svg: seqSvg(["4×7", "+6", "= ?"]), opts: ["30", "32", "34", "36"], ans: 2 },
-      { cat: "SEMBOL DENKLEM", prompt: "●=9, ■=5 ise (● × 2) - ■ kaçtır?", svg: seqSvg(["9×2", "-5", "= ?"]), opts: ["11", "12", "13", "14"], ans: 2 },
-      { cat: "SEMBOL DENKLEM", prompt: "◆=8, ▲=3 ise (◆ + ▲) × 2 kaçtır?", svg: seqSvg(["8+3", "×2", "= ?"]), opts: ["19", "20", "22", "24"], ans: 2 },
-      { cat: "SEMBOL DENKLEM", prompt: "★=12, ●=4 ise (★ ÷ ●) + 9 kaçtır?", svg: seqSvg(["12÷4", "+9", "= ?"]), opts: ["10", "11", "12", "13"], ans: 2 },
-      { cat: "SEMBOL DENKLEM", prompt: "▲=6, ■=7 ise (▲ × ■) - 12 kaçtır?", svg: seqSvg(["6×7", "-12", "= ?"]), opts: ["28", "30", "32", "34"], ans: 1 },
-      { cat: "SEMBOL DENKLEM", prompt: "●=15, ◆=5 ise (● - ◆) × 3 kaçtır?", svg: seqSvg(["15-5", "×3", "= ?"]), opts: ["25", "27", "30", "35"], ans: 2 },
-      { cat: "SEMBOL DENKLEM", prompt: "★=5, ▲=8, ◆=4 ise (★ + ▲) × ◆ kaçtır?", svg: seqSvg(["5+8", "×4", "= ?"]), opts: ["48", "50", "52", "56"], ans: 2 }
+      { id: 1, tier: "SEVİYE 1", cat: "Sayı Dizisi", prompt: "Dizideki kuralı bul ve soru işaretini tamamla:", svg: renderSequenceSvg(["3", "7", "15", "31", "?"]), opts: ["62", "63", "64", "65"], ans: 1 },
+      {
+        id: 2,
+        tier: "SEVİYE 1",
+        cat: "Döndürme + Doluluk",
+        prompt: "Üçgen saat yönünde 90° döndürülüp içi boyanırsa hangi şekil oluşur?",
+        svg: renderArrowRotateSvg(0, false, "↻ 90° + Dolu"),
+        visualOpts: true,
+        opts: [
+          renderTriangleOptionSvg(0, true),
+          renderTriangleOptionSvg(90, true),
+          renderTriangleOptionSvg(180, false),
+          renderTriangleOptionSvg(270, true)
+        ],
+        ans: 1
+      },
+      { id: 3, tier: "SEVİYE 1", cat: "Matris Karesel", prompt: "Matristeki karesel ilişkiye göre soru işaretini bul:", svg: renderGridSvg(2, 2, ["4", "9", "16", "?"], 3), opts: ["24", "25", "27", "36"], ans: 1 },
+      { id: 4, tier: "SEVİYE 1", cat: "Sembol Denklem", prompt: "★+★=14, ★×◆=42, ◆−▲=2 ise ▲ × ★ + ◆ kaçtır?", svg: renderGridSvg(1, 3, ["★=7", "◆=6", "▲=4"], -1), opts: ["31", "34", "35", "38"], ans: 2 },
+      { id: 5, tier: "SEVİYE 1", cat: "Çok Adımlı Dizi", prompt: "İki aşamalı işlem kuralını çözerek sıradaki sayıyı bul:", svg: renderSequenceSvg(["2", "6", "18", "15", "?"]), opts: ["42", "45", "48", "30"], ans: 1 },
+      {
+        id: 6,
+        tier: "SEVİYE 1",
+        cat: "Şekil Birleştirme",
+        prompt: "Sol yarısı ve sağ yarısı dolu iki kare üst üste binerse hangi şekil oluşur?",
+        svg: renderSplitSquareSvg("Sol Dolu", "Sağ Dolu"),
+        visualOpts: true,
+        opts: [
+          renderSquareOptionSvg("empty"),
+          renderSquareOptionSvg("full"),
+          renderSquareOptionSvg("top"),
+          renderSquareOptionSvg("triangles")
+        ],
+        ans: 1
+      },
+      {
+        id: 7,
+        tier: "SEVİYE 1",
+        cat: "Çift Kural Örüntüsü",
+        prompt: "Hem sayı kuralını (2 katının 1 fazlası) hem de artan nokta sayısını takip ederek ? yerine geleni seç:",
+        svg: renderSequenceSvg(["2 •", "5 ••", "11 •••", "23 ••••", "?"]),
+        opts: ["45 •••••", "46 ••••", "47 •••••", "49 ••••••"],
+        ans: 2
+      },
+      {
+        id: 8,
+        tier: "SEVİYE 1",
+        cat: "Açısal Dönüş",
+        prompt: "Sol üst köşe şekli saat yönünde 90° ve bir 90° daha döndürülürse hangi şekil oluşur?",
+        svg: renderCornerRotateQuestionSvg(),
+        visualOpts: true,
+        opts: [
+          renderCornerOptionSvg("tl"),
+          renderCornerOptionSvg("tr"),
+          renderCornerOptionSvg("br"),
+          renderCornerOptionSvg("bl")
+        ],
+        ans: 2
+      },
+      { id: 9, tier: "SEVİYE 2", cat: "Sayı Dizisi", prompt: "Önceki sayının 3 katının 2 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["1", "2", "5", "14", "?"]), opts: ["40", "41", "42", "43"], ans: 0 },
+      { id: 10, tier: "SEVİYE 2", cat: "Küp Yüzeyi", prompt: "Dış yüzeyi tamamen boyalı 3×3×3 küpte sadece 1 yüzü boyalı kaç küçük küp vardır?", svg: renderCubeSvg("3×3×3 Blok", "Tek Yüz Boyalı"), opts: ["4", "6", "8", "12"], ans: 1 },
+      {
+        id: 11,
+        tier: "SEVİYE 2",
+        cat: "Görsel Analoji",
+        prompt: "Birinci çiftteki dönüşüm kuralına göre boş karenin yerine hangi şekil gelmelidir?",
+        svg: renderAnalogyQuestionSvg(),
+        visualOpts: true,
+        opts: [
+          renderAnalogyOptionSvg("square_empty"),
+          renderAnalogyOptionSvg("square_dot"),
+          renderAnalogyOptionSvg("triangle_dot"),
+          renderAnalogyOptionSvg("circle_square")
+        ],
+        ans: 1
+      },
+      { id: 12, tier: "SEVİYE 2", cat: "3x3 Sayı Matrisi", prompt: "Her satırda (2. sayı × 2) + 1. sayı = 3. sayı kuralına göre ? nedir?", svg: renderGridSvg(3, 3, ["2", "5", "12", "3", "7", "17", "4", "9", "?"], 8), opts: ["20", "21", "22", "24"], ans: 2 },
+      {
+        id: 13,
+        tier: "SEVİYE 2",
+        cat: "Görsel Kesişim / Fark",
+        prompt: "İki şekil üst üste konduğunda ortak olan elenirse geriye hangi şekiller kalır?",
+        svg: renderXorShapesQuestionSvg(),
+        visualOpts: true,
+        wideVisualOpts: true,
+        opts: [
+          renderXorOptionSvg("triangle_only"),
+          renderXorOptionSvg("circle_and_square"),
+          renderXorOptionSvg("all_three"),
+          renderXorOptionSvg("none")
+        ],
+        ans: 1
+      },
+      { id: 14, tier: "SEVİYE 2", cat: "Çok Adımlı Dizi", prompt: "Dizideki kuralı bul ve sıradaki sayıyı tamamla:", svg: renderSequenceSvg(["14", "28", "23", "46", "?"]), opts: ["40", "41", "42", "44"], ans: 1 },
+      {
+        id: 15,
+        tier: "BARAJ • SORU 15",
+        cat: "Görsel Mantık Terazisi",
+        prompt: "Terazi dengelerine göre 1 Kare + 1 Üçgen toplam kaç yeşil daireye eşittir?",
+        svg: renderScaleLogicQuestionSvg(),
+        visualOpts: true,
+        wideVisualOpts: true,
+        opts: [
+          renderCirclesCountOptionSvg(2),
+          renderCirclesCountOptionSvg(3),
+          renderCirclesCountOptionSvg(4),
+          renderCirclesCountOptionSvg(5)
+        ],
+        ans: 1
+      },
+      {
+        id: 16,
+        tier: "SEVİYE 3",
+        cat: "3x3 Şekil Matrisi",
+        prompt: "Her satır ve sütunda üçgen, kare ve daire bir kez yer alıyor; orta sütundakiler 90° dönüyorsa ? nedir?",
+        svg: renderMatrix16QuestionSvg(),
+        visualOpts: true,
+        opts: [
+          renderMatrix16OptionSvg("tri_up"),
+          renderMatrix16OptionSvg("tri_right"),
+          renderMatrix16OptionSvg("sq_rot"),
+          renderMatrix16OptionSvg("circle")
+        ],
+        ans: 1
+      },
+      { id: 17, tier: "SEVİYE 3", cat: "Rakam Mantığı", prompt: "Verilen sayıların rakamları toplamı eşleştiğine göre 69'un karşılığı nedir?", svg: renderGridSvg(2, 2, ["13→4", "27→9", "48→12", "69→?"], 3), opts: ["13", "14", "15", "16"], ans: 2 },
+      { id: 18, tier: "SEVİYE 3", cat: "Katlama & Delik", prompt: "4 katlı hale getirilen kağıdın ortasına tam delik açılırsa açıldığında kaç delik görünür?", svg: renderCubeSvg("4 Katlı Kağıt", "Orta Tam Delik"), opts: ["2", "3", "4", "8"], ans: 2 },
+      {
+        id: 19,
+        tier: "SEVİYE 3",
+        cat: "Çok Adımlı Sayı Dizisi",
+        prompt: "Öncekinin 2 katının 3 fazlasının 1 eksiği kuralıyla sıradaki sayıyı bul:",
+        svg: renderSequenceSvg(["4", "10", "22", "46", "?"]),
+        opts: ["90", "92", "94", "96"],
+        ans: 2
+      },
+      {
+        id: 20,
+        tier: "SEVİYE 3",
+        cat: "Nokta Düzeni",
+        prompt: "1, 2, 3, 4 ve 5 noktalı dizilimden sonra 6 noktalı simetrik ızgara düzeni hangisidir?",
+        svg: renderGridSvg(1, 3, ["1•2•3", "4•5", "6 → ?"], 2),
+        visualOpts: true,
+        wideVisualOpts: true,
+        opts: [
+          renderDotPatternOptionSvg("line6"),
+          renderDotPatternOptionSvg("grid3x2"),
+          renderDotPatternOptionSvg("tri6"),
+          renderDotPatternOptionSvg("circle6")
+        ],
+        ans: 1
+      },
+      { id: 21, tier: "SEVİYE 3", cat: "Orantı Matrisi", prompt: "Üst ve alt satır oran eşitliğine göre soru işaretini bul:", svg: renderGridSvg(2, 2, ["12", "8", "6", "?"], 3), opts: ["3", "4", "5", "6"], ans: 1 },
+      {
+        id: 22,
+        tier: "SEVİYE 3",
+        cat: "Çark Hareket Mantığı",
+        prompt: "Yeşil nokta saat yönünde, turuncu kare saat yönünün tersine 1'er bölme ilerlerse sonraki adım hangisidir?",
+        svg: renderWheelQuestionSvg(),
+        visualOpts: true,
+        opts: [
+          renderWheelOptionSvg(3, 3),
+          renderWheelOptionSvg(1, 3),
+          renderWheelOptionSvg(3, 1),
+          renderWheelOptionSvg(0, 2)
+        ],
+        ans: 0
+      },
+      {
+        id: 23,
+        tier: "SEVİYE 3",
+        cat: "Dönüş + Ayna",
+        prompt: "Sol yarısı dolu kare (◧) 180° döndürülüp dikey eksende aynalanırsa nasıl görünür?",
+        svg: renderSplitSquareSvg("◧ ↻180°", "Dikey Ayna"),
+        visualOpts: true,
+        opts: [
+          renderHalfSquareOptionSvg("left"),
+          renderHalfSquareOptionSvg("right"),
+          renderHalfSquareOptionSvg("top"),
+          renderHalfSquareOptionSvg("full")
+        ],
+        ans: 0
+      },
+      { id: 24, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Dizideki artan/katlanan kurala göre sıradaki sayıyı bul:", svg: renderSequenceSvg(["4", "9", "19", "39", "?"]), opts: ["77", "78", "79", "81"], ans: 2 },
+      {
+        id: 25,
+        tier: "SEVİYE 3",
+        cat: "Görsel Şekil Birleşimi",
+        prompt: "Birinci örnekteki birleşme kuralına göre turuncu kare ile mor daire birleşince ne oluşur?",
+        svg: renderLogicFusionQuestionSvg(),
+        visualOpts: true,
+        opts: [
+          renderLogicFusionOptionSvg("circle_purple_dot_orange"),
+          renderLogicFusionOptionSvg("sq_orange_dot_purple"),
+          renderLogicFusionOptionSvg("sq_purple_dot_green"),
+          renderLogicFusionOptionSvg("tri_orange_dot_purple")
+        ],
+        ans: 1
+      },
+      { id: 26, tier: "SEVİYE 3", cat: "3x3 Fark Matrisi", prompt: "Satır sonundaki sayıyı bul:", svg: renderGridSvg(3, 3, ["14", "9", "5", "23", "14", "9", "35", "19", "?"], 8), opts: ["14", "15", "16", "18"], ans: 2 },
+      { id: 27, tier: "SEVİYE 3", cat: "İç Çekirdek Küp", prompt: "2×2×2 = 8 eş küpe bölünen büyük küpte hiç boyanmayan iç çekirdek küp sayısı kaçtır?", svg: renderCubeSvg("2×2×2 Küp", "Boyasız İç Küp"), opts: ["0", "1", "2", "4"], ans: 0 },
+      { id: 28, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Öncekinin 3 katının 1 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["2", "5", "14", "41", "?"]), opts: ["120", "122", "124", "126"], ans: 1 },
+      {
+        id: 29,
+        tier: "SEVİYE 3",
+        cat: "Çizgi Birleştirme",
+        prompt: "Kesişen çizgi birleştirme kuralına göre (+ ile ✕ üst üste gelirse) son şekli seç:",
+        svg: renderGridSvg(1, 3, ["— + | = +", "/ + \\ = ✕", "+ + ✕ = ?"], 2),
+        visualOpts: true,
+        opts: [
+          renderLinesOptionSvg("horiz"),
+          renderLinesOptionSvg("star8"),
+          renderLinesOptionSvg("empty"),
+          renderLinesOptionSvg("vert")
+        ],
+        ans: 1
+      },
+      { id: 30, tier: "SEVİYE 3", cat: "Karesel +1 İlişki", prompt: "n² + 1 kuralına göre 6'nın karşılığını bul:", svg: renderGridSvg(2, 2, ["3→10", "4→17", "5→26", "6→?"], 3), opts: ["35", "36", "37", "38"], ans: 2 },
+      { id: 31, tier: "SEVİYE 3", cat: "Final Analitik", prompt: "Dizideki 8. adımı tamamla:", svg: renderSequenceSvg(["1", "3", "7", "15", "?"]), opts: ["30", "31", "32", "33"], ans: 1 }
     ];
 
     const state = {
-      currentIndex: 0,
-      answers: Array(QUESTIONS.length).fill(null),
-      milestonePassed: false,
-      startTimeMs: null,
-      questionStartMs: null,
-      orderId: null,
-      paymentUrl: "",
-      verifiedPaid: false,
+      qIndex: 0,
+      userAnswers: new Array(QUESTIONS.length).fill(null),
+      seconds: 0,
+      timerId: null,
+      paymentConfirmed: false,
+      orderId: "",
       profile: {
         city: "Bursa",
-        age: "25-34",
-        edu: "Lisans",
-        nick: ""
+        ageRange: "25-34",
+        gender: "Belirtmek İstemiyorum",
+        education: "Lisans"
       }
     };
 
-    const el = {
-      headerStep: document.getElementById("headerStep"),
-      headerTimer: document.getElementById("headerTimer"),
-      introScreen: document.getElementById("introScreen"),
-      quizScreen: document.getElementById("quizScreen"),
-      milestoneScreen: document.getElementById("milestoneScreen"),
-      paywallScreen: document.getElementById("paywallScreen"),
-      resultScreen: document.getElementById("resultScreen"),
-      citySelect: document.getElementById("citySelect"),
-      ageSelect: document.getElementById("ageSelect"),
-      eduSelect: document.getElementById("eduSelect"),
-      nickInput: document.getElementById("nickInput"),
-      startBtn: document.getElementById("startBtn"),
-      qCounter: document.getElementById("qCounter"),
-      qPct: document.getElementById("qPct"),
-      progressFill: document.getElementById("progressFill"),
-      qCategory: document.getElementById("qCategory"),
-      qElapsed: document.getElementById("qElapsed"),
-      qPrompt: document.getElementById("qPrompt"),
-      qVisual: document.getElementById("qVisual"),
-      optionsGrid: document.getElementById("optionsGrid"),
-      prevBtn: document.getElementById("prevBtn"),
-      nextBtn: document.getElementById("nextBtn"),
-      milestoneText: document.getElementById("milestoneText"),
-      continueAfter15Btn: document.getElementById("continueAfter15Btn"),
-      paywallPrice: document.getElementById("paywallPrice"),
-      startPaymentBtn: document.getElementById("startPaymentBtn"),
-      verifyPaymentBtn: document.getElementById("verifyPaymentBtn"),
-      orderInfoBox: document.getElementById("orderInfoBox"),
-      paymentStatusMsg: document.getElementById("paymentStatusMsg"),
-      finalIqScore: document.getElementById("finalIqScore"),
-      finalIqTier: document.getElementById("finalIqTier"),
-      finalSummaryText: document.getElementById("finalSummaryText"),
-      statCorrect: document.getElementById("statCorrect"),
-      statAccuracy: document.getElementById("statAccuracy"),
-      statDuration: document.getElementById("statDuration"),
-      statOrderBadge: document.getElementById("statOrderBadge"),
-      restartTestBtn: document.getElementById("restartTestBtn"),
-      giftModal: document.getElementById("giftModal"),
-      openGiftBtn: document.getElementById("openGiftBtn"),
-      openGiftFromPaywallBtn: document.getElementById("openGiftFromPaywallBtn"),
-      closeGiftBtn: document.getElementById("closeGiftBtn"),
-      submitGiftBtn: document.getElementById("submitGiftBtn"),
-      giftCodeInput: document.getElementById("giftCodeInput"),
-      giftStatusMsg: document.getElementById("giftStatusMsg")
+    const screens = {
+      intro: document.getElementById("introScreen"),
+      quiz: document.getElementById("quizScreen"),
+      gate: document.getElementById("gateScreen"),
+      payment: document.getElementById("paymentScreen"),
+      result: document.getElementById("resultScreen")
     };
 
-    function showScreen(target) {
-      [el.introScreen, el.quizScreen, el.milestoneScreen, el.paywallScreen, el.resultScreen].forEach((s) => {
-        s.classList.add("hidden");
-      });
-      target.classList.remove("hidden");
+    function showScreen(name) {
+      Object.values(screens).forEach((s) => s.classList.remove("active"));
+      screens[name].classList.add("active");
     }
 
-    function formatClock(totalSec) {
-      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
+    function updateProgressUi(stepNumber) {
+      const total = QUESTIONS.length;
+      const clamped = Math.max(0, Math.min(total, stepNumber));
+      const pct = Math.round((clamped / total) * 100);
+      document.getElementById("progressText").textContent = `${clamped} / ${total}`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
     }
 
-    setInterval(() => {
-      if (!state.startTimeMs) {
-        el.headerTimer.textContent = "00:00";
-        el.qElapsed.textContent = "Soru Süresi: 0s";
-        return;
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.seconds = 0;
+      document.getElementById("timerText").textContent = "00:00";
+      state.timerId = setInterval(() => {
+        state.seconds += 1;
+        document.getElementById("timerText").textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+
+    function computeScore() {
+      let total = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (state.userAnswers[i] === QUESTIONS[i].ans) {
+          total += 1;
+        }
       }
-      const totalSec = Math.floor((Date.now() - state.startTimeMs) / 1000);
-      el.headerTimer.textContent = formatClock(totalSec);
+      return total;
+    }
 
-      if (state.questionStartMs) {
-        const qSec = Math.floor((Date.now() - state.questionStartMs) / 1000);
-        el.qElapsed.textContent = `Soru Süresi: ${qSec}s`;
-      }
-    }, 500);
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.qIndex];
+      const displayNum = state.qIndex + 1;
+      updateProgressUi(displayNum);
 
-    function renderQuestion(idx) {
-      state.currentIndex = idx;
-      state.questionStartMs = Date.now();
-      const q = QUESTIONS[idx];
+      document.getElementById("qCounter").textContent = `Soru ${displayNum} / ${QUESTIONS.length}`;
+      document.getElementById("qCategory").textContent = q.cat;
+      document.getElementById("qTier").textContent = q.tier;
+      document.getElementById("qPrompt").textContent = q.prompt;
+      document.getElementById("visualStage").innerHTML = q.svg;
 
-      el.headerStep.textContent = `Soru ${idx + 1}/31`;
-      el.qCounter.textContent = `Soru ${idx + 1} / 31`;
-      const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
-      el.qPct.textContent = `${pct}%`;
-      el.progressFill.style.width = `${pct}%`;
+      const prevBtn = document.getElementById("prevQuestionBtn");
+      prevBtn.disabled = state.qIndex === 0;
 
-      el.qCategory.textContent = q.cat;
-      el.qPrompt.textContent = q.prompt;
-      el.qVisual.innerHTML = q.svg;
+      const previousChoice = state.userAnswers[state.qIndex];
+      document.getElementById("answeredHint").textContent =
+        previousChoice !== null ? "Önceki seçiminiz işaretli" : "Bir şık seçerek ilerleyin";
 
-      el.optionsGrid.innerHTML = "";
-      q.opts.forEach((opt, optIdx) => {
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      q.opts.forEach((optContent, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "opt-btn";
-        if (state.answers[idx] === optIdx) {
-          btn.classList.add("selected");
-        }
+        btn.className =
+          "opt-btn" +
+          (q.visualOpts ? " visual-opt" : "") +
+          (q.wideVisualOpts ? " visual-opt-wide" : "") +
+          (previousChoice === idx ? " selected-prev" : "");
         if (q.visualOpts) {
-          btn.innerHTML = opt;
+          btn.innerHTML = optContent;
         } else {
-          btn.textContent = opt;
+          btn.textContent = optContent;
         }
-        btn.addEventListener("click", () => {
-          state.answers[idx] = optIdx;
-          document.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          el.nextBtn.disabled = false;
-        });
-        el.optionsGrid.appendChild(btn);
+        btn.addEventListener("click", () => handleAnswer(idx));
+        grid.appendChild(btn);
       });
 
-      el.prevBtn.disabled = idx === 0;
-      el.nextBtn.disabled = state.answers[idx] === null;
-      el.nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Testi Bitir ve Rapora Git →" : "Devam Et →";
-      showScreen(el.quizScreen);
+      showScreen("quiz");
     }
 
-    function computeResults() {
-      let correct = 0;
-      QUESTIONS.forEach((q, i) => {
-        if (state.answers[i] === q.ans) correct += 1;
-      });
-      const total = QUESTIONS.length;
-      const accuracy = Math.round((correct / total) * 100);
-      const durationSec = state.startTimeMs
-        ? Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000))
-        : 0;
-
-      // 31 soruluk mantık testi için dengeli IQ skoru hesaplaması
-      const ratio = correct / total;
-      const speedBonus = durationSec > 0 && durationSec < 420 && ratio >= 0.5 ? 3 : 0;
-      const iqScore = Math.min(148, Math.max(76, Math.round(78 + ratio * 64 + speedBonus)));
-
-      let tier = "Standart Analitik Düzey";
-      if (iqScore >= 130) tier = "Çok Yüksek Bilişsel Kapasite";
-      else if (iqScore >= 115) tier = "Ortalamanın Üzeri Analitik Zeka";
-      else if (iqScore >= 95) tier = "Dengeli Mantık ve Görsel Akış";
-
-      return { correct, total, accuracy, durationSec, iqScore, tier };
+    function showQuestion15GateMessage() {
+      document.getElementById("gateBadge").className = "gate-badge ok";
+      document.getElementById("gateBadge").textContent = "15. SORU TAMAMLANDI • 16. SORUYA GEÇİŞ";
+      document.getElementById("gateTitle").textContent = "Tebrikler, 16. soruya geçtiniz!";
+      document.getElementById("gateMessage").textContent =
+        "15. soruyu tamamladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?";
+      document.getElementById("gateExtraPrompt").textContent = "Kalan 15 soru için hazır mısınız?";
+      showScreen("gate");
     }
 
-    function openResultScreen(badgeLabel = "ONAYLI") {
-      const res = computeResults();
-      el.headerStep.textContent = "Rapor Açık";
-      el.finalIqScore.textContent = String(res.iqScore);
-      el.finalIqTier.textContent = res.tier;
-      el.finalSummaryText.textContent = `${state.profile.city} • ${state.profile.age} • ${state.profile.edu} profiline göre ${res.total} soruda ${res.correct} doğru yanıt elde edildi.`;
-      el.statCorrect.textContent = `${res.correct} / ${res.total}`;
-      el.statAccuracy.textContent = `${res.accuracy}%`;
-      el.statDuration.textContent = `${res.durationSec} sn`;
-      el.statOrderBadge.textContent = badgeLabel;
-      showScreen(el.resultScreen);
+    function openAnalysisAndPaymentScreen() {
+      stopTimer();
+      updateProgressUi(QUESTIONS.length);
+      document.getElementById("analysisProfileText").textContent =
+        `${state.profile.city} • ${state.profile.ageRange} Yaş • ${state.profile.gender} • ${state.profile.education}`;
+      document.getElementById("analysisTimeText").textContent = formatTime(state.seconds);
+      document.getElementById("analysisStateText").textContent = "Cevaplar işlendi — Shopier onayı bekleniyor";
+      document.getElementById("paymentVerifyMsg").textContent = "";
+      showScreen("payment");
     }
 
-    el.startBtn.addEventListener("click", () => {
-      state.profile = {
-        city: el.citySelect.value,
-        age: el.ageSelect.value,
-        edu: el.eduSelect.value,
-        nick: el.nickInput.value.trim()
-      };
-      state.answers = Array(QUESTIONS.length).fill(null);
-      state.currentIndex = 0;
-      state.milestonePassed = false;
-      state.verifiedPaid = false;
-      state.orderId = null;
-      state.paymentUrl = "";
-      state.startTimeMs = Date.now();
-      renderQuestion(0);
-    });
+    function handleAnswer(choiceIdx) {
+      state.userAnswers[state.qIndex] = choiceIdx;
 
-    el.prevBtn.addEventListener("click", () => {
-      if (state.currentIndex > 0) {
-        renderQuestion(state.currentIndex - 1);
-      }
-    });
-
-    el.nextBtn.addEventListener("click", () => {
-      if (state.answers[state.currentIndex] === null) return;
-
-      // 15. soru (index 14) tamamlandığında ara baraj ekranı
-      if (state.currentIndex === 14 && !state.milestonePassed) {
-        state.milestonePassed = true;
-        const firstHalfCorrect = QUESTIONS.slice(0, 15).reduce(
-          (acc, q, i) => acc + (state.answers[i] === q.ans ? 1 : 0),
-          0
-        );
-        el.headerStep.textContent = "15/31 Baraj";
-        el.milestoneText.textContent = `İlk 15 sorunun tamamlandı (${firstHalfCorrect}/15 doğru). Şimdi 16. sorudan 31. soruya kadar matris ve sembolik denklem bölümlerine geçelim.`;
-        showScreen(el.milestoneScreen);
+      if (state.qIndex === 14) {
+        showQuestion15GateMessage();
         return;
       }
 
-      if (state.currentIndex < QUESTIONS.length - 1) {
-        renderQuestion(state.currentIndex + 1);
-      } else {
-        el.headerStep.textContent = "Ödeme / Teyit";
-        el.paywallPrice.textContent = TEST_PRICE_TRY;
-        el.paymentStatusMsg.textContent = "";
-        el.paymentStatusMsg.className = "status-msg";
-        showScreen(el.paywallScreen);
+      if (state.qIndex + 1 >= QUESTIONS.length) {
+        openAnalysisAndPaymentScreen();
+        return;
+      }
+
+      state.qIndex += 1;
+      renderCurrentQuestion();
+    }
+
+    document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+      if (state.qIndex > 0) {
+        state.qIndex -= 1;
+        renderCurrentQuestion();
       }
     });
 
-    el.continueAfter15Btn.addEventListener("click", () => {
-      renderQuestion(15);
+    document.getElementById("readyFor16Btn").addEventListener("click", () => {
+      state.qIndex = 15;
+      renderCurrentQuestion();
     });
 
-    el.startPaymentBtn.addEventListener("click", async () => {
-      el.startPaymentBtn.disabled = true;
-      el.paymentStatusMsg.className = "status-msg";
-      el.paymentStatusMsg.textContent = "Sipariş kaydı oluşturuluyor...";
+    function computeIqScore() {
+      const score = computeScore();
+      const ratio = score / QUESTIONS.length;
+      return Math.max(85, Math.min(144, 88 + Math.round(ratio * 46)));
+    }
+
+    function showFinalIqResult() {
+      state.paymentConfirmed = true;
+      const score = computeScore();
+      const iq = computeIqScore();
+      const nowStr = new Date().toLocaleDateString("tr-TR");
+      document.getElementById("resultDateBadge").textContent = `Teyitli • ${nowStr}`;
+      document.getElementById("resIq").textContent = `${iq} IQ`;
+      document.getElementById("resScoreTime").textContent = `${formatTime(state.seconds)} • ${score} / ${QUESTIONS.length}`;
+      document.getElementById("resCityAge").textContent = `${state.profile.city} • ${state.profile.ageRange} Yaş`;
+      document.getElementById("resGenderEdu").textContent = `${state.profile.gender} • ${state.profile.education}`;
+      document.getElementById("resSummary").textContent =
+        `Sistem ödemenizin alındığını teyit etti. ${state.profile.city} (${state.profile.ageRange} yaş, ${state.profile.education}) profilin ve ${formatTime(state.seconds)} süren ile hesaplanan IQ seviyen: ${iq} IQ.`;
+      showScreen("result");
+    }
+
+    document.getElementById("goShopierBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("paymentVerifyMsg");
+      msgEl.className = "status-msg";
+      msgEl.textContent = "Shopier ödeme sayfası hazırlanıyor...";
 
       try {
-        const res = await fetch("/api/shopier-webhook", {
+        const res = await fetch(API_ENDPOINTS.shopierCheckout, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "create_checkout",
-            amount: TEST_PRICE_NUM,
-            currency: "TRY",
+            amount: TEST_AMOUNT_TRY,
+            score: computeScore(),
+            durationSec: state.seconds,
             profile: state.profile
           })
         });
-
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.orderId) {
-          throw new Error(data.error || "Sipariş kimliği oluşturulamadı.");
+        if (data.orderId) {
+          state.orderId = data.orderId;
+          localStorage.setItem("iqtr_order_id", data.orderId);
+        }
+        const redirectUrl = data.paymentUrl || data.url || data.checkoutUrl || SHOPIER_PAYMENT_URL;
+
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
+          return;
         }
 
-        state.orderId = data.orderId;
-        state.paymentUrl = data.paymentUrl || "";
-        el.orderInfoBox.textContent = `Sipariş Kodu (orderId): ${state.orderId} • Tutar: ${TEST_PRICE_TRY} • Durum: Beklemede`;
-
-        if (state.paymentUrl) {
-          window.open(state.paymentUrl, "_blank", "noopener,noreferrer");
-          el.paymentStatusMsg.className = "status-msg ok";
-          el.paymentStatusMsg.textContent = "Ödeme sayfası açıldı. Ödemeyi tamamladıktan sonra 'Ödemeyi Tamamladım — Teyit Et ve IQ Sonucumu Gör' butonuna bas.";
-        } else {
-          el.paymentStatusMsg.className = "status-msg ok";
-          el.paymentStatusMsg.textContent = `Sipariş oluşturuldu (${state.orderId}). Ödeme tamamlandığında teyit butonuna basabilirsin.`;
+        msgEl.className = "status-msg ok";
+        msgEl.textContent =
+          `Sipariş oluşturuldu (${state.orderId || "beklemede"}). Shopier ödemesini tamamladıktan sonra aşağıdaki 'Ödemeyi Tamamladım — Teyit Et' butonuna basabilirsin.`;
+      } catch (_) {
+        if (SHOPIER_PAYMENT_URL) {
+          window.location.href = SHOPIER_PAYMENT_URL;
+          return;
         }
-      } catch (err) {
-        el.paymentStatusMsg.className = "status-msg err";
-        el.paymentStatusMsg.textContent = err.message || "Ödeme başlatılırken hata oluştu.";
-      } finally {
-        el.startPaymentBtn.disabled = false;
+        msgEl.className = "status-msg error";
+        msgEl.textContent =
+          "Sipariş kaydı başlatılamadı. Sayfayı yenileyip tekrar dene.";
       }
     });
 
-    el.verifyPaymentBtn.addEventListener("click", async () => {
-      if (state.verifiedPaid) {
-        openResultScreen("ONAYLI");
+    document.getElementById("confirmPaymentBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("confirmPaymentBtn");
+      const msgEl = document.getElementById("paymentVerifyMsg");
+      btn.disabled = true;
+      msgEl.className = "status-msg";
+      msgEl.textContent = "Sistem ödemenin alındığını teyit ediyor...";
+
+      const params = new URLSearchParams(window.location.search);
+      const orderId =
+        state.orderId ||
+        params.get("order_id") ||
+        params.get("oid") ||
+        localStorage.getItem("iqtr_order_id") ||
+        "";
+
+      if (!orderId) {
+        msgEl.className = "status-msg error";
+        msgEl.textContent = "Önce 'Shopier Ödeme Sayfasına Git (1,99 TL)' butonuna basarak sipariş kaydı oluşturmalısın.";
+        btn.disabled = false;
         return;
       }
-
-      if (!state.orderId) {
-        el.paymentStatusMsg.className = "status-msg err";
-        el.paymentStatusMsg.textContent = "Önce '1,99 TL ile Ödemeyi Başlat' butonuna basarak sipariş kaydı oluşturmalısın.";
-        return;
-      }
-
-      el.verifyPaymentBtn.disabled = true;
-      el.paymentStatusMsg.className = "status-msg";
-      el.paymentStatusMsg.textContent = "Ödeme durumu kontrol ediliyor...";
 
       try {
-        const res = await fetch(`/api/check-payment?orderId=${encodeURIComponent(state.orderId)}`, {
-          method: "GET"
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (res.ok && (data.paid === true || data.verified === true)) {
-          state.verifiedPaid = true;
-          el.paymentStatusMsg.className = "status-msg ok";
-          el.paymentStatusMsg.textContent = "Ödeme onaylandı! Rapor açılıyor...";
-          openResultScreen("1,99 TL ONAYLI");
-        } else {
-          el.paymentStatusMsg.className = "status-msg err";
-          el.paymentStatusMsg.textContent = data.message || "Bu siparişe ait ödeme henüz onaylanmadı. Ödeme yapılmadan sonuç açılmaz.";
-        }
-      } catch (err) {
-        el.paymentStatusMsg.className = "status-msg err";
-        el.paymentStatusMsg.textContent = "Ödeme doğrulanırken bağlantı hatası oluştu.";
-      } finally {
-        el.verifyPaymentBtn.disabled = false;
-      }
-    });
-
-    function openGiftModal() {
-      el.giftStatusMsg.textContent = "";
-      el.giftStatusMsg.className = "status-msg";
-      el.giftCodeInput.value = "";
-      el.giftModal.classList.add("open");
-    }
-
-    function closeGiftModal() {
-      el.giftModal.classList.remove("open");
-    }
-
-    el.openGiftBtn.addEventListener("click", openGiftModal);
-    el.openGiftFromPaywallBtn.addEventListener("click", openGiftModal);
-    el.closeGiftBtn.addEventListener("click", closeGiftModal);
-
-    el.submitGiftBtn.addEventListener("click", async () => {
-      const code = el.giftCodeInput.value.trim();
-      if (!code) {
-        el.giftStatusMsg.className = "status-msg err";
-        el.giftStatusMsg.textContent = "Lütfen bir hediye kodu gir.";
-        return;
-      }
-
-      if (!state.orderId) {
-        state.orderId = `IQTR-GIFT-${Date.now()}`;
-      }
-
-      el.submitGiftBtn.disabled = true;
-      el.giftStatusMsg.className = "status-msg";
-      el.giftStatusMsg.textContent = "Kod kontrol ediliyor...";
-
-      try {
-        const res = await fetch("/api/use-gift", {
+        const res = await fetch(API_ENDPOINTS.verifyPayment, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code, orderId: state.orderId })
+          body: JSON.stringify({ orderId, score: computeScore(), durationSec: state.seconds, profile: state.profile })
         });
         const data = await res.json().catch(() => ({}));
 
-        if (res.ok && (data.ok === true || data.valid === true || data.paid === true)) {
-          state.verifiedPaid = true;
-          closeGiftModal();
-          openResultScreen("KOD ONAYLI");
-        } else {
-          el.giftStatusMsg.className = "status-msg err";
-          el.giftStatusMsg.textContent = data.error || "Geçersiz hediye kodu.";
+        if (res.ok && (data.paid === true || data.verified === true || data.status === "paid")) {
+          msgEl.className = "status-msg ok";
+          msgEl.textContent = "Ödeme sistem tarafından teyit edildi! IQ sonucun açılıyor...";
+          setTimeout(showFinalIqResult, 450);
+          return;
         }
-      } catch (err) {
-        el.giftStatusMsg.className = "status-msg err";
-        el.giftStatusMsg.textContent = "Kod doğrulanırken hata oluştu.";
+
+        msgEl.className = "status-msg error";
+        msgEl.textContent =
+          data.message || "Bu siparişe ait 1,99 TL ödeme henüz onaylanmadı. Ödeme yapılmadan sonuç açılmaz.";
+      } catch (_) {
+        msgEl.className = "status-msg error";
+        msgEl.textContent =
+          "Ödeme doğrulanırken sunucu bağlantısı kurulamadı. Ödeme tamamlandıysa birkaç saniye sonra tekrar dene.";
       } finally {
-        el.submitGiftBtn.disabled = false;
+        btn.disabled = false;
       }
     });
 
-    el.restartTestBtn.addEventListener("click", () => {
-      state.startTimeMs = null;
-      state.questionStartMs = null;
-      state.verifiedPaid = false;
-      state.orderId = null;
-      el.headerStep.textContent = "Hazırlık";
-      el.orderInfoBox.textContent = "Sipariş Durumu: Henüz ödeme oturumu başlatılmadı.";
-      showScreen(el.introScreen);
+    document.getElementById("startTestBtn").addEventListener("click", () => {
+      state.profile = {
+        city: document.getElementById("citySelect").value,
+        ageRange: document.getElementById("ageRangeSelect").value,
+        gender: document.getElementById("genderSelect").value,
+        education: document.getElementById("eduSelect").value
+      };
+      state.qIndex = 0;
+      state.userAnswers = new Array(QUESTIONS.length).fill(null);
+      state.paymentConfirmed = false;
+      state.orderId = "";
+      startTimer();
+      renderCurrentQuestion();
     });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      stopTimer();
+      updateProgressUi(0);
+      showScreen("intro");
+    });
+
+    (function autoVerifyReturn() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("payment") === "success" || p.get("paid") === "1" || p.get("order_id")) {
+        showScreen("payment");
+        document.getElementById("confirmPaymentBtn").click();
+      }
+    })();
   </script>
 </body>
 </html>
