@@ -3,7 +3,7 @@ import crypto from "crypto";
 const PAYMENT_MODE = process.env.PAYMENT_MODE || "test"; // "test" -> 1.99 TL | "live" -> 49.90 TL
 const EXPECTED_AMOUNT = PAYMENT_MODE === "live" ? "49.90" : "1.99";
 
-function generateUniqueOrderId() {
+function generateUniqueSessionId() {
   const rand = crypto.randomInt(100000, 999999);
   return `IQTR-${Date.now()}-${rand}`;
 }
@@ -38,8 +38,8 @@ function verifyShopierSignature(rawBody, signatureHeader) {
   });
 }
 
-async function upsertSupabaseOrder(supabaseUrl, supabaseKey, row) {
-  const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/payments?on_conflict=order_id`;
+async function upsertSupabaseSession(supabaseUrl, supabaseKey, row) {
+  const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/payments?on_conflict=session_id`;
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -53,7 +53,7 @@ async function upsertSupabaseOrder(supabaseUrl, supabaseKey, row) {
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
-    throw new Error(`Supabase upsert hatası (${response.status}): ${errText}`);
+    throw new Error(`Supabase hatası (${response.status}): ${errText}`);
   }
   return response.json();
 }
@@ -80,38 +80,36 @@ export default async function handler(req, res) {
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
 
-  // 1) Frontend'den yeni sipariş/oturum başlatma
+  // 1) Frontend'den yeni oturum başlatma
   if (body.action === "create_checkout") {
-    const orderId = String(
-      body.orderId || body.sessionId || generateUniqueOrderId()
+    const sessionId = String(
+      body.sessionId || body.orderId || generateUniqueSessionId()
     ).trim();
 
     try {
-      await upsertSupabaseOrder(supabaseUrl, supabaseKey, {
-        order_id: orderId,
+      await upsertSupabaseSession(supabaseUrl, supabaseKey, {
+        session_id: sessionId,
         status: "pending",
-        amount: Number(EXPECTED_AMOUNT),
-        currency: "TRY",
-        paid_at: null
+        package_type: PAYMENT_MODE === "live" ? "live_49_90" : "test_1_99"
       });
     } catch (err) {
       return res.status(502).json({
         ok: false,
-        error: "Sipariş kaydı oluşturulamadı."
+        error: err.message || "Sipariş kaydı oluşturulamadı."
       });
     }
 
     const basePayUrl = process.env.SHOPIER_PAYMENT_URL || "";
     const paymentUrl = basePayUrl
       ? `${basePayUrl}${basePayUrl.includes("?") ? "&" : "?"}order_id=${encodeURIComponent(
-          orderId
+          sessionId
         )}&amount=${encodeURIComponent(EXPECTED_AMOUNT)}`
       : "";
 
     return res.status(200).json({
       ok: true,
-      orderId,
-      sessionId: orderId,
+      orderId: sessionId,
+      sessionId,
       amount: EXPECTED_AMOUNT,
       currency: "TRY",
       mode: PAYMENT_MODE,
@@ -135,12 +133,12 @@ export default async function handler(req, res) {
     });
   }
 
-  const incomingOrderId = String(
+  const incomingSessionId = String(
     body.platform_order_id ||
       body.order_id ||
       body.orderId ||
+      body.session_id ||
       body.sessionId ||
-      body.custom_order_id ||
       ""
   ).trim();
 
@@ -160,7 +158,7 @@ export default async function handler(req, res) {
     body.status === "1";
 
   if (
-    !incomingOrderId ||
+    !incomingSessionId ||
     !isPaidStatus ||
     Number.isNaN(paidAmount) ||
     paidAmount < minRequired
@@ -173,12 +171,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    await upsertSupabaseOrder(supabaseUrl, supabaseKey, {
-      order_id: incomingOrderId,
+    await upsertSupabaseSession(supabaseUrl, supabaseKey, {
+      session_id: incomingSessionId,
       status: "paid",
-      amount: paidAmount,
-      currency: "TRY",
-      paid_at: new Date().toISOString()
+      package_type: PAYMENT_MODE === "live" ? "live_49_90" : "test_1_99"
     });
   } catch (err) {
     return res.status(502).json({
@@ -189,7 +185,8 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
-    orderId: incomingOrderId,
+    orderId: incomingSessionId,
+    sessionId: incomingSessionId,
     status: "paid",
     amount: String(paidAmount)
   });
