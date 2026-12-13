@@ -621,7 +621,7 @@
         <div id="gateBadge" class="gate-badge ok">15. SORU TAMAMLANDI • 16. SORUYA GEÇİŞ</div>
         <h2 id="gateTitle" class="hero-title">Tebrikler, 16. soruya geçtiniz!</h2>
         <p id="gateMessage" class="subtitle">
-15. soruyu tamamladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?
+          15. soruyu tamamladınız. Tebrikler, 16. soruya geçtiniz! Kalan 15 soru için hazır mısınız?
         </p>
         <div id="gateExtraPrompt" style="font-weight: 700; color: #f8fafc; margin-bottom: 6px;">
           Kalan 15 soru için hazır mısınız?
@@ -1272,7 +1272,7 @@
         id: 7,
         tier: "SEVİYE 1",
         cat: "Çift Kural Örüntüsü",
-        prompt: "Hem sayı kuralını (2 katının 1 fazlası) hem de artan nokta sayısını takip ederek ? yerine geleni seç:",
+        prompt: "Hem sayı kuralını hem de artan nokta sayısını takip ederek ? yerine geleni seç:",
         svg: renderSequenceSvg(["2 •", "5 ••", "11 •••", "23 ••••", "?"]),
         opts: ["45 •••••", "46 ••••", "47 •••••", "49 ••••••"],
         ans: 2
@@ -1292,7 +1292,7 @@
         ],
         ans: 2
       },
-      { id: 9, tier: "SEVİYE 2", cat: "Sayı Dizisi", prompt: "Önceki sayının 3 katının 2 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["1", "2", "5", "14", "?"]), opts: ["40", "41", "42", "43"], ans: 0 },
+      { id: 9, tier: "SEVİYE 2", cat: "Sayı Dizisi", prompt: "Dizideki kurala göre ? kaç olmalı?", svg: renderSequenceSvg(["1", "2", "5", "14", "?"]), opts: ["40", "41", "42", "43"], ans: 0 },
       { id: 10, tier: "SEVİYE 2", cat: "Küp Yüzeyi", prompt: "Dış yüzeyi tamamen boyalı 3×3×3 küpte sadece 1 yüzü boyalı kaç küçük küp vardır?", svg: renderCubeSvg("3×3×3 Blok", "Tek Yüz Boyalı"), opts: ["4", "6", "8", "12"], ans: 1 },
       {
         id: 11,
@@ -1364,7 +1364,7 @@
         id: 19,
         tier: "SEVİYE 3",
         cat: "Çok Adımlı Sayı Dizisi",
-        prompt: "Öncekinin 2 katının 3 fazlasının 1 eksiği kuralıyla sıradaki sayıyı bul:",
+        prompt: "Dizideki kurala göre ? kaç olmalı?",
         svg: renderSequenceSvg(["4", "10", "22", "46", "?"]),
         opts: ["90", "92", "94", "96"],
         ans: 2
@@ -1434,7 +1434,7 @@
       },
       { id: 26, tier: "SEVİYE 3", cat: "3x3 Fark Matrisi", prompt: "Satır sonundaki sayıyı bul:", svg: renderGridSvg(3, 3, ["14", "9", "5", "23", "14", "9", "35", "19", "?"], 8), opts: ["14", "15", "16", "18"], ans: 2 },
       { id: 27, tier: "SEVİYE 3", cat: "İç Çekirdek Küp", prompt: "2×2×2 = 8 eş küpe bölünen büyük küpte hiç boyanmayan iç çekirdek küp sayısı kaçtır?", svg: renderCubeSvg("2×2×2 Küp", "Boyasız İç Küp"), opts: ["0", "1", "2", "4"], ans: 0 },
-      { id: 28, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Öncekinin 3 katının 1 eksiği kuralıyla sıradaki sayıyı bul:", svg: renderSequenceSvg(["2", "5", "14", "41", "?"]), opts: ["120", "122", "124", "126"], ans: 1 },
+      { id: 28, tier: "SEVİYE 3", cat: "Çok Adımlı Dizi", prompt: "Dizideki formüle göre ? kaç olmalı?", svg: renderSequenceSvg(["2", "5", "14", "41", "?"]), opts: ["120", "122", "124", "126"], ans: 1 },
       {
         id: 29,
         tier: "SEVİYE 3",
