@@ -1,7 +1,7 @@
 import crypto from "crypto";
 
 const PAYMENT_MODE = process.env.PAYMENT_MODE || "test";
-const EXPECTED_AMOUNT = PAYMENT_MODE === "live" ? "49.90" : "1.99";
+const EXPECTED_AMOUNT = PAYMENT_MODE === "live" ? "19.90" : "1.99";
 
 function generateUniqueSessionId() {
   const rand = crypto.randomInt(100000, 999999);
@@ -94,7 +94,7 @@ export default async function handler(req, res) {
       await upsertSupabaseSession(supabaseUrl, supabaseKey, {
         session_id: sessionId,
         status: "pending",
-        package_type: PAYMENT_MODE === "live" ? "live_49_90" : "test_1_99"
+        package_type: PAYMENT_MODE === "live" ? "live_19_90" : "test_1_99"
       });
     } catch (err) {
       return res.status(502).json({
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
       await upsertSupabaseSession(supabaseUrl, supabaseKey, {
         session_id: incomingSessionId,
         status: "paid",
-        package_type: PAYMENT_MODE === "live" ? "live_49_90" : "test_1_99"
+        package_type: PAYMENT_MODE === "live" ? "live_19_90" : "test_1_99"
       });
     } catch (_) {
       // Test bildiriminde kayıt olmasa bile webhook bağlantısını onaylamak için devam et
