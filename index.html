@@ -638,19 +638,19 @@
         <div class="gate-badge ok">31 / 31 SORU TAMAMLANDI</div>
         <h2 class="hero-title">Sistem cevaplarınızı analiz ediyor...</h2>
         <p class="subtitle" style="margin-bottom: 10px;">
-          IQ seviyeni öğrenmek için test aşaması kapsamında <strong>1,99 TL</strong> ödeme yapmak ister misin?
+          Detaylı IQ seviyeni ve analiz kartını hemen görüntülemek için <strong>19,90 TL</strong> tek seferlik işlem ücretini tamamla.
         </p>
 
         <div class="analysis-box">
           <div>• Tamamlanan Soru: <strong>31 / 31</strong></div>
           <div>• Profil: <strong id="analysisProfileText">Bursa • 25-34 Yaş • Lisans</strong></div>
           <div>• Süre: <strong id="analysisTimeText">00:00</strong></div>
-          <div>• Ücret (Test Dönemi): <strong>1,99 TL (Tek Seferlik)</strong></div>
-          <div>• Durum: <strong id="analysisStateText">Ödeme onayı bekleniyor</strong></div>
+          <div>• Ücret: <strong>19,90 TL (Tek Seferlik)</strong></div>
+          <div>• Durum: <strong id="analysisStateText">Cevaplar işlendi — Shopier onayı bekleniyor</strong></div>
         </div>
 
         <button type="button" id="goShopierBtn" class="btn btn-pay">
-          Shopier Ödeme Sayfasına Git (1,99 TL) →
+          Shopier Ödeme Sayfasına Git (19,90 TL) →
         </button>
 
         <button type="button" id="confirmPaymentBtn" class="btn btn-secondary" style="margin-top: 10px;">
@@ -700,10 +700,10 @@
   <script>
     const API_ENDPOINTS = {
       shopierCheckout: "/api/shopier-webhook",
-      verifyPayment: "/api/check-payment"
+      verifyPayment: "/api/shopier-webhook"
     };
 
-    const TEST_AMOUNT_TRY = 1.99;
+    const LIVE_AMOUNT_TRY = 19.90;
     const SHOPIER_PAYMENT_URL = "";
 
     function renderSequenceSvg(nodes) {
@@ -1459,6 +1459,7 @@
       userAnswers: new Array(QUESTIONS.length).fill(null),
       seconds: 0,
       timerId: null,
+      pollId: null,
       paymentConfirmed: false,
       orderId: "",
       profile: {
@@ -1509,6 +1510,13 @@
     function stopTimer() {
       clearInterval(state.timerId);
       state.timerId = null;
+    }
+
+    function stopPaymentPolling() {
+      if (state.pollId) {
+        clearInterval(state.pollId);
+        state.pollId = null;
+      }
     }
 
     function computeScore() {
@@ -1618,6 +1626,8 @@
     }
 
     function showFinalIqResult() {
+      if (state.paymentConfirmed) return;
+      stopPaymentPolling();
       state.paymentConfirmed = true;
       const score = computeScore();
       const iq = computeIqScore();
@@ -1632,10 +1642,54 @@
       showScreen("result");
     }
 
+    async function checkPaymentStatusOnce() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId =
+        state.orderId ||
+        params.get("order_id") ||
+        params.get("oid") ||
+        localStorage.getItem("iqtr_order_id") ||
+        "";
+
+      if (!orderId) return false;
+
+      try {
+        const res = await fetch(API_ENDPOINTS.verifyPayment, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "check_status",
+            sessionId: orderId,
+            orderId
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.paid === true || data.status === "paid")) {
+          const msgEl = document.getElementById("paymentVerifyMsg");
+          msgEl.className = "status-msg ok";
+          msgEl.textContent = "Ödeme onaylandı! IQ sonucun otomatik açılıyor...";
+          setTimeout(showFinalIqResult, 400);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function startPaymentPolling() {
+      stopPaymentPolling();
+      state.pollId = setInterval(() => {
+        if (state.paymentConfirmed) {
+          stopPaymentPolling();
+          return;
+        }
+        checkPaymentStatusOnce();
+      }, 3000);
+    }
+
     document.getElementById("goShopierBtn").addEventListener("click", async () => {
       const msgEl = document.getElementById("paymentVerifyMsg");
       msgEl.className = "status-msg";
-      msgEl.textContent = "Shopier ödeme sayfası hazırlanıyor...";
+      msgEl.textContent = "Shopier ödeme sayfası yeni sekmede açılıyor...";
 
       try {
         const res = await fetch(API_ENDPOINTS.shopierCheckout, {
@@ -1643,7 +1697,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "create_checkout",
-            amount: TEST_AMOUNT_TRY,
+            amount: LIVE_AMOUNT_TRY,
             score: computeScore(),
             durationSec: state.seconds,
             profile: state.profile
@@ -1657,7 +1711,11 @@
         const redirectUrl = data.paymentUrl || data.url || data.checkoutUrl || SHOPIER_PAYMENT_URL;
 
         if (redirectUrl) {
-          window.location.href = redirectUrl;
+          window.open(redirectUrl, "_blank", "noopener,noreferrer");
+          startPaymentPolling();
+          msgEl.className = "status-msg ok";
+          msgEl.textContent =
+            "Shopier ödeme ekranı yeni sekmede açıldı. Ödemeyi tamamladığınız anda bu ekran otomatik olarak IQ sonucunu gösterecektir...";
           return;
         }
 
@@ -1666,7 +1724,8 @@
           `Sipariş oluşturuldu (${state.orderId || "beklemede"}). Shopier ödemesini tamamladıktan sonra aşağıdaki 'Ödemeyi Tamamladım — Teyit Et' butonuna basabilirsin.`;
       } catch (_) {
         if (SHOPIER_PAYMENT_URL) {
-          window.location.href = SHOPIER_PAYMENT_URL;
+          window.open(SHOPIER_PAYMENT_URL, "_blank", "noopener,noreferrer");
+          startPaymentPolling();
           return;
         }
         msgEl.className = "status-msg error";
@@ -1692,39 +1751,22 @@
 
       if (!orderId) {
         msgEl.className = "status-msg error";
-        msgEl.textContent = "Önce 'Shopier Ödeme Sayfasına Git (1,99 TL)' butonuna basarak sipariş kaydı oluşturmalısın.";
+        msgEl.textContent = "Önce 'Shopier Ödeme Sayfasına Git (19,90 TL)' butonuna basarak sipariş kaydı oluşturmalısın.";
         btn.disabled = false;
         return;
       }
 
-      try {
-        const res = await fetch(API_ENDPOINTS.verifyPayment, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId, score: computeScore(), durationSec: state.seconds, profile: state.profile })
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (res.ok && (data.paid === true || data.verified === true || data.status === "paid")) {
-          msgEl.className = "status-msg ok";
-          msgEl.textContent = "Ödeme sistem tarafından teyit edildi! IQ sonucun açılıyor...";
-          setTimeout(showFinalIqResult, 450);
-          return;
-        }
-
+      const confirmed = await checkPaymentStatusOnce();
+      if (!confirmed) {
         msgEl.className = "status-msg error";
         msgEl.textContent =
-          data.message || "Bu siparişe ait 1,99 TL ödeme henüz onaylanmadı. Ödeme yapılmadan sonuç açılmaz.";
-      } catch (_) {
-        msgEl.className = "status-msg error";
-        msgEl.textContent =
-          "Ödeme doğrulanırken sunucu bağlantısı kurulamadı. Ödeme tamamlandıysa birkaç saniye sonra tekrar dene.";
-      } finally {
-        btn.disabled = false;
+          "Bu siparişe ait 19,90 TL ödeme henüz onaylanmadı. Ödemeyi tamamladıysan 3-5 saniye bekleyip tekrar dene.";
       }
+      btn.disabled = false;
     });
 
     document.getElementById("startTestBtn").addEventListener("click", () => {
+      stopPaymentPolling();
       state.profile = {
         city: document.getElementById("citySelect").value,
         ageRange: document.getElementById("ageRangeSelect").value,
@@ -1741,6 +1783,7 @@
 
     document.getElementById("restartBtn").addEventListener("click", () => {
       stopTimer();
+      stopPaymentPolling();
       updateProgressUi(0);
       showScreen("intro");
     });
