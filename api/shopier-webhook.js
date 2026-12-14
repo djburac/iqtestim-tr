@@ -10,10 +10,7 @@ function generateUniqueSessionId() {
 
 function verifyShopierSignature(rawBody, signatureHeader) {
   const secret = process.env.SHOPIER_WEBHOOK_SECRET;
-  if (!secret) {
-    return true;
-  }
-  if (!signatureHeader) return true;
+  if (!secret || !signatureHeader) return true;
 
   const expectedHex = crypto
     .createHmac("sha256", secret)
@@ -25,9 +22,7 @@ function verifyShopierSignature(rawBody, signatureHeader) {
     .digest("base64");
 
   const incoming = String(signatureHeader).trim();
-  const candidates = [expectedHex, expectedBase64];
-
-  return candidates.some((exp) => {
+  return [expectedHex, expectedBase64].some((exp) => {
     try {
       const a = Buffer.from(exp);
       const b = Buffer.from(incoming);
@@ -56,6 +51,59 @@ async function upsertSupabaseSession(supabaseUrl, supabaseKey, row) {
     throw new Error(`Supabase hatası (${response.status}): ${errText}`);
   }
   return response.json();
+}
+
+async function markLatestPendingAsPaid(supabaseUrl, supabaseKey, incomingSessionId) {
+  const base = supabaseUrl.replace(/\/+$/, "");
+  const headers = {
+    apikey: supabaseKey,
+    Authorization: `Bearer ${supabaseKey}`,
+    "Content-Type": "application/json",
+    Prefer: "return=representation"
+  };
+
+  // 1) Eğer doğrudan eşleşen session_id varsa onu paid yap
+  if (incomingSessionId && incomingSessionId.startsWith("IQTR-")) {
+    const directRes = await fetch(
+      `${base}/rest/v1/payments?session_id=eq.${encodeURIComponent(incomingSessionId)}`,
+      {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ status: "paid" })
+      }
+    );
+    if (directRes.ok) {
+      const updated = await directRes.json();
+      if (Array.isArray(updated) && updated.length > 0) {
+        return updated[0];
+      }
+    }
+  }
+
+  // 2) Shopier kendi sipariş numarasını (örn: 494863522) gönderdiyse,
+  // en son oluşturulan pending kaydını bulup paid yap
+  const findRes = await fetch(
+    `${base}/rest/v1/payments?status=eq.pending&order=session_id.desc&limit=1`,
+    { headers }
+  );
+
+  if (!findRes.ok) return null;
+  const rows = await findRes.json();
+  if (!Array.isArray(rows) || rows.length === 0) return null;
+
+  const targetSessionId = rows[0].session_id;
+  const patchRes = await fetch(
+    `${base}/rest/v1/payments?session_id=eq.${encodeURIComponent(targetSessionId)}`,
+    {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ status: "paid" })
+    }
+  );
+
+  if (!patchRes.ok) return null;
+  const patched = await patchRes.json();
+  return Array.isArray(patched) ? patched[0] : null;
 }
 
 export default async function handler(req, res) {
@@ -121,7 +169,37 @@ export default async function handler(req, res) {
     });
   }
 
-  // 2) Shopier'den gelen bildirim / OSB testi
+  // 2) Sitenin arka planda ödeme durumunu otomatik sorgulaması
+  if (body.action === "check_status") {
+    const sessionId = String(body.sessionId || body.orderId || "").trim();
+    if (!sessionId || !supabaseUrl || !supabaseKey) {
+      return res.status(200).json({ ok: false, paid: false });
+    }
+
+    try {
+      const base = supabaseUrl.replace(/\/+$/, "");
+      const checkRes = await fetch(
+        `${base}/rest/v1/payments?session_id=eq.${encodeURIComponent(sessionId)}&select=session_id,status,package_type`,
+        {
+          headers: {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`
+          }
+        }
+      );
+      const data = await checkRes.json();
+      const row = Array.isArray(data) ? data[0] : null;
+      return res.status(200).json({
+        ok: true,
+        paid: row?.status === "paid",
+        status: row?.status || "pending"
+      });
+    } catch (_) {
+      return res.status(200).json({ ok: false, paid: false });
+    }
+  }
+
+  // 3) Shopier'den gelen OSB bildirimini işleme
   const rawBodyString =
     typeof req.body === "string" ? req.body : JSON.stringify(body);
   const sig =
@@ -142,15 +220,11 @@ export default async function handler(req, res) {
       ""
   ).trim();
 
-  if (incomingSessionId && supabaseUrl && supabaseKey) {
+  if (supabaseUrl && supabaseKey) {
     try {
-      await upsertSupabaseSession(supabaseUrl, supabaseKey, {
-        session_id: incomingSessionId,
-        status: "paid",
-        package_type: PAYMENT_MODE === "live" ? "live_19_90" : "test_1_99"
-      });
+      await markLatestPendingAsPaid(supabaseUrl, supabaseKey, incomingSessionId);
     } catch (_) {
-      // Test bildiriminde kayıt olmasa bile webhook bağlantısını onaylamak için devam et
+      // Hata olsa bile Shopier OSB'ye 200 dön
     }
   }
 
